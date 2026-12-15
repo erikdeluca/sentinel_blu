@@ -24,10 +24,8 @@ jobs:
       - name: Sync dependencies
         run: uv sync --frozen
 
-      # The 11 pre-existing errors are tracked in #11, so lint must not block this PR yet.
-      - name: Lint (non-blocking, see #11)
+      - name: Lint
         run: uv run ruff check
-        continue-on-error: true
 
       - name: Tests
         run: uv run pytest
