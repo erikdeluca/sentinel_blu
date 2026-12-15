@@ -1,7 +1,7 @@
-"""Port of ``dashboard/check_whatif.py``: the dashboard wrapper must reproduce ``sentinel.engine.simulation.simulate``.
+"""Port of the former what-if check script: the app wrapper must reproduce ``sentinel.engine.simulation.simulate``.
 
-``whatif.run_members`` repeats the loop of ``simulate`` but keeps every member's daily outputs; the dashboard's
-paired member-wise differences are only valid if the two agree exactly. The levers must also leave everything
+``whatif.run_members`` repeats the loop of ``simulate`` but keeps every member's daily outputs; the app's paired
+member-wise differences are only valid if the two agree exactly. The levers must also leave everything
 outside the event window untouched.
 """
 import os
@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-import whatif
+from app.lib import whatif
 from sentinel.engine.core import active_leaves
 from sentinel.engine.simulation import simulate
 

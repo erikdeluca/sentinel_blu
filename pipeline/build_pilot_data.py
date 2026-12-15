@@ -1,7 +1,7 @@
-"""Export a compact dashboard dataset from a completed 500-member pilot run.
+"""Export a compact app dataset from a completed 500-member pilot run.
 
-Usage (from the project folder, inside WSL):
-    .venv/bin/python -I dashboard/build_data.py RUN_NAME
+Usage (from the repository root):
+    uv run python -m pipeline.build_pilot_data RUN_NAME
 Reads  $SENTINEL_RUNS/RUN_NAME/<case>_<sector>.summary.json  (daily 5/25/50/75/95 % quantiles)
 and the cached sector forcing; writes data/sim/dashboard/pilot_daily.npz and pilot_meta.json.
 Everything exported is labelled: biology = SYNTHETIC sensitivity, drivers = MODELLED (Copernicus/ERA5).
@@ -12,11 +12,13 @@ import os
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+# Engine scratch root and Numba cache: only needed by load_sector, overridable from the environment.
 os.environ.setdefault('SENTINEL_TASK22_ROOT', str(Path.home() / 'sentinel_runs'))
-import numpy as np  # noqa: E402
-from sentinel.engine.core import CASES, SECTORS  # noqa: E402
-from sentinel.engine.forcing import load_sector  # noqa: E402
+os.environ.setdefault('NUMBA_CACHE_DIR', str(Path.home() / 'sentinel_runs/numba_cache'))
+
+import numpy as np
+from sentinel.engine.core import CASES, SECTORS
+from sentinel.engine.forcing import load_sector
 
 DRIVERS = ('Tb', 'Ts', 'Sb', 'Ss', 'sat_bottom', 'above', 'wind')
 

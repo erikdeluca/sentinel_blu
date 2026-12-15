@@ -4,8 +4,8 @@ The Pi only runs the dashboard and the live what-if simulations. Everything expe
 
 | File | Content | Made by |
 |---|---|---|
-| `data/sim/dashboard/pilot_daily.npz` (1.3 MB) | 500-member pilot summary: maps, readings, trends | `dashboard/build_data.py RUN_NAME` |
-| `data/sim/dashboard/forcing_bundle.npz` (4.2 MB) | mapped hourly forcing of 7 sectors × 3 cases, B0 spin-up and the 100 what-if members | `dashboard/export_bundle.py` |
+| `data/sim/dashboard/pilot_daily.npz` (1.3 MB) | 500-member pilot summary: maps, readings, trends | `python -m pipeline.build_pilot_data RUN_NAME` |
+| `data/sim/dashboard/forcing_bundle.npz` (4.2 MB) | mapped hourly forcing of 7 sectors × 3 cases, B0 spin-up and the 100 what-if members | `python -m pipeline.export_forcing_bundle` |
 
 The raw Copernicus files (243 MB) and the forcing remapping (about 3.5 minutes on a desktop CPU) are never needed on the Pi. What-if results from the bundle are bit-identical to the raw-data path.
 

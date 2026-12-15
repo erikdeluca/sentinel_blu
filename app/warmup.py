@@ -1,12 +1,12 @@
-"""Build-time warm-up: compile the engine (numba cache) and run the demo's default cases from the forcing bundle."""
+"""Build-time warm-up: compile the engine (numba cache) and run the app's default cases from the forcing bundle.
+
+Run from the repository root, as the ``sentinel`` user inside the image:  python -m app.warmup
+"""
 from pathlib import Path
 import os
-import sys
 import time
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / 'dashboard'))
-import whatif  # noqa: E402
+from app.lib import whatif
 
 assert whatif.BUNDLE and Path(whatif.BUNDLE).exists(), 'SENTINEL_FORCING_BUNDLE must point to forcing_bundle.npz'
 t0 = time.perf_counter()

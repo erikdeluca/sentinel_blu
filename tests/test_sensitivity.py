@@ -1,13 +1,13 @@
-"""Port of ``dashboard/check_sensitivity.py``: how the levers move r, depending on the event start date.
+"""Port of the former sensitivity check script: how the levers move r, depending on the event start date.
 
-The script was a diagnostic for choosing the demo defaults; the invariants it implies are what matters as a test:
+The script was a diagnostic for choosing the app defaults; the invariants it implies are what matters as a test:
 an event leaves everything before its window bit-identical, lowers bottom oxygen inside the window, and changes
 survival there. The exact numbers are frozen in ``tests/golden``.
 """
 import numpy as np
 import pytest
 
-import whatif
+from app.lib import whatif
 
 CASE, SECTOR = 'H-obs', 'S6'
 STARTS = (0, 7, 14, 30, 45, 60, 90)
