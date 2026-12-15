@@ -1,0 +1,78 @@
+# Single source of truth for the raw inputs read by sentinel/engine/forcing.py.
+# Used by pipeline/download_copernicus.py, pipeline/download_era5.py and pipeline/verify_raw.py.
+# Files land in data/raw/ (ignored by git and Docker).
+
+[copernicus]
+# Mediterranean Sea Physics Reanalysis, product MEDSEA_MULTIYEAR_PHY_006_004.
+# The "my" daily series covers up to 2026-11-30 (checked with copernicusmarine describe, 2026-12-15),
+# so the "myint" interim product is not needed. If a future period requires it, change dataset ids, versions and
+# file names below: the engine only requires the glob phy_{temp|sal}_{evt|mon}_*.nc to match exactly one file.
+product_id = "MEDSEA_MULTIYEAR_PHY_006_004"
+output_dir = "data/raw/copernicus"
+coordinates_selection_method = "outside"
+
+# Static grid (mask and levels of the 4.2 km model grid).
+[copernicus.static]
+dataset_id = "cmems_mod_med_phy_my_4.2km_static"
+dataset_version = "202211"
+variables = ["mask"]
+file = "cmems_mod_med_phy_my_4.2km_static_gulf.nc"
+
+# Event period, daily means (B0 cases excluded): exactly 2026-08-01 .. 2026-11-30.
+[copernicus.temp_evt]
+dataset_id = "cmems_mod_med_phy-temp_my_4.2km_P1D-m"
+dataset_version = "202511"
+variables = ["thetao"]
+start = "2026-08-01T00:00:00"
+end = "2026-11-30T00:00:00"
+file = "phy_temp_evt_cmems_mod_med_phy-temp_my_4.2km_P1D-m.nc"
+
+[copernicus.sal_evt]
+dataset_id = "cmems_mod_med_phy-sal_my_4.2km_P1D-m"
+dataset_version = "202511"
+variables = ["so"]
+start = "2026-08-01T00:00:00"
+end = "2026-11-30T00:00:00"
+file = "phy_sal_evt_cmems_mod_med_phy-sal_my_4.2km_P1D-m.nc"
+
+# B0 baseline, monthly means 2015-01 .. 2025-12 (132 stamps at month start).
+[copernicus.temp_mon]
+dataset_id = "cmems_mod_med_phy-temp_my_4.2km_P1M-m"
+dataset_version = "202511"
+variables = ["thetao"]
+start = "2015-01-01T00:00:00"
+end = "2025-12-01T00:00:00"
+file = "phy_temp_mon_cmems_mod_med_phy-temp_my_4.2km_P1M-m.nc"
+
+[copernicus.sal_mon]
+dataset_id = "cmems_mod_med_phy-sal_my_4.2km_P1M-m"
+dataset_version = "202511"
+variables = ["so"]
+start = "2015-01-01T00:00:00"
+end = "2025-12-01T00:00:00"
+file = "phy_sal_mon_cmems_mod_med_phy-sal_my_4.2km_P1M-m.nc"
+
+[bbox]
+# Extent of every polygon in the frame file (lon 13.39-13.97, lat 45.43-45.87) plus about one grid cell.
+frame_file = "config/spatial_frame.json"
+margin_deg = 0.05
+
+[era5]
+# Open-Meteo Historical Weather API, ERA5 reanalysis (0.25 degree grid). Non-commercial use only.
+url = "https://archive-api.open-meteo.com/v1/archive"
+model = "era5"
+hourly = ["wind_speed_10m", "wind_direction_10m"]
+wind_speed_unit = "ms"
+timezone = "GMT"
+# FALLBACK POINT decided by the team (open_sea_seed of config/spatial_frame.json). The coordinates of the
+# original "central gulf" point are not recorded anywhere in the repository. A different point changes the
+# wind series and therefore the comparison with data/sim/dashboard/forcing_bundle.npz.
+longitude = 13.60
+latitude = 45.65
+point_status = "fallback: open_sea_seed, original central-gulf coordinates not recorded"
+# 2015-2025 hourly climatology (eleven years) plus the 2026 event period.
+climatology_start = "2015-01-01"
+climatology_end = "2025-12-31"
+event_start = "2026-01-01"
+event_end = "2026-11-30"
+output = "data/raw/openmeteo/era5_hourly_central_gulf.json"
