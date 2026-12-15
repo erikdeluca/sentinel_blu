@@ -1,1 +1,8 @@
 .posit/
+__pycache__/
+.venv/
+*.nbi
+*.nbc
+.env
+data/raw/
+.pytest_cache/
