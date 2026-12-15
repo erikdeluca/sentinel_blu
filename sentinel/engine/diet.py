@@ -10,7 +10,13 @@ PARENTS={'G_BIV','G_CRU','G_POLY','G_ECH','E_MESOZ','C_MICZ'}
 EXCLUDED={'G_POLY_PRED','E_CHAET','E_ICHT'}
 
 
-def build_ledger(activation=None):
+def build_ledger(activation: dict | None = None) -> dict:
+    """Rebuild the Task 22 diet ledger from the evidence files.
+
+    Kept as the audited, deterministic generator of ``data/sim/diet_ledger.json``: no share is
+    ever rescaled, and every rejected record is listed. Runs read the committed file instead
+    (``load_ledger``), so this is a provenance tool, not a run-time step.
+    """
     from .forcing import geometry
     import numpy as np
     nodes={n['id']:n for n in read('data/nodes.json')['nodes']}
@@ -142,15 +148,17 @@ def build_ledger(activation=None):
     return out
 
 @lru_cache(maxsize=1)
-def load_ledger():
+def load_ledger() -> dict:
+    """The frozen, committed per-consumer ledger (cached: the file must not change during a run)."""
     return read('data/sim/diet_ledger.json')['consumers']
 
 
-def sector_diets(ledger,sector,month):
+def sector_diets(ledger: dict, sector: str, month: int) -> dict:
+    """Consumer diets with the sector/month resolution merged in."""
     return {c:{**d,**d['resolutions'][sector][str(month)]} if 'resolutions' in d and d['selected'] else d for c,d in ledger.items()}
 
 
-def prepare_food(ledger,sector,leaves,parameters):
+def prepare_food(ledger: dict, sector: str, leaves: list, parameters: dict) -> tuple:
     """Fixed sparse links in lexical order, with monthly weights and class priors."""
     import numpy as np
     index={c:i for i,c in enumerate(leaves)}

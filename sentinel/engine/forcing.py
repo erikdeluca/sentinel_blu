@@ -17,13 +17,14 @@ GG_B = (-.00624523,-.00737614,-.0103410,-.00817083)
 GG_C = -4.88682e-7
 
 class ForcingGateError(ValueError):
-    def __init__(self,report):
+    """Raised when the mandatory spatial preflight rejects a sector."""
+    def __init__(self,report: dict):
         self.report = report
         super().__init__('Forcing preflight failed: '+json.dumps(report.get('errors',report),sort_keys=True))
     def __reduce__(self):
         return (type(self),(self.report,))
 
-def saturation(T,S):
+def saturation(T, S) -> np.ndarray:
     """Garcia & Gordon 1992, mL O2/L, practical salinity, ITS-90 Celsius."""
     T,S = np.asarray(T),np.asarray(S)
     if np.any(~np.isfinite(T)) or np.any(~np.isfinite(S)) or np.any(T<=-273.15) or np.any(T>=298.15) or np.any(S<0):
@@ -32,37 +33,25 @@ def saturation(T,S):
     return np.exp(sum(a*ts**i for i,a in enumerate(GG_A))+
                   S*sum(b*ts**i for i,b in enumerate(GG_B))+GG_C*S*S)
 
-def coordinate_index(values,target):
+def coordinate_index(values, target: float) -> int:
+    """Position of the single coordinate matching ``target``; ambiguous matches are an error."""
     matches = np.flatnonzero(np.abs(np.asarray(values)-target)<=.0001)
     if len(matches)!=1:
         raise ValueError(f'coordinate {target}: {len(matches)} matches')
     return int(matches[0])
 
-def wet_interpolate(depth,values,mask,H,midpoint):
-    """One profile, finite wet levels at or above the local seabed only."""
-    depth,values,mask = np.asarray(depth),np.asarray(values),np.asarray(mask,dtype=bool)
-    valid = mask & np.isfinite(values) & (depth<=H)
-    if not valid.any():
-        raise ValueError('no admissible wet level at or above local seabed')
-    z,v = depth[valid],values[valid]
-    order = np.argsort(z); z,v = z[order],v[order]
-    lo = max(0,int(np.searchsorted(z,midpoint,side='right'))-1)
-    hi = min(len(z)-1,int(np.searchsorted(z,midpoint)))
-    value = np.interp(midpoint,z,v)
-    return float(value),dict(bracketing_levels_m=[float(z[lo]),float(z[hi])],
-        extrapolated=bool(midpoint<z[0] or midpoint>z[-1]),
-        offset_m=float(max(z[0]-midpoint,midpoint-z[-1],0)),
-        excluded_below_seabed_levels_m=depth[mask & (depth>H)].tolist())
-
-def wind_components(speed,direction):
+def wind_components(speed, direction) -> tuple[np.ndarray, np.ndarray]:
+    """Eastward and northward wind components from speed and meteorological direction."""
     a = np.deg2rad(direction)
     return -np.asarray(speed)*np.sin(a),-np.asarray(speed)*np.cos(a)
 
-def wind_direction(u,v):
+def wind_direction(u, v) -> np.ndarray:
+    """Meteorological direction (degrees) from components; calm cells give NaN."""
     speed = np.hypot(u,v)
     return np.where(speed<.1,np.nan,np.mod(np.rad2deg(np.arctan2(-u,-v)),360))
 
-def bora_diagnostic(speed,direction):
+def bora_diagnostic(speed, direction) -> dict:
+    """Report whether the October wind record triggers the (still unspecified) bora event."""
     speed,direction = np.asarray(speed),np.asarray(direction)
     daily = speed.reshape(-1,24).mean(axis=1)
     u,v = wind_components(speed,direction)
@@ -71,7 +60,11 @@ def bora_diagnostic(speed,direction):
     return dict(status='deferred/no_trigger' if not len(hits) else 'deferred/specification_required',
                 daily_scalar_max_m_s=float(daily.max()),candidate_days=hits.tolist())
 
-def load_wind():
+def load_wind() -> tuple[pd.DataFrame, np.ndarray, dict]:
+    """Event winds, the eleven-year hourly climatology and the bora diagnostic.
+
+    Both series are validated for hourly completeness before use.
+    """
     raw = read('data/raw/openmeteo/era5_hourly_central_gulf.json')
     if raw['meta']['hourly_units']['wind_speed_10m']!='m/s':
         raise ValueError('wind units must be m/s')
@@ -99,14 +92,15 @@ def load_wind():
         f.loc['2026-10'].speed.to_numpy(),f.loc['2026-10'].direction.to_numpy())
 
 @lru_cache(maxsize=1)
-def geometry():
+def geometry() -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, float, float]:
+    """Static DTM label grid, longitudes, latitudes, depths, cell areas and cell spacings."""
     with np.load(ROOT/'data/spatial/sector_labels.npz') as z:
         label,lon,lat,H = (z[k].copy() for k in ('label','lon','lat','depth'))
     dx,dy = abs(np.diff(lon).mean()),abs(np.diff(lat).mean())
     area = np.broadcast_to((111320**2*dx*dy*np.cos(np.deg2rad(lat)))[:,None],H.shape)
     return label,lon,lat,H,area,dx,dy
 
-def budget_geometry(h,a,shallow):
+def budget_geometry(h: np.ndarray, a: np.ndarray, shallow: np.ndarray) -> dict:
     """All layer volumes and sediment area exclude the same shallow cells."""
     total=float(a.sum()); ash=float(a[shallow].sum()); h=h[~shallow]; a=a[~shallow]
     if not len(h) or a.sum()<=0:raise ValueError('no budget cells remain')
@@ -117,7 +111,8 @@ def budget_geometry(h,a,shallow):
         n_cells=len(h),shallow_cells=int(shallow.sum()))
 
 @lru_cache(maxsize=7)
-def shallow_mask(sector):
+def shallow_mask(sector: str) -> np.ndarray:
+    """DTM cells shallower than every contributing support profile (excluded from all budgets)."""
     label,lon,lat,H,area,dx,dy=geometry();local=label==int(sector[1:]);bad=np.zeros_like(local)
     represented=np.zeros_like(local)
     with xr.open_dataset(ROOT/'data/raw/copernicus/cmems_mod_med_phy_my_4.2km_static_gulf.nc') as ds:
@@ -136,12 +131,14 @@ def shallow_mask(sector):
     return bad
 
 @lru_cache(maxsize=7)
-def sector_geometry(sector):
+def sector_geometry(sector: str) -> dict:
+    """Budget geometry for one sector, without shallow cells, with its source checksum."""
     label,lon,lat,H,area,dx,dy=geometry();m=label==int(sector[1:])
     return dict(**budget_geometry(H[m],area[m],shallow_mask(sector)[m]),
         source_sha256=sha256(ROOT/'data/spatial/sector_labels.npz'))
 
-def support_cells(sector):
+def support_cells(sector: str) -> list[dict]:
+    """Model cells feeding a sector, with overlap-area weights (S2 borrows its nearest wet cell)."""
     support = read('data/spatial/forcing_support.json')['sectors'][sector]
     if sector=='S2':
         return [dict(support['nearest_wet_cell_if_poorly_supported'],weight=1.)]
@@ -149,7 +146,7 @@ def support_cells(sector):
     total = sum(c['overlap_km2'] for c in cells)
     return [dict(c,weight=c['overlap_km2']/total) for c in cells]
 
-def spatial_preflight(sectors=SECTORS):
+def spatial_preflight(sectors: tuple = SECTORS) -> dict:
     """Check every local DTM cell; collect failures rather than skip shallow water."""
     label,lon,lat,H,area,dx,dy = geometry()
     reports = {}; errors = []
@@ -194,15 +191,18 @@ def spatial_preflight(sectors=SECTORS):
 
 @dataclass(frozen=True)
 class Overrides:
+    """Validated multiplicative forcing overrides (bias corrections) applied when loading a sector."""
     temperature_offset: float = 0.
     ventilation_multiplier: float = 1.
     om_multiplier: float = 1.
     def __post_init__(self):
+        """Reject non-finite offsets and negative multipliers."""
         if not all(np.isfinite(v) for v in (self.temperature_offset,self.ventilation_multiplier,self.om_multiplier)) or self.ventilation_multiplier<0 or self.om_multiplier<0:
             raise ValueError('finite overrides; nonnegative multipliers required')
 
 @dataclass
 class SectorForcing:
+    """Hourly forcing for one sector; identical for every member of a run."""
     # Hourly mapped local saturation, T/S and upper saturation; independent of members.
     Tb: np.ndarray
     Sb: np.ndarray
@@ -216,7 +216,8 @@ class SectorForcing:
     area: float
     provenance: dict
     spinup: object = None
-    def validate(self,days=122):
+    def validate(self, days: int = 122) -> None:
+        """Require complete finite hourly support and in-bounds geometry/state variables."""
         for name in ('Tb','Sb','Ts','Ss','sat_bottom','above','wind'):
             a = np.asarray(getattr(self,name))
             if a.shape!=(days*24,) or not np.isfinite(a).all():
@@ -347,7 +348,8 @@ def _map_local_uncached(sector,case,temperature_offset=0.):
 
 
 @lru_cache(maxsize=1)
-def forcing_cache_contract():
+def forcing_cache_contract() -> dict[str, str]:
+    """Checksums of every input that can change the mapped forcing, used as the cache key."""
     paths=list((ROOT/'data/raw/copernicus').glob('*.nc'))+[ROOT/'data/spatial/sector_labels.npz',ROOT/'data/spatial/forcing_support.json',Path(__file__)]
     return {str(p):sha256(p) for p in paths}
 
@@ -366,7 +368,11 @@ def _map_local(sector,case,temperature_offset=0.):
     return values,provenance
 
 
-def load_sector(sector,case,overrides=None):
+def load_sector(sector: str, case: str, overrides: Overrides | None = None) -> SectorForcing:
+    """Load one sector's forcing across the mandatory spatial gate, caching the mapped profiles.
+
+    B0 carries the full eleven-year cyclic spin-up; the reporting segment is the same cycle phase.
+    """
     if sector not in SECTORS or case not in ('B0','H-obs','H-OM'):
         raise ValueError('unknown sector/case')
     report=spatial_preflight([sector])

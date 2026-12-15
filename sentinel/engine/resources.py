@@ -23,11 +23,12 @@ MAX_USEFUL_WORKERS = 21
 LEGACY = dict(memory_max_bytes=5 * GIB, memory_swap_max_bytes=SWAP_MAX_BYTES)
 
 
-def cpu_count():
+def cpu_count() -> int:
+    """Usable CPU count, never zero."""
     return os.cpu_count() or 1
 
 
-def _env_number(name, cast):
+def _env_number(name: str, cast):
     raw = os.environ.get(name, '').strip()
     if not raw:
         return None
@@ -40,7 +41,7 @@ def _env_number(name, cast):
     return value
 
 
-def worker_sweep(nproc=None):
+def worker_sweep(nproc: int | None = None) -> list[int]:
     """Benchmark worker counts for this machine, ascending and unique."""
     override = os.environ.get('SENTINEL_WORKER_SWEEP', '').strip()
     if override:
@@ -55,7 +56,7 @@ def worker_sweep(nproc=None):
     return sorted({w for w in STANDARD_COUNTS if w <= top} | {top})
 
 
-def budget(nproc=None):
+def budget(nproc: int | None = None) -> dict:
     """Return the configured budget as plain JSON-serialisable values."""
     nproc = nproc or cpu_count()
     memory_gib = _env_number('SENTINEL_MEMORY_MAX_GIB', float) or DEFAULT_MEMORY_GIB
@@ -68,33 +69,20 @@ def budget(nproc=None):
                 worker_sweep=worker_sweep(nproc))
 
 
-def expected_cgroup(b):
+def expected_cgroup(b: dict) -> dict[str, str]:
     """cgroup v2 file values that a systemd scope with this budget produces."""
     return {'memory.max': str(b['memory_max_bytes']), 'memory.swap.max': str(b['memory_swap_max_bytes']),
             'cpu.max': f"{b['cpu_quota_percent'] * 1000} 100000"}
 
 
-def cgroup_mismatches(values, b, keys=('memory.max', 'memory.swap.max')):
+def cgroup_mismatches(values: dict, b: dict, keys: tuple = ('memory.max', 'memory.swap.max')) -> list[str]:
     """Names of cgroup files whose live value differs from the budget (empty list = match)."""
     expected = expected_cgroup(b)
     return [f'{k}: live {values.get(k)!r}, budget {expected[k]!r}' for k in keys if values.get(k) != expected[k]]
 
 
-def describe(b):
+def describe(b: dict) -> str:
+    """One-line human-readable summary of a budget."""
     return (f"memory cap {b['memory_max_bytes'] / GIB:g} GiB (admissible peak {b['admissible_peak_bytes'] / GIB:.2f} GiB), "
             f"swap {b['memory_swap_max_bytes'] / GIB:g} GiB, CPU quota {b['cpu_quota_percent']}%, "
             f"{b['nproc']} CPUs, sweep {','.join(map(str, b['worker_sweep']))}")
-
-
-def shell_exports(b=None):
-    """Lines for `eval` in scripts/run_portable.sh."""
-    b = b or budget()
-    return '\n'.join([f"SENTINEL_MEMORY_MAX_BYTES={b['memory_max_bytes']}",
-                      f"SENTINEL_SWAP_MAX_BYTES={b['memory_swap_max_bytes']}",
-                      f"SENTINEL_CPU_QUOTA={b['cpu_quota_percent']}",
-                      f"SENTINEL_SWEEP='{' '.join(map(str, b['worker_sweep']))}'",
-                      f"SENTINEL_BUDGET_TEXT='{describe(b)}'"])
-
-
-if __name__ == '__main__':
-    print(shell_exports())

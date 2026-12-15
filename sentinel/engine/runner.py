@@ -1,8 +1,6 @@
 """Resource-controlled, atomic, resumable (case, sector) task executor."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
-import hashlib
-import platform
 import sys
 import fcntl
 import json
@@ -10,6 +8,7 @@ import multiprocessing as mp
 import os
 from pathlib import Path
 import time
+from typing import Any, Callable, Iterable
 import psutil
 import numpy as np
 from .core import ROOT,CASES,SECTORS,active_leaves,sha256
@@ -23,14 +22,19 @@ RUN_ROOT=Path(os.environ.get('SENTINEL_TASK22_ROOT',str(Path.home()/'sentinel_ru
 OUTPUT_BUDGET=5_000_000_000
 THREAD_ENV=('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS')
 
-def run_path(run_id):
+def run_path(run_id: str) -> Path:
+    """Resolve a run identifier to a directory directly below RUN_ROOT.
+
+    Only a single safe path component is accepted, so a run can never write outside the run root.
+    """
     if not run_id or Path(run_id).name!=run_id or run_id in ('.','..'):
         raise ValueError('run_id must be a single safe path component')
     path=RUN_ROOT/run_id
     if not path.resolve().is_relative_to(RUN_ROOT.resolve()):raise ValueError('run path escapes WSL root')
     return path
 
-def pressure_ok():
+def pressure_ok() -> bool:
+    """True when free memory and the kernel memory-pressure average allow another task."""
     try:
         line=Path('/proc/pressure/memory').read_text().splitlines()[0]
         pressure=float(dict(s.split('=') for s in line.split()[1:])['avg10'])
@@ -38,10 +42,12 @@ def pressure_ok():
         pressure=0
     return psutil.virtual_memory().available>=1_500_000_000 and pressure<10
 
-def atomic_json(path,value):
+def atomic_json(path: Path, value: Any) -> None:
+    """Write JSON through a temporary sibling, so readers never see a partial file."""
     tmp=path.with_suffix(path.suffix+'.tmp'); tmp.write_text(json.dumps(value,sort_keys=True,allow_nan=False));tmp.replace(path)
 
-def task_seed_key(case,sector,root_seed):
+def task_seed_key(case: str, sector: str, root_seed: int) -> dict[str, Any]:
+    """Record the spawn key that locates a task's member block, for later auditing."""
     runtime=np.random.SeedSequence(root_seed).spawn(2)[1]
     task=runtime.spawn(len(CASES)*len(SECTORS))[CASES.index(case)*len(SECTORS)+SECTORS.index(sector)].spawn(1)[0]
     return dict(root_seed=root_seed,namespace='runtime_tasks/case/sector/member_block',spawn_key=list(task.spawn_key))
@@ -75,7 +81,7 @@ def _task(task):
         artifacts=artifacts,task_seed_key=task_seed_key(case,sector,root_seed)))
     return case,sector
 
-def execute_tasks(tasks,workers,output_dir,worker=_task):
+def execute_tasks(tasks: Iterable[tuple], workers: int, output_dir: Path, worker: Callable[[tuple], tuple] = _task) -> list[tuple]:
     """Bound in-flight work and honor memory pressure for any task kernel."""
     completed=[]
     with ProcessPoolExecutor(max_workers=workers,mp_context=mp.get_context('forkserver'),max_tasks_per_child=4) as pool:
@@ -96,12 +102,14 @@ def execute_tasks(tasks,workers,output_dir,worker=_task):
     return completed
 
 
-def current_input_hashes():
+def current_input_hashes() -> dict[str, str]:
+    """SHA-256 of every evidence, configuration and code file a run depends on."""
     paths=[ROOT/f for f in ('config/activation_manifest.json','config/simulation_parameters.json','config/food_selection.json',
         'data/sim/diet_ledger.json','docs/sim_spec_food.md','data/diet_coverage.json','data/edges.json','data/nodes.json','data/sim_pathways.json','data/network_v2_references.json',
         'data/spatial/sector_labels.npz','data/spatial/forcing_support.json','docs/sim_spec_hypoxia.md',
         'data/raw/openmeteo/era5_hourly_central_gulf.json')]
     paths+=[ROOT/'scripts'/name for name in ('run_ensemble.py','run_ensemble.sh','build_diet_ledger.py','task22_gates.py','task22_prewarm.py')]
+    # #3 moved the dashboards into this app/: input hashes recorded by older gates predate these files.
     paths+=list((ROOT/'app').rglob('*.py'))
     paths+=list((ROOT/'sentinel').rglob('*.py'))+list((ROOT/'data/raw/copernicus').glob('*.nc'))
     return {str(f.relative_to(ROOT)):sha256(f) for f in paths}
@@ -152,7 +160,7 @@ def _run_locked(run_id,n=500,workers=12,cases=CASES,sectors=SECTORS,root_seed=20
     for case in cases:
         for sector in sectors:
             name=path/f'{case}_{sector}'
-            done=Path(str(name)+'.done.json');output=Path(str(name)+'.npz');summ=Path(str(name)+'.summary.json')
+            done=Path(str(name)+'.done.json')
             if done.exists():
                 d=json.loads(done.read_text())
                 if d.get('artifacts') and all((path/f).exists() and digest==sha256(path/f) for f,digest in d['artifacts'].items()):
@@ -168,7 +176,9 @@ def _run_locked(run_id,n=500,workers=12,cases=CASES,sectors=SECTORS,root_seed=20
     atomic_json(path/'completed.json',dict(tasks=completed,wall_seconds=time.perf_counter()-started,workers=workers))
     return completed
 
-def run(run_id,n=500,workers=12,cases=CASES,sectors=SECTORS,root_seed=20261213,temperature_correction=True,intervention=None):
+def run(run_id: str, n: int = 500, workers: int = 12, cases: tuple = CASES, sectors: tuple = SECTORS,
+        root_seed: int = 20261213, temperature_correction: bool = True, intervention: dict | None = None) -> list[tuple[str, str]]:
+    """Execute (or resume) one locked run; returns the completed (case, sector) tasks."""
     path=run_path(run_id);path.mkdir(parents=True,exist_ok=True)
     with (path/'.lock').open('a') as lock:
         try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -176,7 +186,8 @@ def run(run_id,n=500,workers=12,cases=CASES,sectors=SECTORS,root_seed=20261213,t
         return _run_locked(run_id,n,workers,cases,sectors,root_seed,temperature_correction,intervention)
 
 
-def main():
+def main() -> int:
+    """Command line entry point: preflight-only mode or a full run; returns the process exit code."""
     parser=argparse.ArgumentParser();parser.add_argument('--run-id',required=True);parser.add_argument('--workers',type=int,default=12)
     parser.add_argument('--members',type=int,default=500);parser.add_argument('--preflight-only',action='store_true')
     parser.add_argument('--temperature-correction-off',action='store_true')

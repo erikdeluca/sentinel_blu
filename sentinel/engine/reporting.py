@@ -1,11 +1,16 @@
 """Member-wise paired differences and descriptive Spearman sensitivity."""
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 from .modules.hypoxia import PARAMETERS, ZOO_PARAMETERS
 
 
-def rank_correlations(parameters,metrics,case,leaves):
+def rank_correlations(parameters: dict, metrics: dict, case: str, leaves: list) -> pd.DataFrame:
+    """Descriptive member-wise Spearman rank correlations of each input with each metric endpoint.
+
+    Rows are tagged with the reason a correlation is undefined, so a missing value is never a silent zero.
+    """
     rows=[];sampled={p.name:p for p in PARAMETERS+ZOO_PARAMETERS}
     for key in list(sampled)+['R0']:
         x=parameters[key]
@@ -29,9 +34,9 @@ def rank_correlations(parameters,metrics,case,leaves):
     return pd.DataFrame(rows)
 
 
-def summarize_completed(run_directory):
+def summarize_completed(run_directory: Path) -> None:
     """Retain member paired contrasts before quantiles; write only inside WSL run."""
-    from .core import CASES,SECTORS
+    from .core import SECTORS
     from .runner import atomic_json
     from .simulation import jsonable
     import json

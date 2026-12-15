@@ -1,10 +1,11 @@
-"""Target sub-box OXY and volume-only LYS carbon-fate ledger."""
+"""Target sub-box OXY (synthetic in-situ oxygenation) oxygen step."""
 from dataclasses import dataclass, asdict
 import numpy as np
-from .modules.hypoxia import oxygen_step, MOLAR_VOLUME
+from .modules.hypoxia import oxygen_step
 
 @dataclass(frozen=True)
 class OXY:
+    """Validated synthetic oxygenation target: one sector, one mechanism, one time window."""
     sector: str = 'S6'
     area_ha: float = 1.
     mechanism: str = 'AIR'
@@ -17,6 +18,7 @@ class OXY:
     bloom_risk: bool = False
     breakup_forecast: bool = False
     def __post_init__(self):
+        """Reject non-finite, out-of-range or inconsistent targets."""
         vals=(self.area_ha,self.power_kw,self.eta_kg_kwh,self.flow_m3_s,self.k_lat_per_day,self.start_hour,self.end_hour)
         if not all(np.isfinite(v) for v in vals) or self.area_ha<=0 or min(vals[1:])<0 or self.end_hour<=self.start_hour:
             raise ValueError('invalid OXY target/capacity/time')
@@ -24,22 +26,29 @@ class OXY:
             raise ValueError('A-LEAK1 range is 0.1..10 per day')
         if self.mechanism not in ('AIR','PURE','PUMP','PBR'):
             raise ValueError('unknown OXY mechanism')
-    def capacity_mol_h(self,O,surface):
+    def capacity_mol_h(self,O,surface) -> np.ndarray:
+        """Nominal oxygen supply in mol/h for the configured mechanism (mL/L inputs)."""
         if self.mechanism in ('AIR','PURE'):
             return np.zeros_like(O)+self.eta_kg_kwh*self.power_kw*1000/32
         if self.mechanism=='PUMP':
             # mL/L == L/m3; divide by standard L/mol, seconds/hour.
             return self.flow_m3_s*3600*(surface-O)/22.414
         return np.zeros_like(O) # PBR not parameterised or assumed sufficient.
-    def metadata(self):
+    def metadata(self) -> dict:
+        """Provenance record for the manifest and summaries."""
         return dict(**asdict(self),label='SYNTHETIC',assumption_ids=['A-LEAK1','A-OXY1'],
                     default_capacity_note='1 kW is an explicit scenario choice; 2.7 kg/kWh is unverified best-case context')
 
-def target_step(O,sector_O,above,qs,qw,k,device,h_eff,hour,dt=1.,control=False):
+def target_step(O: np.ndarray, sector_O: np.ndarray, above: np.ndarray, qs, qw, k, device: OXY,
+                h_eff: float, hour: float, dt: float = 1., control: bool = False) -> tuple[np.ndarray, dict]:
+    """One sub-hourly step of the target box, with a per-flux oxygen ledger.
+
+    Returns the next target concentration and the ledger whose entries are aggregated by
+    ``simulate_numpy``; ``control`` suppresses every device flux to give the paired baseline.
+    """
     volume = device.area_ha*10000*h_eff
     lat = device.k_lat_per_day/24
     total_k = k+lat
-    upper = (k*above+lat*sector_O)/total_k
     # Integrate each exchange flux using the exact mean concentration.
     capacity = device.capacity_mol_h(O,above)
     active = device.start_hour<=hour<device.end_hour and not control
@@ -65,26 +74,3 @@ def target_step(O,sector_O,above,qs,qw,k,device,h_eff,hour,dt=1.,control=False):
     ledger['capacity_mol_h'] = injection/dt*volume/22.414
     ledger['demand_plus_leakage_mol_h'] = ((ledger['sod_real']+ledger['wc_real'])/dt+np.maximum(-lateral/dt,0))*volume/22.414
     return next_O,ledger
-
-def eligibility(device,min_O,stratified,capacity,demand,sector_area_m2,sensitive=True):
-    reasons=[]
-    if device.area_ha*10000>=sector_area_m2: reasons.append('target is sector scale')
-    if device.mechanism=='PBR': reasons.append('only PBR available; insufficient evidence of net oxygen capacity')
-    if device.mechanism=='PUMP' and device.bloom_risk: reasons.append('PUMP nutrient uplift during bloom risk')
-    if device.breakup_forecast: reasons.append('hypoxia breaking up')
-    if capacity<.1*demand: reasons.append('capacity below 10% of demand plus leakage')
-    if min_O>=2: reasons.append('no predicted threshold crossing below 2 mL/L')
-    if not stratified: reasons.append('not stratified')
-    if not sensitive: reasons.append('no oxygen-sensitive target leaves')
-    if capacity<demand and capacity>=.1*demand: reasons.append('capacity below demand plus leakage')
-    return dict(verdict='none appropriate' if reasons else 'eligible',reasons=reasons,
-                capacity_mol_h=float(capacity),demand_plus_leakage_mol_h=float(demand))
-
-def lys_ledger(mechanism,volume_m3):
-    if mechanism not in ('LYS-CAP','LYS-CONT','LYS-INSITU') or not np.isfinite(volume_m3) or volume_m3<0:
-        raise ValueError('invalid LYS mechanism or volume')
-    return dict(mechanism=mechanism,volume_m3=volume_m3,carbon_mass=None,oxygen_effect=None,
-        quantitative_oxygen_enabled=False,reason='C per m3 not sourced; no oxygen number permitted',
-        fate={'LYS-CAP':'removed ashore once; not also sinking', 'LYS-CONT':'retained in container; container aeration separate',
-              'LYS-INSITU':'remains in sea; accelerated oxygen demand risk'}[mechanism],
-        assumption_ids=['A-LYS1','A-CB2'])
