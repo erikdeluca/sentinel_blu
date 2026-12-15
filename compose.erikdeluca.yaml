@@ -1,0 +1,29 @@
+# Personal override (Raspberry Pi behind Traefik/Sablier/Cloudflare). No secrets.
+#   docker compose -f compose.yaml -f compose.erikdeluca.yaml up -d --build
+name: sentinel-blu
+
+services:
+  sentinel-blu:
+    container_name: sentinel-blu
+    hostname: sentinel-blu
+    ports: !reset []
+    networks:
+      - cloudflare_net
+    labels:
+      - "sablier.enable=true"
+      - "sablier.group=sentinel-blu"
+      - "traefik.enable=true"
+      - "traefik.docker.allownonrunning=true"
+      - "traefik.docker.network=cloudflare_net"
+      - "traefik.http.routers.sentinel-blu.rule=Host(`sentinelblu.erikdeluca.it`)"
+      - "traefik.http.routers.sentinel-blu.entrypoints=web"
+      - "traefik.http.routers.sentinel-blu.middlewares=sentinel-blu-sablier"
+      - "traefik.http.services.sentinel-blu.loadbalancer.server.port=8080"
+      - "traefik.http.middlewares.sentinel-blu-sablier.plugin.sablier.group=sentinel-blu"
+      - "traefik.http.middlewares.sentinel-blu-sablier.plugin.sablier.sablierUrl=http://sablier:10000"
+      - "traefik.http.middlewares.sentinel-blu-sablier.plugin.sablier.sessionDuration=2h"
+      - "traefik.http.middlewares.sentinel-blu-sablier.plugin.sablier.dynamic.displayName=Sentinel Blu"
+
+networks:
+  cloudflare_net:
+    external: true

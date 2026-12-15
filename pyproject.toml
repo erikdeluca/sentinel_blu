@@ -5,7 +5,7 @@ description = "Sentinel Blu: ecosystem simulation engine and dashboards"
 readme = "README.md"
 requires-python = "==3.12.*"
 dependencies = [
-    # Pinned to deploy/requirements-dashboard.txt (Pi dashboard container).
+    # Runtime pins for the Pi dashboard container (installed with uv sync --frozen).
     "numpy==2.5.5",
     "scipy==1.18.1",
     "numba==0.68.1",

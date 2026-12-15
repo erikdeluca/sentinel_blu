@@ -24,7 +24,7 @@ uv sync --all-groups          # runtime + dev + data dependencies
 uv sync                       # runtime + dev only
 ```
 
-Runtime versions are pinned in `pyproject.toml` and must stay aligned with `deploy/requirements-dashboard.txt` until the Dockerfile is migrated.
+Runtime versions are pinned in `pyproject.toml` and locked in `uv.lock`; the Docker image installs them with `uv sync --frozen`.
 
 Copy `.env.example` to `.env` for local runs. Never commit `.env` or any credentials.
 
@@ -38,8 +38,6 @@ uv run ruff check             # lint
 uv run pytest                 # tests, including golden snapshots
 git status                    # no unintended files
 ```
-
-For dependency changes, also confirm that `uv pip list` matches `deploy/requirements-dashboard.txt` for every pinned package.
 
 ## AI-assisted contributions
 
