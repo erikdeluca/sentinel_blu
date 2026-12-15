@@ -1,0 +1,210 @@
+{
+  "version": "0.1",
+  "date": "2026-12-12",
+  "status": "Demonstration sectors constructed by rule from EMODnet bathymetry (brief §4). Not management units; not legal boundaries.",
+  "bathymetry": {
+    "file": "data/raw/bathymetry/emodnet_dtm_gulf_trieste.tif",
+    "source": "EMODnet Bathymetry DTM, WCS coverage emodnet__mean, downloaded 2026-12-12",
+    "water_rule": "elevation < 0 m",
+    "shoreline_assumption": "A-LAT1: elevation >= 0 is a dry-at-LAT shoreline proxy, not permanent land; LAT provenance is source-declared, absent from TIFF vertical metadata."
+  },
+  "model_grid": {
+    "phy_static": "data/raw/copernicus/cmems_mod_med_phy_my_4.2km_static_gulf.nc",
+    "bgc_static": "data/raw/copernicus/cmems_mod_med_bgc_my_4.2km_static_gulf.nc"
+  },
+  "domain": {
+    "note": "Gulf of Trieste east of the line Grado–Savudrija. The Grado lagoon is excluded by polygon. River channels and marsh water narrower than about 2×opening_radius DTM cells are cut by a morphological opening before the open-Gulf component is kept; the original shoreline is then restored around the kept component. The Isonzo lower reach and delta marsh (north of 45.742 N, 13.475–13.53 E) is excluded by polygon. Intertidal banks (e.g. Banco della Mula di Muggia) are treated as dry-at-LAT under A-LAT1, rather than permanent land.",
+    "include_polygon": [
+      [
+        13.4,
+        45.86
+      ],
+      [
+        13.4,
+        45.665
+      ],
+      [
+        13.49,
+        45.49
+      ],
+      [
+        13.49,
+        45.43
+      ],
+      [
+        13.97,
+        45.43
+      ],
+      [
+        13.97,
+        45.86
+      ],
+      [
+        13.4,
+        45.86
+      ]
+    ],
+    "exclude_polygons": {
+      "grado_lagoon": [
+        [
+          13.4,
+          45.69
+        ],
+        [
+          13.475,
+          45.705
+        ],
+        [
+          13.475,
+          45.87
+        ],
+        [
+          13.39,
+          45.87
+        ],
+        [
+          13.39,
+          45.69
+        ]
+      ],
+      "isonzo_lower_reach_and_marsh": [
+        [
+          13.475,
+          45.742
+        ],
+        [
+          13.53,
+          45.742
+        ],
+        [
+          13.53,
+          45.8
+        ],
+        [
+          13.475,
+          45.8
+        ],
+        [
+          13.475,
+          45.742
+        ]
+      ]
+    },
+    "open_sea_seed": [
+      13.6,
+      45.65
+    ],
+    "opening_radius_cells": 2,
+    "opening_assumption": "A-MO1: radius 2 raster cells; elliptical physical footprint (about 162 x 232 m radii); design choice, not a measured channel cutoff."
+  },
+  "coastal_band_rule": "Each water cell takes the sector of its nearest shore point (EMODnet land cell), if it lies within that sector's band width. S4 is a box override. Everything else in the domain is S6.",
+  "sectors": [
+    {
+      "id": "S1",
+      "name": "Isonzo plume",
+      "band_km": 6.0,
+      "shore": {
+        "lon_min": 13.4,
+        "lon_max": 13.553,
+        "lat_max": 45.745,
+        "lat_min": 45.66
+      },
+      "rationale": "River freshwater and nutrient input; salinity gradients. Wider band (6 km) because the plume extends offshore."
+    },
+    {
+      "id": "S2",
+      "name": "Panzano–Monfalcone",
+      "band_km": 3.0,
+      "shore": {
+        "lon_min": 13.5,
+        "lon_max": 13.605,
+        "lat_min": 45.745
+      },
+      "rationale": "Industrial port and shipyard coast; enclosed bay."
+    },
+    {
+      "id": "S3",
+      "name": "Duino–Sistiana",
+      "band_km": 3.0,
+      "shore": {
+        "lon_min": 13.605,
+        "lat_min": 45.712,
+        "lat_max": 45.8
+      },
+      "rationale": "Rocky coast; mussel farms."
+    },
+    {
+      "id": "S4",
+      "name": "Miramare",
+      "box": {
+        "lon_min": 13.7,
+        "lon_max": 13.722,
+        "lat_min": 45.695,
+        "lat_max": 45.712
+      },
+      "rationale": "Marine protected area (approximate extent drawn as a box around the castle; the legal boundary is not used). Contains the C1-LTER station; EcoBase #452."
+    },
+    {
+      "id": "S5",
+      "name": "Barcola–urban waterfront",
+      "band_km": 3.0,
+      "shore": {
+        "lon_min": 13.69,
+        "lat_min": 45.59,
+        "lat_max": 45.712
+      },
+      "rationale": "Urban, port and Muggia bay coast; up to the approximate Italy–Slovenia border at 45.59 N."
+    },
+    {
+      "id": "S6",
+      "name": "Central Gulf",
+      "residual": true,
+      "rationale": "Open water; stratification and near-bottom hypoxia context."
+    },
+    {
+      "id": "S7",
+      "name": "Slovenian coast / Piran",
+      "band_km": 3.0,
+      "shore": {
+        "lon_min": 13.48,
+        "lat_max": 45.59
+      },
+      "rationale": "Koper–Izola–Piran coast; mussel farming (Strunjan–Piran)."
+    }
+  ],
+  "depth_layers": {
+    "label": "design choice (scenario assumption A-DL1)",
+    "rule": "For water depth H: surface = 0 to min(5, H/3) m; near_bottom = H − min(3, H/3) to H; intermediate = between them. Non-overlapping and continuous in H.",
+    "surface_max_m": 5.0,
+    "near_bottom_thickness_m": 3.0,
+    "why": "5 m includes the model levels near 1.0 and 3.2 m; the next level near 5.5 m lies outside. The 3 m bottom thickness is a demonstration assumption, not measured hypoxic thickness.",
+    "endpoint_ownership": "surface [0,s), intermediate [s,H-b), near_bottom [H-b,H]; depths positive downward, full precision internally."
+  },
+  "reference_points": {
+    "C1-LTER (OGS IPT event coordinates)": [
+      13.71,
+      45.7008
+    ],
+    "Foce Isonzo discharge (Protezione Civile FVG, station 589)": [
+      13.496333,
+      45.761667
+    ],
+    "Grado Marea (PC FVG 68)": [
+      13.38345,
+      45.683121
+    ],
+    "Trieste (PC FVG 212)": [
+      13.752239,
+      45.649981
+    ],
+    "ISPRA Muggia marea (PC FVG 644)": [
+      13.7698,
+      45.6045
+    ]
+  },
+  "forcing_assumptions": {
+    "A-FS1": "0.5 minimum horizontal wet overlap; does not establish vertical/ecological representativeness.",
+    "borrowing": "If wet fraction <0.5, nearest wet cell REPLACES all overlapping contributions; stored overlap weights remain diagnostics only. Forcing application not implemented.",
+    "mapping": "Map cached fields by longitude/latitude coordinates within 0.0001 degree (reject missing/ambiguous matches), never static-grid indices into event subsets."
+  }
+}

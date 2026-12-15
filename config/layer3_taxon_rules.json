@@ -1,0 +1,282 @@
+{
+  "version": "0.3",
+  "date": "2026-12-12",
+  "station": {
+    "name": "C1-LTER",
+    "lon": 13.71,
+    "lat": 45.7008,
+    "sector": "S4",
+    "seabed_m": 17,
+    "seabed_source": "OGS IPT eMoF 'Sea-floor depth (below mean sea level)' = 17 m (phytoplankton archives); the EMODnet DTM gives 10.4 m at the rounded coordinates (see docs/spatial_frame.md)"
+  },
+  "datasets": [
+    {
+      "id": "phytoplankton_north_adriatic_c1-lter_time-series_1986-2005",
+      "group": "phytoplankton",
+      "structure": "event_core"
+    },
+    {
+      "id": "phytoplankton_north_adriatic_c1-lter_time-series_2006-2009",
+      "group": "phytoplankton",
+      "structure": "event_core"
+    },
+    {
+      "id": "obis_c1_phyto_2010_2011",
+      "group": "phytoplankton",
+      "structure": "obis",
+      "file": "data/raw/biology/obis/obis_3c4d7f67_occurrences_mof_2026-12-12.json",
+      "note": "OBIS copy of the OGS 2010-2020 series; only 2010-2011 abundances are published"
+    },
+    {
+      "id": "microzooplancton-1-lter-c1-monti-abb-gruppi-1986-1990",
+      "group": "microzooplankton",
+      "structure": "event_core"
+    },
+    {
+      "id": "microzooplancton-2-lter-c1-monti-abb-gruppi-1998-2010",
+      "group": "microzooplankton",
+      "structure": "event_core"
+    },
+    {
+      "id": "picoplankton_northadriatic_lter",
+      "group": "picoplankton",
+      "structure": "occurrence_core"
+    },
+    {
+      "id": "mesozooplankton_lter",
+      "group": "mesozooplankton",
+      "structure": "occurrence_core"
+    },
+    {
+      "id": "macrozoobenthos-c1-lter",
+      "group": "macrozoobenthos",
+      "structure": "event_core"
+    }
+  ],
+  "excluded_datasets": {
+    "microzoo_lter": "Species-level microzooplankton 1998-2005 from the same C1 programme as the 1998-2010 group dataset; using both would double count. Kept as an auxiliary source of biomass (\u00b5gC/L) and species detail.",
+    "sostemits-phytoplankton": "Mussel-farm stations 2008-2009, not C1; used later for the G_MYT food pathway.",
+    "phytoplankton-grado2016": "Single day in S1; snapshot only.",
+    "gelatinous and dolphin avvistAPP": "Citizen sightings: occurrence and timing, not density; handled separately."
+  },
+  "assignment": {
+    "assumption_ids": {
+      "A-TX1": "Remaining heterotrophic dinoflagellate genera: assumption, pending literature source. Source placeholder: A-TX1_LITERATURE_PENDING (Claude search). Species/genus WoRMS functional-group evidence takes precedence; class defaults rejected.",
+      "A-TX2": "Diatom resting spores and dinoflagellate cysts are excluded from living compartment totals.",
+      "A-TX3": "Other light-microscopy phytoplankton species retain provisional C_NANO assignment; size >=2 um is an operational assumption, not established by method. C_NANO withheld from scenarios; broad categories and flagged unresolved species kept separately.",
+      "A-TX4": "C_PICO reference = Synechococcus only (no picoeukaryotes, no Prochlorococcus): a partial compartment.",
+      "A-TX5": "Microzooplankton group 'Animalia' (metazoan micro-sized stages) is excluded per the C_MICZ partition rule; 'Mesodinium rubrum' (a phototrophic ciliate) is kept in C_MICZ as a ciliate and flagged.",
+      "A-TX6": "Heterotrophic protists recorded in the phytoplankton counts (Cercozoa incl. Ebria, zooflagellates, choanoflagellates) are excluded from phytoplankton compartments and not added to C_MICZ."
+    },
+    "exclude_development_stages": [
+      "cysts",
+      "spores"
+    ],
+    "diatom_classes": [
+      "Bacillariophyceae",
+      "Coscinodiscophyceae",
+      "Mediophyceae",
+      "Fragilariophyceae"
+    ],
+    "dinoflagellate_classes": [
+      "Dinophyceae",
+      "Noctilucophyceae",
+      "Dinoflagellata incertae sedis"
+    ],
+    "heterotrophic_dinoflagellate_genera": [
+      "Protoperidinium",
+      "Diplopsalis",
+      "Diplopsalopsis",
+      "Preperidinium",
+      "Oblea",
+      "Gyrodinium",
+      "Polykrikos",
+      "Noctiluca",
+      "Warnowia",
+      "Kofoidinium",
+      "Pronoctiluca"
+    ],
+    "picoplankton_names": {
+      "Synechococcus": [
+        "C_PICO",
+        "Synechococcus only: partial C_PICO (A-TX4)"
+      ],
+      "Total heterotrophic Prokaryotes": [
+        "C_BAC",
+        "total heterotrophic prokaryotes (bacteria + archaea)"
+      ]
+    },
+    "microzooplankton_group_names": {
+      "Tintinnina": [
+        "C_MICZ",
+        "tintinnid ciliates"
+      ],
+      "Oligotrichea": [
+        "C_MICZ",
+        "oligotrich ciliates"
+      ],
+      "Mesodinium rubrum": [
+        "C_MICZ",
+        "phototrophic ciliate kept as ciliate (A-TX5)"
+      ],
+      "Dinoflagellata": [
+        "C_MICZ",
+        "heterotrophic dinoflagellates counted in the microzooplankton fraction"
+      ],
+      "Protozoa": [
+        "C_MICZ",
+        "other protists in the 20-200 \u00b5m grazer fraction (group label as published)"
+      ],
+      "Animalia": [
+        null,
+        "metazoan micro-sized stages excluded (A-TX5)"
+      ]
+    },
+    "copepod_classes": [
+      "Copepoda",
+      "Hexanauplia"
+    ],
+    "copepod_orders": [
+      "Calanoida",
+      "Cyclopoida",
+      "Harpacticoida",
+      "Poecilostomatoida",
+      "Siphonostomatoida",
+      "Monstrilloida",
+      "Mormonilloida"
+    ],
+    "cladoceran_orders": [
+      "Diplostraca",
+      "Onychopoda",
+      "Ctenopoda",
+      "Anomopoda"
+    ],
+    "cladoceran_genera": [
+      "Penilia",
+      "Evadne",
+      "Podon",
+      "Pleopis",
+      "Pseudevadne"
+    ],
+    "ichthyo_stages": [
+      "egg",
+      "larva"
+    ],
+    "crustacean_classes": [
+      "Malacostraca",
+      "Ostracoda",
+      "Hexanauplia",
+      "Copepoda",
+      "Thecostraca",
+      "Branchiopoda"
+    ],
+    "dinoflagellate_phyla": [
+      "Dinoflagellata",
+      "Myzozoa"
+    ],
+    "heterotrophic_protist_groups": {
+      "phyla": [
+        "Cercozoa",
+        "Choanozoa",
+        "Sarcomastigophora",
+        "Ciliophora"
+      ],
+      "classes": [
+        "Thecofilosea",
+        "Zoomastigophora",
+        "Ebriophyceae",
+        "Choanoflagellatea",
+        "Kinetoplastea",
+        "Imbricatea"
+      ]
+    },
+    "stage_table": {
+      "E_MOLL": [
+        "larva",
+        "larvae",
+        "veliger",
+        "veligers"
+      ],
+      "E_DECL": [
+        "larva",
+        "larvae",
+        "protozoea",
+        "zoea",
+        "mysis",
+        "megalopa",
+        "nauplius",
+        "nauplii",
+        "post-larva"
+      ]
+    },
+    "benthic_crustacean_orders": [
+      "Decapoda",
+      "Amphipoda"
+    ],
+    "unresolved_trophic_names": [
+      "Protozoa",
+      "Dinophyceae",
+      "Gymnodinium",
+      "Leucocryptos marina",
+      "Ollicola vangoorii",
+      "Commation cryoporinum"
+    ]
+  },
+  "compartment_scope": {
+    "C_PICO": {
+      "partial_compartment": true,
+      "proxy": false,
+      "scope": "Synechococcus only"
+    },
+    "C_BAC": {
+      "partial_compartment": false,
+      "proxy": true,
+      "scope": "heterotrophic prokaryotes including archaea"
+    },
+    "C_NANO": {
+      "scenario_usable": false,
+      "scope": "withheld pending trophic and size resolution"
+    },
+    "D_DINO": {
+      "trophic_assignment": "pending source-backed checklist (A-TX1)"
+    }
+  },
+  "taxonomy_corrections": [
+    {
+      "original_name": "Nitzschia",
+      "original_aphia_id": 119270,
+      "corrected_aphia_id": 149045,
+      "group": "phytoplankton",
+      "reason": "Diatom homonym required by phytoplankton identification; source ID is Monogenea",
+      "evidence": "cached name matches: 149045 Chromista/Bacillariophyceae versus 119270 Animalia/Monogenea",
+      "accepted_pointer_policy": "use_corrected"
+    },
+    {
+      "original_name": "Ctenophora",
+      "original_aphia_id": 163921,
+      "corrected_aphia_id": 1248,
+      "group": "mesozooplankton",
+      "reason": "Mesozooplankton phylum identification; source ID is a diatom genus",
+      "evidence": "cached name matches: 1248 Animalia/Ctenophora versus 163921 Chromista/Bacillariophyceae",
+      "accepted_pointer_policy": "use_corrected"
+    },
+    {
+      "original_name": "Prorocentrum compressum",
+      "original_aphia_id": 110295,
+      "corrected_aphia_id": 110295,
+      "group": "phytoplankton",
+      "reason": "Accepted pointer 447746 Tryblionella compressa crosses from dinoflagellate to diatom; retain original identification, flagged",
+      "evidence": "cached original Dinophyceae classification and accepted-name diatom match",
+      "accepted_pointer_policy": "block_accepted_pointer"
+    },
+    {
+      "original_name": "Tripos horridus",
+      "original_aphia_id": 837453,
+      "corrected_aphia_id": 837453,
+      "group": "phytoplankton",
+      "reason": "Uncertain WoRMS status with no accepted ID; retain separately",
+      "evidence": "cached WoRMS record and name match: status uncertain, valid_AphiaID null",
+      "accepted_pointer_policy": "keep_separate"
+    }
+  ]
+}

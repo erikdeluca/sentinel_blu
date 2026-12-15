@@ -1,0 +1,2244 @@
+{
+ "model_grid": "Copernicus MED 1/24 deg (about 4.2 km); PHY and BGC static grids",
+ "phy_bgc_wet_mask_mismatch_cells": 0,
+ "assumptions": {
+  "A-FS1": "0.5 minimum horizontal wet overlap; does not establish vertical/ecological representativeness.",
+  "borrowing": "If wet fraction <0.5, nearest wet cell REPLACES all overlapping contributions; stored overlap weights remain diagnostics only. Forcing application not implemented.",
+  "mapping": "Map cached fields by longitude/latitude coordinates within 0.0001 degree (reject missing/ambiguous matches), never static-grid indices into event subsets."
+ },
+ "gap_definition": "DTM depth minus deepest wet model level (m), area-weighted over overlapping sector DTM cells; negative means model level below DTM seabed",
+ "note": "A-FS1 horizontal support only. Near-bottom context is the model cell's deepest wet level; vertical mapping unresolved. Borrowing replaces overlapping forcing, pending application. Map cached fields by coordinates, never static-grid indices.",
+ "sectors": {
+  "S1": {
+   "sector_area_km2": 106.233,
+   "area_in_wet_model_cells_km2": 91.231,
+   "area_in_dry_model_cells_km2": 15.003,
+   "wet_fraction": 0.859,
+   "wet_cells": [
+    {
+     "cell": [
+      6,
+      5
+     ],
+     "lon": 13.541666984558105,
+     "lat": 45.6875,
+     "overlap_km2": 14.963383590701875,
+     "model_depth_m": 11.3,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305
+     ],
+     "deepest_wet_level_m": 10.536603927612305,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 0.2133960723876953,
+      "p10_m": -3.9866037368774414,
+      "p90_m": 2.663395881652832,
+      "fraction_model_below_dtm_seabed": 0.43685020218697757,
+      "n_dtm_cells": 1593,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.164
+    },
+    {
+     "cell": [
+      5,
+      3
+     ],
+     "lon": 13.458333015441895,
+     "lat": 45.64583206176758,
+     "overlap_km2": 14.852281485265836,
+     "model_depth_m": 11.8,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305
+     ],
+     "deepest_wet_level_m": 10.536603927612305,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -1.1366043090820312,
+      "p10_m": -7.167603969573975,
+      "p90_m": 6.063396453857422,
+      "fraction_model_below_dtm_seabed": 0.6340935574926587,
+      "n_dtm_cells": 1580,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.1628
+    },
+    {
+     "cell": [
+      6,
+      4
+     ],
+     "lon": 13.5,
+     "lat": 45.6875,
+     "overlap_km2": 14.475125163834196,
+     "model_depth_m": 7.0,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084
+     ],
+     "deepest_wet_level_m": 7.920377254486084,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -1.7203774452209473,
+      "p10_m": -5.820377349853516,
+      "p90_m": 0.8816227912902832,
+      "fraction_model_below_dtm_seabed": 0.7981556912290504,
+      "n_dtm_cells": 1541,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.1587
+    },
+    {
+     "cell": [
+      5,
+      2
+     ],
+     "lon": 13.416666984558105,
+     "lat": 45.64583206176758,
+     "overlap_km2": 9.982562289802067,
+     "model_depth_m": 11.8,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305
+     ],
+     "deepest_wet_level_m": 10.536603927612305,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -0.2366037368774414,
+      "p10_m": -5.486603736877441,
+      "p90_m": 4.363395690917969,
+      "fraction_model_below_dtm_seabed": 0.52627539549321,
+      "n_dtm_cells": 1062,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.1094
+    },
+    {
+     "cell": [
+      5,
+      4
+     ],
+     "lon": 13.5,
+     "lat": 45.64583206176758,
+     "overlap_km2": 9.3896403012339,
+     "model_depth_m": 13.7,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227
+     ],
+     "deepest_wet_level_m": 13.318384170532227,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -3.7743844985961914,
+      "p10_m": -4.98138427734375,
+      "p90_m": 1.1816158294677734,
+      "fraction_model_below_dtm_seabed": 0.8217841835665219,
+      "n_dtm_cells": 999,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.1029
+    },
+    {
+     "cell": [
+      7,
+      5
+     ],
+     "lon": 13.541666984558105,
+     "lat": 45.72916793823242,
+     "overlap_km2": 8.992818694202922,
+     "model_depth_m": 6.7,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709
+     ],
+     "deepest_wet_level_m": 5.464963436126709,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -3.164963483810425,
+      "p10_m": -4.864963412284851,
+      "p90_m": -1.1649632453918457,
+      "fraction_model_below_dtm_seabed": 0.9801625145848165,
+      "n_dtm_cells": 958,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0986
+    },
+    {
+     "cell": [
+      6,
+      3
+     ],
+     "lon": 13.458333015441895,
+     "lat": 45.6875,
+     "overlap_km2": 8.182732117984191,
+     "model_depth_m": 6.7,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709
+     ],
+     "deepest_wet_level_m": 5.464963436126709,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -3.614963412284851,
+      "p10_m": -4.864963412284851,
+      "p90_m": -1.4006776809692383,
+      "fraction_model_below_dtm_seabed": 0.9977034080264278,
+      "n_dtm_cells": 871,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0897
+    },
+    {
+     "cell": [
+      6,
+      6
+     ],
+     "lon": 13.583333015441895,
+     "lat": 45.6875,
+     "overlap_km2": 6.613082008507474,
+     "model_depth_m": 14.8,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227
+     ],
+     "deepest_wet_level_m": 13.318384170532227,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 0.7316160202026367,
+      "p10_m": -1.7683839797973633,
+      "p90_m": 2.331615447998047,
+      "fraction_model_below_dtm_seabed": 0.35647216383175134,
+      "n_dtm_cells": 704,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0725
+    },
+    {
+     "cell": [
+      5,
+      5
+     ],
+     "lon": 13.541666984558105,
+     "lat": 45.64583206176758,
+     "overlap_km2": 2.076848282913051,
+     "model_depth_m": 18.1,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -5.098210334777832,
+      "p10_m": -8.548210144042969,
+      "p90_m": -3.5662107467651367,
+      "fraction_model_below_dtm_seabed": 1.0,
+      "n_dtm_cells": 221,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0228
+    },
+    {
+     "cell": [
+      4,
+      3
+     ],
+     "lon": 13.458333015441895,
+     "lat": 45.60416793823242,
+     "overlap_km2": 0.9498116419037933,
+     "model_depth_m": 20.1,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -2.3982105255126953,
+      "p10_m": -2.8482112884521484,
+      "p90_m": -1.7482109069824219,
+      "fraction_model_below_dtm_seabed": 1.0,
+      "n_dtm_cells": 101,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0104
+    },
+    {
+     "cell": [
+      4,
+      2
+     ],
+     "lon": 13.416666984558105,
+     "lat": 45.60416793823242,
+     "overlap_km2": 0.6959063581764499,
+     "model_depth_m": 18.9,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -3.0982112884521484,
+      "p10_m": -3.4482107162475586,
+      "p90_m": -2.7982101440429688,
+      "fraction_model_below_dtm_seabed": 1.0,
+      "n_dtm_cells": 74,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0076
+    },
+    {
+     "cell": [
+      7,
+      6
+     ],
+     "lon": 13.583333015441895,
+     "lat": 45.72916793823242,
+     "overlap_km2": 0.056337132132045234,
+     "model_depth_m": 8.1,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084
+     ],
+     "deepest_wet_level_m": 7.920377254486084,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -0.7703771591186523,
+      "p10_m": -1.7203774452209473,
+      "p90_m": -0.5203771591186523,
+      "fraction_model_below_dtm_seabed": 1.0,
+      "n_dtm_cells": 6,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0006
+    }
+   ],
+   "dtm_minus_deepest_wet_level": {
+    "median_m": -1.670377254486084,
+    "p10_m": -5.445432186126709,
+    "p90_m": 2.6816158294677734,
+    "fraction_model_below_dtm_seabed": 0.6970515101923985,
+    "n_dtm_cells": 9710,
+    "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+   },
+   "vertical_mapping": "the model cell's deepest wet level; not mapped to local near-bottom compartments",
+   "borrowing_semantics": "replace overlap contributions if poorly supported; diagnostics retained",
+   "nearest_wet_cell_if_poorly_supported": null,
+   "status": "supported"
+  },
+  "S2": {
+   "sector_area_km2": 17.326,
+   "area_in_wet_model_cells_km2": 1.68,
+   "area_in_dry_model_cells_km2": 15.647,
+   "wet_fraction": 0.097,
+   "wet_cells": [
+    {
+     "cell": [
+      7,
+      5
+     ],
+     "lon": 13.541666984558105,
+     "lat": 45.72916793823242,
+     "overlap_km2": 0.8444854634310023,
+     "model_depth_m": 6.7,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709
+     ],
+     "deepest_wet_level_m": 5.464963436126709,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -3.564963459968567,
+      "p10_m": -4.864963412284851,
+      "p90_m": -2.602963447570801,
+      "fraction_model_below_dtm_seabed": 1.0,
+      "n_dtm_cells": 90,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.5028
+    },
+    {
+     "cell": [
+      7,
+      6
+     ],
+     "lon": 13.583333015441895,
+     "lat": 45.72916793823242,
+     "overlap_km2": 0.8069536905328505,
+     "model_depth_m": 8.1,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084
+     ],
+     "deepest_wet_level_m": 7.920377254486084,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 4.129622936248779,
+      "p10_m": 3.9296231269836426,
+      "p90_m": 4.429623126983643,
+      "fraction_model_below_dtm_seabed": 0.0,
+      "n_dtm_cells": 86,
+      "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+     },
+     "weight": 0.4804
+    },
+    {
+     "cell": [
+      7,
+      7
+     ],
+     "lon": 13.625,
+     "lat": 45.72916793823242,
+     "overlap_km2": 0.02814896096668342,
+     "model_depth_m": 12.3,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227
+     ],
+     "deepest_wet_level_m": 13.318384170532227,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -0.8183841705322266,
+      "p10_m": -0.8683843612670898,
+      "p90_m": -0.7683839797973633,
+      "fraction_model_below_dtm_seabed": 1.0,
+      "n_dtm_cells": 3,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0168
+    }
+   ],
+   "dtm_minus_deepest_wet_level": {
+    "median_m": -2.164963483810425,
+    "p10_m": -4.652463436126709,
+    "p90_m": 4.329622745513916,
+    "fraction_model_below_dtm_seabed": 0.5195526311721823,
+    "n_dtm_cells": 179,
+    "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+   },
+   "vertical_mapping": "the model cell's deepest wet level; not mapped to local near-bottom compartments",
+   "borrowing_semantics": "replace overlap contributions if poorly supported; diagnostics retained",
+   "nearest_wet_cell_if_poorly_supported": {
+    "cell": [
+     7,
+     6
+    ],
+    "lon": 13.583333015441895,
+    "lat": 45.72916793823242,
+    "model_depth_m": 8.1,
+    "deepest_wet_level_m": 7.920377254486084,
+    "wet_levels_m": [
+     1.0182366371154785,
+     3.1657474040985107,
+     5.464963436126709,
+     7.920377254486084
+    ],
+    "dtm_minus_deepest_wet_level": {
+     "median_m": 4.129622936248779,
+     "p10_m": 3.9296231269836426,
+     "p90_m": 4.429623126983643,
+     "fraction_model_below_dtm_seabed": 0.0,
+     "n_dtm_cells": 86,
+     "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+    },
+    "representativeness_flag": "UNVALIDATED_BORROWED_CELL; horizontal distance and vertical mapping unresolved",
+    "distance_km": 3.96
+   },
+   "status": "poorly_supported_borrow_nearest"
+  },
+  "S3": {
+   "sector_area_km2": 27.509,
+   "area_in_wet_model_cells_km2": 20.5,
+   "area_in_dry_model_cells_km2": 7.009,
+   "wet_fraction": 0.745,
+   "wet_cells": [
+    {
+     "cell": [
+      7,
+      8
+     ],
+     "lon": 13.666666984558105,
+     "lat": 45.72916793823242,
+     "overlap_km2": 11.029455080052596,
+     "model_depth_m": 9.2,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084
+     ],
+     "deepest_wet_level_m": 7.920377254486084,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 7.579622745513916,
+      "p10_m": 3.1796231269836426,
+      "p90_m": 8.679623126983643,
+      "fraction_model_below_dtm_seabed": 0.0408452184708595,
+      "n_dtm_cells": 1175,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.538
+    },
+    {
+     "cell": [
+      7,
+      7
+     ],
+     "lon": 13.625,
+     "lat": 45.72916793823242,
+     "overlap_km2": 7.047860343533395,
+     "model_depth_m": 12.3,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227
+     ],
+     "deepest_wet_level_m": 13.318384170532227,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 0.6816158294677734,
+      "p10_m": -0.2183837890625,
+      "p90_m": 2.581615447998047,
+      "fraction_model_below_dtm_seabed": 0.1903860178194725,
+      "n_dtm_cells": 751,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.3438
+    },
+    {
+     "cell": [
+      6,
+      8
+     ],
+     "lon": 13.666666984558105,
+     "lat": 45.6875,
+     "overlap_km2": 1.9250470557131434,
+     "model_depth_m": 18.6,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -2.0982112884521484,
+      "p10_m": -2.6482105255126953,
+      "p90_m": -1.4982109069824219,
+      "fraction_model_below_dtm_seabed": 1.0,
+      "n_dtm_cells": 205,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0939
+    },
+    {
+     "cell": [
+      6,
+      9
+     ],
+     "lon": 13.708333015441895,
+     "lat": 45.6875,
+     "overlap_km2": 0.48828745836432547,
+     "model_depth_m": 17.1,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945
+     ],
+     "deepest_wet_level_m": 16.270586013793945,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 0.12941360473632812,
+      "p10_m": -0.720585823059082,
+      "p90_m": 0.4294147491455078,
+      "fraction_model_below_dtm_seabed": 0.4038394968897704,
+      "n_dtm_cells": 52,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0238
+    },
+    {
+     "cell": [
+      7,
+      6
+     ],
+     "lon": 13.583333015441895,
+     "lat": 45.72916793823242,
+     "overlap_km2": 0.009383687378840181,
+     "model_depth_m": 8.1,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084
+     ],
+     "deepest_wet_level_m": 7.920377254486084,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 4.579622745513916,
+      "p10_m": 4.579622745513916,
+      "p90_m": 4.579622745513916,
+      "fraction_model_below_dtm_seabed": 0.0,
+      "n_dtm_cells": 1,
+      "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+     },
+     "weight": 0.0005
+    }
+   ],
+   "dtm_minus_deepest_wet_level": {
+    "median_m": 2.6816158294677734,
+    "p10_m": -1.5205860137939453,
+    "p90_m": 8.379621982574463,
+    "fraction_model_below_dtm_seabed": 0.19095341286499393,
+    "n_dtm_cells": 2184,
+    "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+   },
+   "vertical_mapping": "the model cell's deepest wet level; not mapped to local near-bottom compartments",
+   "borrowing_semantics": "replace overlap contributions if poorly supported; diagnostics retained",
+   "nearest_wet_cell_if_poorly_supported": null,
+   "status": "supported"
+  },
+  "S4": {
+   "sector_area_km2": 2.113,
+   "area_in_wet_model_cells_km2": 1.794,
+   "area_in_dry_model_cells_km2": 0.319,
+   "wet_fraction": 0.849,
+   "wet_cells": [
+    {
+     "cell": [
+      6,
+      9
+     ],
+     "lon": 13.708333015441895,
+     "lat": 45.6875,
+     "overlap_km2": 1.7936927169652588,
+     "model_depth_m": 17.1,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945
+     ],
+     "deepest_wet_level_m": 16.270586013793945,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -3.2705860137939453,
+      "p10_m": -10.270586013793945,
+      "p90_m": 0.12941360473632812,
+      "fraction_model_below_dtm_seabed": 0.8848101093001175,
+      "n_dtm_cells": 191,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 1.0
+    }
+   ],
+   "dtm_minus_deepest_wet_level": {
+    "median_m": -3.2705860137939453,
+    "p10_m": -10.270586013793945,
+    "p90_m": 0.12941360473632812,
+    "fraction_model_below_dtm_seabed": 0.8848101093001175,
+    "n_dtm_cells": 191,
+    "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+   },
+   "vertical_mapping": "the model cell's deepest wet level; not mapped to local near-bottom compartments",
+   "borrowing_semantics": "replace overlap contributions if poorly supported; diagnostics retained",
+   "nearest_wet_cell_if_poorly_supported": null,
+   "status": "supported"
+  },
+  "S5": {
+   "sector_area_km2": 55.692,
+   "area_in_wet_model_cells_km2": 33.449,
+   "area_in_dry_model_cells_km2": 22.243,
+   "wet_fraction": 0.601,
+   "wet_cells": [
+    {
+     "cell": [
+      4,
+      9
+     ],
+     "lon": 13.708333015441895,
+     "lat": 45.60416793823242,
+     "overlap_km2": 11.024332991099007,
+     "model_depth_m": 13.6,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227
+     ],
+     "deepest_wet_level_m": 13.318384170532227,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 7.431615829467773,
+      "p10_m": -2.2183837890625,
+      "p90_m": 8.98161506652832,
+      "fraction_model_below_dtm_seabed": 0.14764199987999604,
+      "n_dtm_cells": 1172,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.3296
+    },
+    {
+     "cell": [
+      6,
+      9
+     ],
+     "lon": 13.708333015441895,
+     "lat": 45.6875,
+     "overlap_km2": 9.393662594555398,
+     "model_depth_m": 17.1,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945
+     ],
+     "deepest_wet_level_m": 16.270586013793945,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 1.9794139862060547,
+      "p10_m": -2.220585823059082,
+      "p90_m": 4.529413223266602,
+      "fraction_model_below_dtm_seabed": 0.2079786947208025,
+      "n_dtm_cells": 1000,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.2808
+    },
+    {
+     "cell": [
+      5,
+      9
+     ],
+     "lon": 13.708333015441895,
+     "lat": 45.64583206176758,
+     "overlap_km2": 7.5863942226152,
+     "model_depth_m": 19.5,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 2.3517894744873047,
+      "p10_m": 1.7017898559570312,
+      "p90_m": 3.2017898559570312,
+      "fraction_model_below_dtm_seabed": 0.0,
+      "n_dtm_cells": 807,
+      "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+     },
+     "weight": 0.2268
+    },
+    {
+     "cell": [
+      4,
+      8
+     ],
+     "lon": 13.666666984558105,
+     "lat": 45.60416793823242,
+     "overlap_km2": 3.847788025740015,
+     "model_depth_m": 21.0,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 2.6017894744873047,
+      "p10_m": 2.2017898559570312,
+      "p90_m": 3.1017894744873047,
+      "fraction_model_below_dtm_seabed": 0.0,
+      "n_dtm_cells": 409,
+      "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+     },
+     "weight": 0.115
+    },
+    {
+     "cell": [
+      6,
+      8
+     ],
+     "lon": 13.666666984558105,
+     "lat": 45.6875,
+     "overlap_km2": 1.5967274081633547,
+     "model_depth_m": 18.6,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -0.8482112884521484,
+      "p10_m": -1.3982105255126953,
+      "p90_m": 0.05179023742675781,
+      "fraction_model_below_dtm_seabed": 0.8705690171356941,
+      "n_dtm_cells": 170,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0477
+    }
+   ],
+   "dtm_minus_deepest_wet_level": {
+    "median_m": 2.6017894744873047,
+    "p10_m": -1.0482101440429688,
+    "p90_m": 8.581615447998047,
+    "fraction_model_below_dtm_seabed": 0.1486266181083412,
+    "n_dtm_cells": 3558,
+    "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+   },
+   "vertical_mapping": "the model cell's deepest wet level; not mapped to local near-bottom compartments",
+   "borrowing_semantics": "replace overlap contributions if poorly supported; diagnostics retained",
+   "nearest_wet_cell_if_poorly_supported": null,
+   "status": "supported"
+  },
+  "S6": {
+   "sector_area_km2": 281.906,
+   "area_in_wet_model_cells_km2": 280.903,
+   "area_in_dry_model_cells_km2": 1.004,
+   "wet_fraction": 0.996,
+   "wet_cells": [
+    {
+     "cell": [
+      3,
+      4
+     ],
+     "lon": 13.5,
+     "lat": 45.5625,
+     "overlap_km2": 15.062709251062364,
+     "model_depth_m": 23.5,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695,
+      22.706392288208008
+     ],
+     "deepest_wet_level_m": 22.706392288208008,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 1.0436077117919922,
+      "p10_m": 0.5936069488525391,
+      "p90_m": 1.2936077117919922,
+      "fraction_model_below_dtm_seabed": 0.0,
+      "n_dtm_cells": 1600,
+      "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+     },
+     "weight": 0.0536
+    },
+    {
+     "cell": [
+      4,
+      4
+     ],
+     "lon": 13.5,
+     "lat": 45.60416793823242,
+     "overlap_km2": 15.051534138746257,
+     "model_depth_m": 21.0,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 2.4017887115478516,
+      "p10_m": 0.6517887115478516,
+      "p90_m": 3.751789093017578,
+      "fraction_model_below_dtm_seabed": 0.0018743326388189073,
+      "n_dtm_cells": 1600,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0536
+    },
+    {
+     "cell": [
+      4,
+      5
+     ],
+     "lon": 13.541666984558105,
+     "lat": 45.60416793823242,
+     "overlap_km2": 15.051534138746257,
+     "model_depth_m": 22.9,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695,
+      22.706392288208008
+     ],
+     "deepest_wet_level_m": 22.706392288208008,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 0.8436069488525391,
+      "p10_m": -1.9563922882080078,
+      "p90_m": 2.293607711791992,
+      "fraction_model_below_dtm_seabed": 0.29556472815735146,
+      "n_dtm_cells": 1600,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0536
+    },
+    {
+     "cell": [
+      4,
+      6
+     ],
+     "lon": 13.583333015441895,
+     "lat": 45.60416793823242,
+     "overlap_km2": 15.051534138746257,
+     "model_depth_m": 24.2,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695,
+      22.706392288208008
+     ],
+     "deepest_wet_level_m": 22.706392288208008,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 2.293607711791992,
+      "p10_m": 1.7436084747314453,
+      "p90_m": 2.293607711791992,
+      "fraction_model_below_dtm_seabed": 0.005001752173120248,
+      "n_dtm_cells": 1600,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0536
+    },
+    {
+     "cell": [
+      4,
+      7
+     ],
+     "lon": 13.625,
+     "lat": 45.60416793823242,
+     "overlap_km2": 15.051534138746257,
+     "model_depth_m": 23.6,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695,
+      22.706392288208008
+     ],
+     "deepest_wet_level_m": 22.706392288208008,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 1.4936084747314453,
+      "p10_m": 0.09360694885253906,
+      "p90_m": 2.093606948852539,
+      "fraction_model_below_dtm_seabed": 0.0912803210553137,
+      "n_dtm_cells": 1600,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0536
+    },
+    {
+     "cell": [
+      5,
+      6
+     ],
+     "lon": 13.583333015441895,
+     "lat": 45.64583206176758,
+     "overlap_km2": 15.040351066431565,
+     "model_depth_m": 22.3,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695,
+      22.706392288208008
+     ],
+     "deepest_wet_level_m": 22.706392288208008,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 0.7936077117919922,
+      "p10_m": -3.6063919067382812,
+      "p90_m": 2.043607711791992,
+      "fraction_model_below_dtm_seabed": 0.42054465069543256,
+      "n_dtm_cells": 1600,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0535
+    },
+    {
+     "cell": [
+      5,
+      7
+     ],
+     "lon": 13.625,
+     "lat": 45.64583206176758,
+     "overlap_km2": 15.040351066431565,
+     "model_depth_m": 23.9,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695,
+      22.706392288208008
+     ],
+     "deepest_wet_level_m": 22.706392288208008,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 1.6936073303222656,
+      "p10_m": 0.3736076354980469,
+      "p90_m": 2.293607711791992,
+      "fraction_model_below_dtm_seabed": 0.05873042685170513,
+      "n_dtm_cells": 1600,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0535
+    },
+    {
+     "cell": [
+      5,
+      8
+     ],
+     "lon": 13.666666984558105,
+     "lat": 45.64583206176758,
+     "overlap_km2": 15.040351066431565,
+     "model_depth_m": 23.0,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695,
+      22.706392288208008
+     ],
+     "deepest_wet_level_m": 22.706392288208008,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 0.8936080932617188,
+      "p10_m": -0.10639190673828125,
+      "p90_m": 1.343606948852539,
+      "fraction_model_below_dtm_seabed": 0.1206206351576494,
+      "n_dtm_cells": 1600,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0535
+    },
+    {
+     "cell": [
+      6,
+      7
+     ],
+     "lon": 13.625,
+     "lat": 45.6875,
+     "overlap_km2": 15.029160040032052,
+     "model_depth_m": 18.8,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -0.4632110595703125,
+      "p10_m": -3.498210906982422,
+      "p90_m": 2.2367897033691406,
+      "fraction_model_below_dtm_seabed": 0.5755500522777511,
+      "n_dtm_cells": 1600,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0535
+    },
+    {
+     "cell": [
+      7,
+      6
+     ],
+     "lon": 13.583333015441895,
+     "lat": 45.72916793823242,
+     "overlap_km2": 14.145286555422839,
+     "model_depth_m": 8.1,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084
+     ],
+     "deepest_wet_level_m": 7.920377254486084,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 1.829622745513916,
+      "p10_m": -3.5703773498535156,
+      "p90_m": 4.529622554779053,
+      "fraction_model_below_dtm_seabed": 0.3397618861980812,
+      "n_dtm_cells": 1507,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0504
+    },
+    {
+     "cell": [
+      4,
+      3
+     ],
+     "lon": 13.458333015441895,
+     "lat": 45.60416793823242,
+     "overlap_km2": 13.932338069847637,
+     "model_depth_m": 20.1,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 1.8017902374267578,
+      "p10_m": -0.6482105255126953,
+      "p90_m": 3.1017894744873047,
+      "fraction_model_below_dtm_seabed": 0.19643538570410388,
+      "n_dtm_cells": 1481,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0496
+    },
+    {
+     "cell": [
+      5,
+      5
+     ],
+     "lon": 13.541666984558105,
+     "lat": 45.64583206176758,
+     "overlap_km2": 12.963502783518438,
+     "model_depth_m": 18.1,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -0.6982097625732422,
+      "p10_m": -2.748210906982422,
+      "p90_m": 1.8017902374267578,
+      "fraction_model_below_dtm_seabed": 0.6199566022450427,
+      "n_dtm_cells": 1379,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0461
+    },
+    {
+     "cell": [
+      3,
+      5
+     ],
+     "lon": 13.541666984558105,
+     "lat": 45.5625,
+     "overlap_km2": 11.936377266961772,
+     "model_depth_m": 23.1,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695,
+      22.706392288208008
+     ],
+     "deepest_wet_level_m": 22.706392288208008,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 1.4436073303222656,
+      "p10_m": 1.093606948852539,
+      "p90_m": 2.293607711791992,
+      "fraction_model_below_dtm_seabed": 0.0,
+      "n_dtm_cells": 1268,
+      "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+     },
+     "weight": 0.0425
+    },
+    {
+     "cell": [
+      6,
+      8
+     ],
+     "lon": 13.666666984558105,
+     "lat": 45.6875,
+     "overlap_km2": 11.507385576155592,
+     "model_depth_m": 18.6,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 0.39179039001464844,
+      "p10_m": -1.6982097625732422,
+      "p90_m": 2.893789291381836,
+      "fraction_model_below_dtm_seabed": 0.4333922193341405,
+      "n_dtm_cells": 1225,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.041
+    },
+    {
+     "cell": [
+      4,
+      8
+     ],
+     "lon": 13.666666984558105,
+     "lat": 45.60416793823242,
+     "overlap_km2": 10.008653938899803,
+     "model_depth_m": 21.0,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 3.301790237426758,
+      "p10_m": 2.6017894744873047,
+      "p90_m": 4.201789855957031,
+      "fraction_model_below_dtm_seabed": 0.0,
+      "n_dtm_cells": 1064,
+      "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+     },
+     "weight": 0.0356
+    },
+    {
+     "cell": [
+      3,
+      3
+     ],
+     "lon": 13.458333015441895,
+     "lat": 45.5625,
+     "overlap_km2": 9.554928354387279,
+     "model_depth_m": 23.3,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695,
+      22.706392288208008
+     ],
+     "deepest_wet_level_m": 22.706392288208008,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 0.6936073303222656,
+      "p10_m": 0.34360694885253906,
+      "p90_m": 1.093606948852539,
+      "fraction_model_below_dtm_seabed": 0.010834134566463299,
+      "n_dtm_cells": 1015,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.034
+    },
+    {
+     "cell": [
+      6,
+      6
+     ],
+     "lon": 13.583333015441895,
+     "lat": 45.6875,
+     "overlap_km2": 8.416078031524615,
+     "model_depth_m": 14.8,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227
+     ],
+     "deepest_wet_level_m": 13.318384170532227,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 2.1816158294677734,
+      "p10_m": -1.2683839797973633,
+      "p90_m": 4.505365371704102,
+      "fraction_model_below_dtm_seabed": 0.21869370435486196,
+      "n_dtm_cells": 896,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.03
+    },
+    {
+     "cell": [
+      3,
+      6
+     ],
+     "lon": 13.583333015441895,
+     "lat": 45.5625,
+     "overlap_km2": 8.414946007078601,
+     "model_depth_m": 20.6,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 4.701789855957031,
+      "p10_m": 2.6017894744873047,
+      "p90_m": 5.601789474487305,
+      "fraction_model_below_dtm_seabed": 0.0,
+      "n_dtm_cells": 894,
+      "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+     },
+     "weight": 0.03
+    },
+    {
+     "cell": [
+      7,
+      7
+     ],
+     "lon": 13.625,
+     "lat": 45.72916793823242,
+     "overlap_km2": 7.941951760966429,
+     "model_depth_m": 12.3,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227
+     ],
+     "deepest_wet_level_m": 13.318384170532227,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 1.5316162109375,
+      "p10_m": -0.06838417053222656,
+      "p90_m": 2.831615447998047,
+      "fraction_model_below_dtm_seabed": 0.12763044558782413,
+      "n_dtm_cells": 846,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0283
+    },
+    {
+     "cell": [
+      5,
+      9
+     ],
+     "lon": 13.708333015441895,
+     "lat": 45.64583206176758,
+     "overlap_km2": 7.453956843816298,
+     "model_depth_m": 19.5,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 2.9017887115478516,
+      "p10_m": 1.1667900085449219,
+      "p90_m": 3.551790237426758,
+      "fraction_model_below_dtm_seabed": 0.02270311955672182,
+      "n_dtm_cells": 793,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0265
+    },
+    {
+     "cell": [
+      3,
+      7
+     ],
+     "lon": 13.625,
+     "lat": 45.5625,
+     "overlap_km2": 6.513252742046087,
+     "model_depth_m": 19.2,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 2.6017894744873047,
+      "p10_m": 2.2017898559570312,
+      "p90_m": 2.6517887115478516,
+      "fraction_model_below_dtm_seabed": 0.0,
+      "n_dtm_cells": 692,
+      "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+     },
+     "weight": 0.0232
+    },
+    {
+     "cell": [
+      5,
+      4
+     ],
+     "lon": 13.5,
+     "lat": 45.64583206176758,
+     "overlap_km2": 5.650710765197668,
+     "model_depth_m": 13.7,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227
+     ],
+     "deepest_wet_level_m": 13.318384170532227,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 3.6816158294677734,
+      "p10_m": 2.39461612701416,
+      "p90_m": 5.98161506652832,
+      "fraction_model_below_dtm_seabed": 0.0,
+      "n_dtm_cells": 601,
+      "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+     },
+     "weight": 0.0201
+    },
+    {
+     "cell": [
+      2,
+      4
+     ],
+     "lon": 13.5,
+     "lat": 45.52083206176758,
+     "overlap_km2": 4.134803144643073,
+     "model_depth_m": 20.9,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 4.501789093017578,
+      "p10_m": 4.001789093017578,
+      "p90_m": 4.601789474487305,
+      "fraction_model_below_dtm_seabed": 0.0,
+      "n_dtm_cells": 439,
+      "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+     },
+     "weight": 0.0147
+    },
+    {
+     "cell": [
+      7,
+      5
+     ],
+     "lon": 13.541666984558105,
+     "lat": 45.72916793823242,
+     "overlap_km2": 3.2003484008696734,
+     "model_depth_m": 6.7,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709
+     ],
+     "deepest_wet_level_m": 5.464963436126709,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -2.3649635314941406,
+      "p10_m": -4.414963483810425,
+      "p90_m": 1.1850366592407227,
+      "fraction_model_below_dtm_seabed": 0.8446049041413531,
+      "n_dtm_cells": 341,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0114
+    },
+    {
+     "cell": [
+      3,
+      8
+     ],
+     "lon": 13.666666984558105,
+     "lat": 45.5625,
+     "overlap_km2": 2.9836018393640997,
+     "model_depth_m": 15.8,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945
+     ],
+     "deepest_wet_level_m": 16.270586013793945,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 5.229413986206055,
+      "p10_m": 4.879413604736328,
+      "p90_m": 5.679414749145508,
+      "fraction_model_below_dtm_seabed": 0.0,
+      "n_dtm_cells": 317,
+      "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+     },
+     "weight": 0.0106
+    },
+    {
+     "cell": [
+      6,
+      9
+     ],
+     "lon": 13.708333015441895,
+     "lat": 45.6875,
+     "overlap_km2": 1.8979867939390493,
+     "model_depth_m": 17.1,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945
+     ],
+     "deepest_wet_level_m": 16.270586013793945,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 5.129413604736328,
+      "p10_m": 4.829414367675781,
+      "p90_m": 5.479413986206055,
+      "fraction_model_below_dtm_seabed": 0.0,
+      "n_dtm_cells": 202,
+      "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+     },
+     "weight": 0.0068
+    },
+    {
+     "cell": [
+      2,
+      3
+     ],
+     "lon": 13.458333015441895,
+     "lat": 45.52083206176758,
+     "overlap_km2": 1.8273014415314586,
+     "model_depth_m": 27.1,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695,
+      22.706392288208008,
+      26.20039939880371
+     ],
+     "deepest_wet_level_m": 26.20039939880371,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -1.700399398803711,
+      "p10_m": -2.200399398803711,
+      "p90_m": 0.4496002197265625,
+      "fraction_model_below_dtm_seabed": 0.8453399164938028,
+      "n_dtm_cells": 194,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0065
+    },
+    {
+     "cell": [
+      4,
+      2
+     ],
+     "lon": 13.416666984558105,
+     "lat": 45.60416793823242,
+     "overlap_km2": 1.7119212811284574,
+     "model_depth_m": 18.9,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -0.8982105255126953,
+      "p10_m": -2.5982112884521484,
+      "p90_m": 1.7517890930175781,
+      "fraction_model_below_dtm_seabed": 0.6702829356986386,
+      "n_dtm_cells": 182,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0061
+    },
+    {
+     "cell": [
+      7,
+      8
+     ],
+     "lon": 13.666666984558105,
+     "lat": 45.72916793823242,
+     "overlap_km2": 0.516405803540908,
+     "model_depth_m": 9.2,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084
+     ],
+     "deepest_wet_level_m": 7.920377254486084,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 8.429623126983643,
+      "p10_m": 8.079622745513916,
+      "p90_m": 8.97962236404419,
+      "fraction_model_below_dtm_seabed": 0.0,
+      "n_dtm_cells": 55,
+      "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+     },
+     "weight": 0.0018
+    },
+    {
+     "cell": [
+      2,
+      5
+     ],
+     "lon": 13.541666984558105,
+     "lat": 45.52083206176758,
+     "overlap_km2": 0.4426657744575935,
+     "model_depth_m": 16.5,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945
+     ],
+     "deepest_wet_level_m": 16.270586013793945,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 6.979413986206055,
+      "p10_m": 6.729413986206055,
+      "p90_m": 7.229413986206055,
+      "fraction_model_below_dtm_seabed": 0.0,
+      "n_dtm_cells": 47,
+      "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+     },
+     "weight": 0.0016
+    },
+    {
+     "cell": [
+      5,
+      3
+     ],
+     "lon": 13.458333015441895,
+     "lat": 45.64583206176758,
+     "overlap_km2": 0.1880695811657347,
+     "model_depth_m": 11.8,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305
+     ],
+     "deepest_wet_level_m": 10.536603927612305,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 8.263395309448242,
+      "p10_m": 7.913396835327148,
+      "p90_m": 8.613395690917969,
+      "fraction_model_below_dtm_seabed": 0.0,
+      "n_dtm_cells": 20,
+      "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+     },
+     "weight": 0.0007
+    },
+    {
+     "cell": [
+      4,
+      9
+     ],
+     "lon": 13.708333015441895,
+     "lat": 45.60416793823242,
+     "overlap_km2": 0.07523129224063252,
+     "model_depth_m": 13.6,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227
+     ],
+     "deepest_wet_level_m": 13.318384170532227,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 9.23161506652832,
+      "p10_m": 9.181615829467773,
+      "p90_m": 9.23161506652832,
+      "fraction_model_below_dtm_seabed": 0.0,
+      "n_dtm_cells": 8,
+      "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+     },
+     "weight": 0.0003
+    },
+    {
+     "cell": [
+      6,
+      5
+     ],
+     "lon": 13.541666984558105,
+     "lat": 45.6875,
+     "overlap_km2": 0.06577644933017858,
+     "model_depth_m": 11.3,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305
+     ],
+     "deepest_wet_level_m": 10.536603927612305,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 5.963396072387695,
+      "p10_m": 5.713396072387695,
+      "p90_m": 6.113395690917969,
+      "fraction_model_below_dtm_seabed": 0.0,
+      "n_dtm_cells": 7,
+      "representativeness_flag": "UNVALIDATED_VERTICAL_MAPPING"
+     },
+     "weight": 0.0002
+    }
+   ],
+   "dtm_minus_deepest_wet_level": {
+    "median_m": 1.4436073303222656,
+    "p10_m": -1.4162101745605469,
+    "p90_m": 3.7316150665283203,
+    "fraction_model_below_dtm_seabed": 0.18756596184815372,
+    "n_dtm_cells": 29873,
+    "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+   },
+   "vertical_mapping": "the model cell's deepest wet level; not mapped to local near-bottom compartments",
+   "borrowing_semantics": "replace overlap contributions if poorly supported; diagnostics retained",
+   "nearest_wet_cell_if_poorly_supported": null,
+   "status": "supported"
+  },
+  "S7": {
+   "sector_area_km2": 91.319,
+   "area_in_wet_model_cells_km2": 57.148,
+   "area_in_dry_model_cells_km2": 34.171,
+   "wet_fraction": 0.626,
+   "wet_cells": [
+    {
+     "cell": [
+      2,
+      5
+     ],
+     "lon": 13.541666984558105,
+     "lat": 45.52083206176758,
+     "overlap_km2": 14.555814208259969,
+     "model_depth_m": 16.5,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945
+     ],
+     "deepest_wet_level_m": 16.270586013793945,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 4.079414367675781,
+      "p10_m": -5.120586395263672,
+      "p90_m": 6.479413986206055,
+      "fraction_model_below_dtm_seabed": 0.3295194485157231,
+      "n_dtm_cells": 1545,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.2547
+    },
+    {
+     "cell": [
+      3,
+      8
+     ],
+     "lon": 13.666666984558105,
+     "lat": 45.5625,
+     "overlap_km2": 11.664744852213714,
+     "model_depth_m": 15.8,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945
+     ],
+     "deepest_wet_level_m": 16.270586013793945,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 1.7294139862060547,
+      "p10_m": -8.591960430145264,
+      "p90_m": 4.829414367675781,
+      "fraction_model_below_dtm_seabed": 0.39875987493909615,
+      "n_dtm_cells": 1239,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.2041
+    },
+    {
+     "cell": [
+      2,
+      4
+     ],
+     "lon": 13.5,
+     "lat": 45.52083206176758,
+     "overlap_km2": 10.024925181218453,
+     "model_depth_m": 20.9,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 3.251789093017578,
+      "p10_m": -2.856210708618164,
+      "p90_m": 4.401788711547852,
+      "fraction_model_below_dtm_seabed": 0.20586912743905436,
+      "n_dtm_cells": 1064,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.1754
+    },
+    {
+     "cell": [
+      3,
+      7
+     ],
+     "lon": 13.625,
+     "lat": 45.5625,
+     "overlap_km2": 8.549456509015982,
+     "model_depth_m": 19.2,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 1.8017902374267578,
+      "p10_m": -6.948210716247559,
+      "p90_m": 2.551790237426758,
+      "fraction_model_below_dtm_seabed": 0.19166224931197917,
+      "n_dtm_cells": 908,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.1496
+    },
+    {
+     "cell": [
+      3,
+      6
+     ],
+     "lon": 13.583333015441895,
+     "lat": 45.5625,
+     "overlap_km2": 6.647763243983462,
+     "model_depth_m": 20.6,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 3.2017898559570312,
+      "p10_m": 2.551790237426758,
+      "p90_m": 4.151788711547852,
+      "fraction_model_below_dtm_seabed": 0.015583037087620297,
+      "n_dtm_cells": 706,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.1163
+    },
+    {
+     "cell": [
+      3,
+      5
+     ],
+     "lon": 13.541666984558105,
+     "lat": 45.5625,
+     "overlap_km2": 3.1263319841005193,
+     "model_depth_m": 23.1,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695,
+      22.706392288208008
+     ],
+     "deepest_wet_level_m": 22.706392288208008,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 0.7436084747314453,
+      "p10_m": 0.2936077117919922,
+      "p90_m": 1.6436080932617188,
+      "fraction_model_below_dtm_seabed": 0.009037040835039329,
+      "n_dtm_cells": 332,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0547
+    },
+    {
+     "cell": [
+      4,
+      8
+     ],
+     "lon": 13.666666984558105,
+     "lat": 45.60416793823242,
+     "overlap_km2": 1.1950921741063163,
+     "model_depth_m": 21.0,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695
+     ],
+     "deepest_wet_level_m": 19.398210525512695,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": 1.9517898559570312,
+      "p10_m": 0.6017894744873047,
+      "p90_m": 2.251789093017578,
+      "fraction_model_below_dtm_seabed": 0.03149738951701335,
+      "n_dtm_cells": 127,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0209
+    },
+    {
+     "cell": [
+      4,
+      9
+     ],
+     "lon": 13.708333015441895,
+     "lat": 45.60416793823242,
+     "overlap_km2": 1.1104064215709313,
+     "model_depth_m": 13.6,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227
+     ],
+     "deepest_wet_level_m": 13.318384170532227,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -0.9683837890625,
+      "p10_m": -10.329293251037598,
+      "p90_m": 4.7816162109375,
+      "fraction_model_below_dtm_seabed": 0.5677980095021763,
+      "n_dtm_cells": 118,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0194
+    },
+    {
+     "cell": [
+      2,
+      3
+     ],
+     "lon": 13.458333015441895,
+     "lat": 45.52083206176758,
+     "overlap_km2": 0.2732245679249002,
+     "model_depth_m": 27.1,
+     "wet_levels_m": [
+      1.0182366371154785,
+      3.1657474040985107,
+      5.464963436126709,
+      7.920377254486084,
+      10.536603927612305,
+      13.318384170532227,
+      16.270586013793945,
+      19.398210525512695,
+      22.706392288208008,
+      26.20039939880371
+     ],
+     "deepest_wet_level_m": 26.20039939880371,
+     "dtm_minus_deepest_wet_level": {
+      "median_m": -1.3503990173339844,
+      "p10_m": -3.150400161743164,
+      "p90_m": -0.6003990173339844,
+      "fraction_model_below_dtm_seabed": 0.965518253943074,
+      "n_dtm_cells": 29,
+      "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+     },
+     "weight": 0.0048
+    }
+   ],
+   "dtm_minus_deepest_wet_level": {
+    "median_m": 2.2794132232666016,
+    "p10_m": -5.098210334777832,
+    "p90_m": 5.229413986206055,
+    "fraction_model_below_dtm_seabed": 0.2487247833572729,
+    "n_dtm_cells": 6068,
+    "representativeness_flag": "UNRESOLVED_BELOW_DTM_SEABED"
+   },
+   "vertical_mapping": "the model cell's deepest wet level; not mapped to local near-bottom compartments",
+   "borrowing_semantics": "replace overlap contributions if poorly supported; diagnostics retained",
+   "nearest_wet_cell_if_poorly_supported": null,
+   "status": "supported"
+  }
+ },
+ "model_cells_shared_by_sectors": {
+  "6,5": [
+   "S1",
+   "S6"
+  ],
+  "5,3": [
+   "S1",
+   "S6"
+  ],
+  "5,4": [
+   "S1",
+   "S6"
+  ],
+  "7,5": [
+   "S1",
+   "S2",
+   "S6"
+  ],
+  "6,6": [
+   "S1",
+   "S6"
+  ],
+  "5,5": [
+   "S1",
+   "S6"
+  ],
+  "4,3": [
+   "S1",
+   "S6"
+  ],
+  "4,2": [
+   "S1",
+   "S6"
+  ],
+  "7,6": [
+   "S1",
+   "S2",
+   "S3",
+   "S6"
+  ],
+  "7,7": [
+   "S2",
+   "S3",
+   "S6"
+  ],
+  "7,8": [
+   "S3",
+   "S6"
+  ],
+  "6,8": [
+   "S3",
+   "S5",
+   "S6"
+  ],
+  "6,9": [
+   "S3",
+   "S4",
+   "S5",
+   "S6"
+  ],
+  "4,9": [
+   "S5",
+   "S6",
+   "S7"
+  ],
+  "5,9": [
+   "S5",
+   "S6"
+  ],
+  "4,8": [
+   "S5",
+   "S6",
+   "S7"
+  ],
+  "3,5": [
+   "S6",
+   "S7"
+  ],
+  "3,6": [
+   "S6",
+   "S7"
+  ],
+  "3,7": [
+   "S6",
+   "S7"
+  ],
+  "2,4": [
+   "S6",
+   "S7"
+  ],
+  "3,8": [
+   "S6",
+   "S7"
+  ],
+  "2,3": [
+   "S6",
+   "S7"
+  ],
+  "2,5": [
+   "S6",
+   "S7"
+  ]
+ }
+}

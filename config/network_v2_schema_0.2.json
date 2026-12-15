@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "network-v2-schema/0.2",
+  "title": "Sentinel Blu network v2 schema extension",
+  "description": "Semantic validator: scripts/build_network.py validate / validate_support. Legacy validators deliberately reject the two new subtypes.",
+  "type": "object",
+  "required": ["meta"],
+  "properties": {
+    "meta": {"type": "object", "required": ["version", "schema_version"], "properties": {"version": {"const": "draft-2.0"}, "schema_version": {"const": "network-v2-schema/0.2"}}},
+    "nodes": {"type": "array", "minItems": 70, "maxItems": 70, "items": {"$ref": "#/$defs/node"}},
+    "candidates": {"type": "array", "items": {"$ref": "#/$defs/candidate"}}
+  },
+  "$defs": {
+    "node": {"type": "object", "required": ["id", "kind", "sim_role", "children", "partition", "activation", "state_basis", "spatial_support", "aggregate_method"], "properties": {"sim_role": {"enum": ["leaf", "aggregate", "forcing", "pool", "diagnostic"]}}},
+    "support": {
+      "type": "object", "required": ["sources", "locator", "evidence_subtype", "evidence_category", "confidence", "mapping_rationale", "geographic_applicability", "taxonomic_applicability"],
+      "properties": {"evidence_subtype": {"enum": ["trait_database", "interaction_database"]}, "evidence_category": {"const": "INFERRED"}, "confidence": {"const": "low"}},
+      "allOf": [
+        {"if": {"properties": {"evidence_subtype": {"const": "trait_database"}}}, "then": {"required": ["trait_source_row", "trait_columns_scores", "genus_transfer"]}},
+        {"if": {"properties": {"evidence_subtype": {"const": "interaction_database"}}}, "then": {"required": ["original_record_id", "original_study_id", "cache_locator", "endpoint_mapping", "deduplication_key"]}}
+      ]
+    },
+    "candidate": {"type": "object", "required": ["id", "source", "target", "support", "enabled", "weights"], "properties": {"enabled": {"const": false}, "weights": {"maxItems": 0}, "support": {"$ref": "#/$defs/support"}}}
+  }
+}

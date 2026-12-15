@@ -1,0 +1,2326 @@
+{
+  "version": "task19/0.1",
+  "currency": "A",
+  "leaves": [
+    {
+      "leaf": "C_BAC",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:0128972c8473e6416886",
+        "ref:0714780e713666ff6ec3",
+        "ref:f0dc8fb101f8977d94c8",
+        "ref:7588fe4b5b75b7fc2fde",
+        "ref:66658b249bf615d5d0b0",
+        "ref:17f8c1fd6a78dbb335a8",
+        "ref:ba1701a4977702ca500e",
+        "ref:6ed0c9debba497785314",
+        "ref:5eb6117424741ec17f8a",
+        "ref:b7b5cd9640c0fe22befe",
+        "ref:c83e84eb6b086ad7f9a1",
+        "ref:ff47342354c37bd80c13",
+        "ref:7329c9e2288608694911",
+        "ref:e7dac3266cb75c80ec97",
+        "ref:ca29658c551ff05cefc5",
+        "ref:b8267ae70c95ffab339e",
+        "ref:19f47a15cdd2b7f05290",
+        "ref:f1d0ae786ac7823db106",
+        "ref:864f585aa88e0839d788",
+        "ref:559db17bb874f4b0a07d",
+        "ref:6479d64f3894f29e08f6",
+        "ref:a1b64324eba8bea767a9",
+        "ref:2cdd862d3e5c6792f97a",
+        "ref:dd41b3a3251abafd0a24",
+        "ref:dff4864407826475dd47",
+        "ref:e371ce2cb88a1418a24c",
+        "ref:3e89f9800452b2bd8af5",
+        "ref:96d0073caefac43fc0b9",
+        "ref:c2501dd1282dfa7382a3",
+        "ref:9f13333b125950873ce2",
+        "ref:7ba0155307c9e995a9f2",
+        "ref:7223222d19d947651d64",
+        "ref:0def62aa600fb4fc1b7b",
+        "ref:2ce8167b0c0a150cb5bf",
+        "ref:7f4f7b2f29d7a57eb876",
+        "ref:ee730f24d85c2028b9fa"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "cell/l"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": false,
+      "food_diet_id": "barausse2009:Pelagic bacteria",
+      "food_inherited": false,
+      "food_inert": true,
+      "food_unavailable_reason": "constant P=1"
+    },
+    {
+      "leaf": "C_CIL",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:b36de833d6ef0c7a8440",
+        "ref:5f2fbc9d012a372935ab",
+        "ref:3bb8aa8d01e6012f26d8",
+        "ref:e80e6d11287b31d47690",
+        "ref:ff410e8449ac38e88d26",
+        "ref:6f477b8bc76f50f6ceee",
+        "ref:b413a8b1759e934b9e8b",
+        "ref:10429664f5ffb485a37b",
+        "ref:4a4d53fb948343732613",
+        "ref:d42f7df151b57a82428c",
+        "ref:1f53790c449d02305a03",
+        "ref:96358df6e99d1ee9e24d",
+        "ref:b33b99618eb3ae762ee2",
+        "ref:944e22fe13ac0b2dbd85",
+        "ref:7b840258925de739dd89",
+        "ref:e441ddcb09beb8e50585",
+        "ref:369095ca0f3d17862da7",
+        "ref:e84758baa4ca355add08",
+        "ref:b0ea46d64d59c5d33ea2",
+        "ref:6ce84f25292acde2cabc",
+        "ref:0a062e4af4f11fbc7960",
+        "ref:48449a2c27c26f0a3707",
+        "ref:bdf76c0f771e102dfe60",
+        "ref:c75d567952bdc42e1327",
+        "ref:717d69ed77f0956f889b",
+        "ref:8275db10f853bbb2d5d5",
+        "ref:ce206c2a1bfca6b7bc7c",
+        "ref:b90658f030bf4c73b182",
+        "ref:0e4583a960610d19c2b2",
+        "ref:b9377a1ec7daebf7cd0a",
+        "ref:9efc8fa073531a16740f",
+        "ref:d5d70b91e97a876d3236",
+        "ref:43073c6b0e001f9ce28c",
+        "ref:44b1df5adda3aafd416b",
+        "ref:822c199023ed5a921243",
+        "ref:9adbbe1257907eafb3c4",
+        "ref:8dde58fb3563d1888e22",
+        "ref:31da274480a0a4a7e565",
+        "ref:472966d8321b5bdb6c3e",
+        "ref:01fd502c3e5b1e9bd685",
+        "ref:b3348c5b1d3c81f20970",
+        "ref:9f67ae6e3681d782228a",
+        "ref:f668bf621da55017c123",
+        "ref:9b4514ff8139cf00c1f6",
+        "ref:2a57881f1ae54e37f9e0",
+        "ref:01112707e2dcbf65c770",
+        "ref:6e6234c3349dabe92246",
+        "ref:6309fbf5a311b6e4871b",
+        "ref:5d16a8a0623e56366b13",
+        "ref:1271b0ae6d7d102407fb",
+        "ref:9af24e4b3ff13ab0a18e",
+        "ref:2386568f16c79b1e4fb3",
+        "ref:7d417ec2d04dff5625b8",
+        "ref:654bbb806dbe62e2e840",
+        "ref:6cbd53c5e8745f360dc9",
+        "ref:0d5d3bc95211f8d03cde",
+        "ref:afe7a3438aff0946fa2f",
+        "ref:81ed25ef7745c369151b",
+        "ref:96293713f2c481e59cee",
+        "ref:ad0558e8646df39e4718",
+        "ref:7ceafb7e86171a918c9e",
+        "ref:54a4e2f7f431539fce00",
+        "ref:5786d782609b9ddb8265",
+        "ref:1f128f29b7d837db993f",
+        "ref:0c292447caa5aec0b637",
+        "ref:3caa09022254e6fda27d",
+        "ref:bce806611b0a810e0f7b",
+        "ref:8670c24fa038593a66b1",
+        "ref:c14b0fd705ee72366c4a",
+        "ref:d0e1458d80e40a2ab747",
+        "ref:4643f11ff9d536087ec3",
+        "ref:2c2a13d59b7512bbf283"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "ind L-1"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": false,
+      "food_diet_id": "libralato2006:microzooplancton",
+      "food_inherited": true,
+      "food_inert": true,
+      "food_unavailable_reason": "constant P=1"
+    },
+    {
+      "leaf": "C_HDINO",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:0426ca17c727266226f4",
+        "ref:443b224afe5d07f04824",
+        "ref:c4c3f2fa5ef2ee736767",
+        "ref:50cecd1df7f3b79d4d80",
+        "ref:5dc4ffb99ec3f7f7f44a",
+        "ref:e37fafec332756f7642f",
+        "ref:5665ba70f24cbda32f14",
+        "ref:14c55dd78ca1521bf7b8",
+        "ref:ab161646f8c526cd9028",
+        "ref:c4bbb9977107cb7c79e4",
+        "ref:dc7b7d5d98786686c855",
+        "ref:abf0fd7acb16342a7d41",
+        "ref:832e8546657b9bf9d860",
+        "ref:b6f7510afd244aeef72d",
+        "ref:3612e9a100c3cf5bd775",
+        "ref:08929c97dabb1a891139",
+        "ref:bcbfb639e741178bb1a4",
+        "ref:8a6b88b270a12bb865ae",
+        "ref:03143123c3712491aeaa",
+        "ref:5db9fbef0d6394c150f3",
+        "ref:e764d5b897ce4e0206ed",
+        "ref:15862e86e335562b4414",
+        "ref:8736dfa9d4f067bba2a2",
+        "ref:628106f4fe480ad37812",
+        "ref:37c20d1779cb962ed2e3",
+        "ref:ba831b68934c68cce69e",
+        "ref:fea859e40790b4cfc1c7",
+        "ref:22e18ba6a6c0c6e3157d",
+        "ref:e67b49842d103c1beefb",
+        "ref:927ab6aed78628ad7180",
+        "ref:83020b779be58b886bcf",
+        "ref:3bbab6d2149888dc524c",
+        "ref:3a8e6164b7fe453b667f",
+        "ref:9127d00fbb9f120557f7",
+        "ref:ff43a2f672ba5a0113d5",
+        "ref:d5183b401f87bf900aa1"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "ind L-1"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": false,
+      "food_diet_id": "libralato2006:microzooplancton",
+      "food_inherited": true,
+      "food_inert": true,
+      "food_unavailable_reason": "constant P=1"
+    },
+    {
+      "leaf": "C_HNF",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": 1,
+      "basis": "dimensionless flat reference index; no absolute magnitude",
+      "seasonality": "flat SYNTHETIC",
+      "label": "SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-REF1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": false,
+      "food_diet_id": null,
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": "no eligible direct diet or compatible inheritance"
+    },
+    {
+      "leaf": "C_MICZ_OTHER",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:0feafbd285a3c2ae0f18",
+        "ref:82e3c9c5dd87fe387384",
+        "ref:b5d348e42e485ea04ef2",
+        "ref:eb5da5ca008694b1878f",
+        "ref:cae5417ee49ea68122f5",
+        "ref:ee7b89449890a67afe8d",
+        "ref:030d6a509bac288d7a3d",
+        "ref:742dbd72540435db1ff1",
+        "ref:3c88422ca248ba4c84cf",
+        "ref:5872f51c06fc053f5d9b",
+        "ref:0c30f039372a7226bae6"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "ind L-1"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": false,
+      "food_diet_id": "libralato2006:microzooplancton",
+      "food_inherited": true,
+      "food_inert": true,
+      "food_unavailable_reason": "constant P=1"
+    },
+    {
+      "leaf": "C_NANO",
+      "enabled": false,
+      "role": "withheld",
+      "reference_ids": [],
+      "integration_available": false,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "Number per litre"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "A-TX3: withheld",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": false,
+      "food_diet_id": null,
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": "no eligible direct diet or compatible inheritance"
+    },
+    {
+      "leaf": "C_NOCT",
+      "enabled": false,
+      "role": "constraint",
+      "reference_ids": [
+        "ref:98d73102ef9ee69bc126",
+        "ref:cbdb0c5325a6732b0b06",
+        "ref:9b7621f3e13d8b9d964a",
+        "ref:b96063fc2ea71e3ff779",
+        "ref:3bcc3a8f22dedc57a42e",
+        "ref:a4b4ce54c3c2436bf80c",
+        "ref:cd5b64572934af093a19",
+        "ref:cab1088d7ec617084901",
+        "ref:8a2c68ecf77402713916",
+        "ref:c19464318b7a29fff388",
+        "ref:001010c522b6c09a944b"
+      ],
+      "integration_available": false,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "individuals/m3"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "A-NOC2: C_HDINO owns active R-N state",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": false,
+      "food_diet_id": null,
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": "no eligible direct diet or compatible inheritance"
+    },
+    {
+      "leaf": "C_PICO",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:83e30229e2fdb2e39e90",
+        "ref:4957bf2b9bc77cd93925",
+        "ref:92db273a67701a338845",
+        "ref:e5eeb1d16a1b96549e65",
+        "ref:a2b97b6633ed296fce02",
+        "ref:9e2997693d666c87b6ca",
+        "ref:2181117fed96a3e1604a",
+        "ref:02de56931c7b54e0d38e",
+        "ref:0af2093b6c0c16a80b46",
+        "ref:f78b7e91d4d93d1de6d1",
+        "ref:eab2bae32397f89e3c0b",
+        "ref:0cd938d6187ae1a88039",
+        "ref:d02f027fefbb90757804",
+        "ref:2d8cf611d3c64b077c4f",
+        "ref:c51081c24f1a00b29e8e",
+        "ref:3fbd015ddfdd5a00ea7d",
+        "ref:3642c0175194b3e3886a",
+        "ref:90de2ff50bc8e6eae73e",
+        "ref:eb59ee9c49c7a4fa6db5",
+        "ref:ecfc47c1001f78f9e9ab",
+        "ref:7e758e1b7505045ac1b7",
+        "ref:fb7cf179359ac3ebc55e",
+        "ref:c9056168a3fe1071e341",
+        "ref:b43317ffa3586e0146c5",
+        "ref:393bde74ae5c4e5f3d01",
+        "ref:7c78077d2eb425ca845b",
+        "ref:f675a49992a6432a6675",
+        "ref:93b63df66958bec3ccc1",
+        "ref:11f76d22c195d2063e5f",
+        "ref:64d1633ead28db756be3",
+        "ref:385ad5288d81e26d04bd",
+        "ref:0fbc074fe7e92b5eae2c",
+        "ref:9f0b897225996104f9df",
+        "ref:1b4ed08cc8afe0a323fb",
+        "ref:98359d7b1f99165953bd",
+        "ref:19515d862e97e48e1107"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "cell/l"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": false,
+      "food_diet_id": null,
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": "no eligible direct diet or compatible inheritance"
+    },
+    {
+      "leaf": "D_DIAT",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:0e6d2b3fd08a151f9b38",
+        "ref:c45d00868393d2a2a28a",
+        "ref:8e93ce0974a6b2c4cbc1",
+        "ref:e8a89dcccef26e140d72",
+        "ref:1a10741b82eda096e751",
+        "ref:8c356ef0bff88ffae2a5",
+        "ref:8bc18b04d238ba99f6d5",
+        "ref:552df7fad43a6189f809",
+        "ref:99f88299a171fd0d401c",
+        "ref:fa47c18c36677b91b76e",
+        "ref:3dd453dbdd1b120e940b",
+        "ref:d09d093e25de25086a26",
+        "ref:9da0811a4ed20a680cf0",
+        "ref:2b9d1370b78da7557910",
+        "ref:f50231fb51aa8f484805",
+        "ref:80e17e31d3753763cc18",
+        "ref:9ffa78a89c3df6305b5d",
+        "ref:bfff9c7d28339706318b",
+        "ref:ae8955d609b4146ae36c",
+        "ref:4aa41e9364b9b142af73",
+        "ref:94bcf597f891e7920fb2",
+        "ref:f035853d14ceebace7f0",
+        "ref:7d999baeeb855651711c",
+        "ref:2095db1d22e8ab3a2952",
+        "ref:dfe4c1aafc5bd9107721",
+        "ref:864941717a76a66f79f8",
+        "ref:47f9d6838f32c285db66",
+        "ref:46ec6da82be51064dd1c",
+        "ref:caca91bb04197643c307",
+        "ref:f58bdee7da17f08b1405",
+        "ref:4a0f70adee27c11c6006",
+        "ref:c751ad0a5691f42b14cd",
+        "ref:57f14b4502d25b8fc213",
+        "ref:68dd7b01e8c408275969",
+        "ref:3bb4bff7e73ce1dc5371",
+        "ref:9a595082c33e009e5098",
+        "ref:83db16a0c164da35e0d6",
+        "ref:23d4b2f9d16bc734362d",
+        "ref:22e06d3af012c6182f9c",
+        "ref:c6ea6dc90791bea35b03",
+        "ref:c0e77e8dbd2093c97bd4",
+        "ref:ed89db0717d62d742d60",
+        "ref:641a82cef54ad033f131",
+        "ref:eff3dcca8dbcffd820ff",
+        "ref:2d4591bd719a4b39b753",
+        "ref:efecc5add33d0b292897",
+        "ref:d8982d1c741d33a5b4fa",
+        "ref:c8dafa7625f8d52608f0"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "Number per litre"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": false,
+      "food_diet_id": null,
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": "no eligible direct diet or compatible inheritance"
+    },
+    {
+      "leaf": "D_DINO",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:dcea90d8e78a9a401960",
+        "ref:e94e4c93d315a760df1e",
+        "ref:b47957b8655f0868ac41",
+        "ref:27f93b0ac331228d81f0",
+        "ref:d493028d93235a597ae1",
+        "ref:df014dc9e501613adcdf",
+        "ref:963f3ba5c8cae14a333b",
+        "ref:49f891f1baa80404b523",
+        "ref:f62da6993f87be2cab42",
+        "ref:246fb1b06dedb49ea884",
+        "ref:87ad4e74da01e3b3e49e",
+        "ref:069beb16b7a5be16fb34",
+        "ref:1632b29360c43202e897",
+        "ref:03899ab56e1340a953da",
+        "ref:09e7cfdbdfcf14ffd7c3",
+        "ref:7d8db141063e97d8020d",
+        "ref:1b7331ec8ede296166c3",
+        "ref:48861b11f88a0e98c8f0",
+        "ref:5cbf67f08071f5ad7cac",
+        "ref:714e9e4698f575f1e4b4",
+        "ref:4cffbd15703f0bd9560e",
+        "ref:f59ece16b19ece98d4bf",
+        "ref:bb90a13f4fa07ff6d4ca",
+        "ref:f8059ffa989961184681",
+        "ref:15c41ae3ed98eac6e161",
+        "ref:5d066df0911fed0e883b",
+        "ref:97aedbbd5e378c4f7495",
+        "ref:9ea6185d3dbd853c90fa",
+        "ref:ed9527a0568655e96be6",
+        "ref:485822eeee45fa9d0525",
+        "ref:c8959b1c455fb5e1c999",
+        "ref:bd3ed639b9d25ac8eea8",
+        "ref:55a3219a21c19d9939aa",
+        "ref:46046d44bff6d37b20fb",
+        "ref:5a07112ece1f9118c8d3",
+        "ref:700167a0f9eb1542d971",
+        "ref:0f240118bcc4982b7646",
+        "ref:4f6afc51213811041bca",
+        "ref:cf72b12e1bed16e0b21e",
+        "ref:8a9d12fc77ff5be43b60",
+        "ref:4a49b711ef94b5972741",
+        "ref:bae3e14a420fa299c4e8",
+        "ref:19cb6c921cc903e16569",
+        "ref:5a4677d9125017d8e64b",
+        "ref:a9ee2f5abfc0ef4550fa",
+        "ref:cacd129559373b9f7802",
+        "ref:6490c5a4a6c3b9333b4e",
+        "ref:f2e422c20ce7db108373"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "Number per litre"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": false,
+      "food_diet_id": null,
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": "no eligible direct diet or compatible inheritance"
+    },
+    {
+      "leaf": "D_MACRO",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": 1,
+      "basis": "dimensionless flat reference index; no absolute magnitude",
+      "seasonality": "flat SYNTHETIC",
+      "label": "SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-REF1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": false,
+      "food_diet_id": null,
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": "no eligible direct diet or compatible inheritance"
+    },
+    {
+      "leaf": "D_SEAG",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": 1,
+      "basis": "dimensionless flat reference index; no absolute magnitude",
+      "seasonality": "flat SYNTHETIC",
+      "label": "SYNTHETIC",
+      "sectors": [
+        "S5",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-REF1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": false,
+      "food_diet_id": null,
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": "no eligible direct diet or compatible inheritance"
+    },
+    {
+      "leaf": "E_APP",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:2c1d564fc27b97d4eff3",
+        "ref:f6a4f240e5d4280990cf",
+        "ref:6948b4b898fbae0cf186",
+        "ref:3ec95a1b9851d9473aef",
+        "ref:559909eb5dcc822adbe8",
+        "ref:839367de8c569ca4af5e",
+        "ref:57258b090f5c02c42d42",
+        "ref:0357bdbe783b72b7f13f",
+        "ref:263608d13e1e0dad0366",
+        "ref:b6696f748ecceddf5a1d",
+        "ref:cf7f74a6c5da5ef3aad8",
+        "ref:740c6f45f8d1e2a2775f",
+        "ref:92bf2c08248298d258f4",
+        "ref:ed378209bf05be0a9c6c",
+        "ref:16d89aafe4f7e4d44de1",
+        "ref:d551e07c4297c032a3c3",
+        "ref:2e3d5bac6dc86650efed",
+        "ref:438b274dbe92add2ff3e",
+        "ref:2fc0e56519a38d07df0c",
+        "ref:b8246abab6a665c5c27b",
+        "ref:00eb7499c6fe1efc36a4"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "individuals/m3"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": true,
+      "food_diet_id": "barausse2009:Zooplankton",
+      "food_inherited": true,
+      "food_inert": false,
+      "food_unavailable_reason": null
+    },
+    {
+      "leaf": "E_CHAET",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:c7139a291100d4b8cd0a",
+        "ref:de8cf868534f678bc281",
+        "ref:dce7ede87f99de86339b",
+        "ref:eb31fc560647b47daba9",
+        "ref:1a8b528b46a75c92ab49",
+        "ref:ded2513f285c500ae819",
+        "ref:8fa1aef3d53a229329c1",
+        "ref:581f48ceb9738299910b",
+        "ref:d2cd5e183e2b14082e49",
+        "ref:f08fcb459ea97c37f63d",
+        "ref:e8a469aa6944080030b3",
+        "ref:d6c4e3232c93e5d42b12",
+        "ref:a33128a213036fca5302",
+        "ref:ecbb7bd214296bbb9a47",
+        "ref:da1fe4bedea0855caa20",
+        "ref:5590e1b668bb08decbce",
+        "ref:86a50bd0e41622830f0b",
+        "ref:ec824925d789c03395be",
+        "ref:0d10229c460f2d9f990c"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "individuals/m3"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": false,
+      "food_diet_id": null,
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": "no eligible direct diet or compatible inheritance"
+    },
+    {
+      "leaf": "E_CLAD",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:24a8ac67ce45cfb1e86b",
+        "ref:7361baac472fe6a179c5",
+        "ref:3d64173dd5860820cd23",
+        "ref:ac2e700b8edbcf30069b",
+        "ref:67ce174b170dd6330ace",
+        "ref:963724742957c7c498ec",
+        "ref:9586f043b61ad022a7fb",
+        "ref:c59bb55e5e2e8315f28d",
+        "ref:ecc2fcad9a3b7f78b2d1",
+        "ref:a2ddc300d3563c3830e3",
+        "ref:9330539b563ae634d57e",
+        "ref:c69c06164d829cd1f16e",
+        "ref:d9710d72fb4309d04b48",
+        "ref:25793a06e010d1df7a97",
+        "ref:11432814690b05be6243",
+        "ref:807cac7ec7eead7c7766",
+        "ref:644f0379517d1a8366ac",
+        "ref:d942fe3e805adfcc72e2",
+        "ref:76d75c1e91077920e9b4",
+        "ref:c0c17e58d0176e67278f",
+        "ref:50b1167120dd6dbe7702"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "individuals/m3"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": true,
+      "food_diet_id": "barausse2009:Zooplankton",
+      "food_inherited": true,
+      "food_inert": false,
+      "food_unavailable_reason": null
+    },
+    {
+      "leaf": "E_COP",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:8cf0c821c7ede813cb83",
+        "ref:eb042495c2d559da33e9",
+        "ref:3d41bc38bf695195fbae",
+        "ref:40499d33eb703626853c",
+        "ref:5c3efbce2c91a46fee1a",
+        "ref:c149dec9957e3c172001",
+        "ref:cbc53a1d775ae138c6c5",
+        "ref:40a12ce877db6d8b801f",
+        "ref:a840299c3762235e5aa3",
+        "ref:48accdce8d6c0f643f9a",
+        "ref:340945ff4e3cb383e05c",
+        "ref:ae1834890e6b1c134c47",
+        "ref:2536b9df20ee893d77f7",
+        "ref:416645e5508bc120e22b",
+        "ref:fb76ae1eabff12d107ec",
+        "ref:4e61976ace9fd3be73c0",
+        "ref:32264ca15598f7e93822",
+        "ref:ce017d7b4adc151100b6",
+        "ref:553b019989672db345fc",
+        "ref:512e338ec29e58c06e21",
+        "ref:a47449b0c680525d0821"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "individuals/m3"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": true,
+      "food_diet_id": "barausse2009:Zooplankton",
+      "food_inherited": true,
+      "food_inert": false,
+      "food_unavailable_reason": null
+    },
+    {
+      "leaf": "E_DECL",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:be304f9c75c4462be0bf",
+        "ref:16cba3fecf11bdf785f3",
+        "ref:47f2186a9a5bf73db132",
+        "ref:e625dfd3dc92df0f1d3a",
+        "ref:a0935bca287c4b4361bc",
+        "ref:580e14f66ec7d34ef0c5",
+        "ref:3f88cd264cddbd23b2c5",
+        "ref:c93aaa42bea34559f202",
+        "ref:3d1893ecb9decdf5a923",
+        "ref:75ffebec4e511da6302d",
+        "ref:d7c642b914ab2d169d41",
+        "ref:33f812e4060090494752",
+        "ref:aeae5621f28277eaf466",
+        "ref:5df034f154d5f00f311a",
+        "ref:12e8d782ddb2d0ea3121",
+        "ref:aca6243d2b0a59bf1a01",
+        "ref:c7ff9b4837dc376a6908",
+        "ref:b0c03fc4adf0b07264de",
+        "ref:f58f8e0c3bf336504b76"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "individuals/m3"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": true,
+      "food_diet_id": "barausse2009:Zooplankton",
+      "food_inherited": true,
+      "food_inert": false,
+      "food_unavailable_reason": null
+    },
+    {
+      "leaf": "E_ICHT",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:1d430e7f8f1ad48ce9c7",
+        "ref:eea5a668b01a11771973",
+        "ref:7c32df172f7ab8fd2033",
+        "ref:729747b4ab6b71a16623",
+        "ref:564c40db75a2bdb50d44",
+        "ref:b5639fc898dd0c46584c",
+        "ref:7876894cebc9906f58aa",
+        "ref:9eb4a05920788ec140eb",
+        "ref:b5b705a7c79e90238004",
+        "ref:07c7205af1c9d01125ed",
+        "ref:7ba541554b4f45a71b47",
+        "ref:544588dad0e400c5c8d0",
+        "ref:b62dfd2ce46328199dfa",
+        "ref:9b7808dacec61fb2bca6",
+        "ref:ea937666e5c3a82c2a68",
+        "ref:880766941dfe3f95d750"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "individuals/m3"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": false,
+      "food_diet_id": null,
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": "no eligible direct diet or compatible inheritance"
+    },
+    {
+      "leaf": "E_MEROB",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:05831d52ce867178b9ec",
+        "ref:a18424b1f0eb300f0a63",
+        "ref:58d5dc7f3710719c662a",
+        "ref:b85e35ca25880f2cbd21",
+        "ref:2d79ddbe7dba85f58fb2",
+        "ref:570374f49c6d8a51200b",
+        "ref:d60c3b80d9be8974a6e3",
+        "ref:80e9bfe5d72ab5886910",
+        "ref:142ebebc150cb7855946",
+        "ref:558c7d082ab8c5d73eb0",
+        "ref:283e4a1b6815aec2013a",
+        "ref:cee4b9be63c518b516dc",
+        "ref:c3cabfff7e49a7855827",
+        "ref:5e9bd8c5474fe2fab5c2",
+        "ref:c9f1f57846ab86acb8c6",
+        "ref:cec98dd55c79051bc4b7",
+        "ref:86d6f122cd3f4e1cf53e",
+        "ref:e95b0046189ea0c6e3cd",
+        "ref:8f7185a3d5f86399bc91",
+        "ref:b21a5f50b4c4f75f0b38",
+        "ref:981c74718b945127dd7e"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "individuals/m3"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": true,
+      "food_diet_id": "barausse2009:Zooplankton",
+      "food_inherited": true,
+      "food_inert": false,
+      "food_unavailable_reason": null
+    },
+    {
+      "leaf": "E_MESOZ_OTHER",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:38a9d258ea4f18698648",
+        "ref:d1e105a0d290089f4683",
+        "ref:788e03ed1c9609f187f8",
+        "ref:04e741626af77d1d6772",
+        "ref:4ceafb00e1718a9369d5",
+        "ref:6e397a3dc5339c5ff0cf",
+        "ref:d5b8cf1913df50ac3c63",
+        "ref:97c7af651e05092c7522",
+        "ref:4dc2b0b097156267b745",
+        "ref:3d68d529189ededa6d9f",
+        "ref:9fa961ff50e9cc7c401b",
+        "ref:647f05f498900da5e272",
+        "ref:f0d7882c9f44fa693257",
+        "ref:83b198a22f919beb07c2",
+        "ref:2ec05baa223ccb6ebe2e",
+        "ref:b91aad1eef9425950b57",
+        "ref:e579e0306447e9c7c5f3",
+        "ref:98de2ab38b02f465c49b",
+        "ref:a7c2bf55bbb0bbd3c4b4",
+        "ref:72d077b5ddeb85e678e1"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "individuals/m3"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": true,
+      "food_diet_id": "barausse2009:Zooplankton",
+      "food_inherited": true,
+      "food_inert": false,
+      "food_unavailable_reason": null
+    },
+    {
+      "leaf": "E_MOLL",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:656eebe277acf428550d",
+        "ref:2d17d88a28af03fccf73",
+        "ref:54e48baf4c4e5d9bb6de",
+        "ref:3519e2aec635b7ee39f5",
+        "ref:b136f1afa38c3671a34e",
+        "ref:0a93caa47b6f530501d0",
+        "ref:af1320d5631ce53d092f",
+        "ref:740699a3a0e8bd385247",
+        "ref:25f2a93966e42e324ecd",
+        "ref:170257503ff1cca5f115",
+        "ref:40466830ee53b437113e",
+        "ref:3bc9761a6e88a1f0d9e4",
+        "ref:583b58f18863d9ad26d6",
+        "ref:092cd11bc1b3370f483f",
+        "ref:6a794b9b50bf1401351d",
+        "ref:cba297cc073ec991dc01",
+        "ref:d0153d980361782c782a",
+        "ref:2eae2dba13b7df749ec1",
+        "ref:2509056c4a9081e4b73d",
+        "ref:6f287637b852338b9ef4",
+        "ref:267cacff8c4007267db8"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "individuals/m3"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": true,
+      "food_diet_id": "barausse2009:Zooplankton",
+      "food_inherited": true,
+      "food_inert": false,
+      "food_unavailable_reason": null
+    },
+    {
+      "leaf": "E_THAL",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:e5e8af0838f3d3632599",
+        "ref:abea849cb102d3cb99e8",
+        "ref:0b7d583d78fcd9a1112c",
+        "ref:7d7341597163bfaaf62a",
+        "ref:20ad8d2e437745f80132",
+        "ref:f6734a99f218626beaf9",
+        "ref:4782e9c524d177c2fab0",
+        "ref:91ed4c2896d791f2fb43",
+        "ref:4c2ef599ac8eb37b9825",
+        "ref:106a150147eccbdcf2b2"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "individuals/m3"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": true,
+      "food_diet_id": "barausse2009:Zooplankton",
+      "food_inherited": true,
+      "food_inert": false,
+      "food_unavailable_reason": null
+    },
+    {
+      "leaf": "F_AUR",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": 1,
+      "basis": "dimensionless flat reference index; no absolute magnitude",
+      "seasonality": "flat SYNTHETIC",
+      "label": "SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-REF1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": false,
+      "food_diet_id": null,
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": "no eligible direct diet or compatible inheritance"
+    },
+    {
+      "leaf": "F_HYD",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:1a14f5bb4491baa48b55",
+        "ref:fca5340c4ee4ff61b99d",
+        "ref:278164d95f88b34b50a1",
+        "ref:30e50aaf5a2622d55aa5",
+        "ref:2d1fe83b19080641d26b"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "individuals/m3"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "seasonal per source programme"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": false,
+      "food_diet_id": null,
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": "no eligible direct diet or compatible inheritance"
+    },
+    {
+      "leaf": "F_MNEM",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": 1,
+      "basis": "dimensionless flat reference index; no absolute magnitude",
+      "seasonality": "flat SYNTHETIC",
+      "label": "SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-REF1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": false,
+      "food_diet_id": null,
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": "no eligible direct diet or compatible inheritance"
+    },
+    {
+      "leaf": "F_RHIZ",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": 1,
+      "basis": "dimensionless flat reference index; no absolute magnitude",
+      "seasonality": "flat SYNTHETIC",
+      "label": "SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-REF1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": false,
+      "food_diet_id": null,
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": "no eligible direct diet or compatible inheritance"
+    },
+    {
+      "leaf": "G_BIV_OTHER",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:d31996897f4679a300ce"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "ind. m-2"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "overall historical"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": true,
+      "food_diet_id": "barausse2009:Bivalves",
+      "food_inherited": true,
+      "food_inert": false,
+      "food_unavailable_reason": null
+    },
+    {
+      "leaf": "G_BIV_SUS",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:73c13b6b3c8dd223fc64"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "ind. m-2"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "overall historical"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": true,
+      "food_diet_id": "barausse2009:Bivalves",
+      "food_inherited": true,
+      "food_inert": false,
+      "food_unavailable_reason": null
+    },
+    {
+      "leaf": "G_CRU_DEP",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [],
+      "integration_available": false,
+      "unavailable_reason": "Zero/missing compatible positive native reference; no epsilon or synthetic R baseline authorised",
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "ind. m-2"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "overall historical"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": false,
+      "food_diet_id": "libralato2006:Decapodi+Anfipodi",
+      "food_inherited": true,
+      "food_inert": false,
+      "food_unavailable_reason": "no compatible positive native reference or activation"
+    },
+    {
+      "leaf": "G_CRU_OTHER",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:c404b73bc444c3dc9154"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "ind. m-2"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "overall historical"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": true,
+      "food_diet_id": "libralato2006:Decapodi+Anfipodi",
+      "food_inherited": true,
+      "food_inert": false,
+      "food_unavailable_reason": null
+    },
+    {
+      "leaf": "G_CRU_PRED",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:cdda30f3ba8cfa8c7c0f"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "ind. m-2"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "overall historical"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": true,
+      "food_diet_id": "libralato2006:Decapodi+Anfipodi",
+      "food_inherited": true,
+      "food_inert": false,
+      "food_unavailable_reason": null
+    },
+    {
+      "leaf": "G_ECH_OTHER",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:fdb4f2d46f134a7995c8"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "ind. m-2"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "overall historical"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": false,
+      "food_diet_id": "libralato2006:Echinodermi",
+      "food_inherited": true,
+      "food_inert": true,
+      "food_unavailable_reason": "constant P=1"
+    },
+    {
+      "leaf": "G_ECH_SUS",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:2d3604a0369e3d56fa87"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "ind. m-2"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "overall historical"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": false,
+      "food_diet_id": "libralato2006:Echinodermi",
+      "food_inherited": true,
+      "food_inert": true,
+      "food_unavailable_reason": "constant P=1"
+    },
+    {
+      "leaf": "G_MYT",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": 1,
+      "basis": "dimensionless flat reference index; no absolute magnitude",
+      "seasonality": "flat SYNTHETIC",
+      "label": "SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-REF1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": true,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": false,
+      "food_diet_id": null,
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": "no eligible direct diet or compatible inheritance"
+    },
+    {
+      "leaf": "G_OTHER",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:3e4d08dc04d58252930f"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "ind. m-2"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "overall historical"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": false,
+      "food_diet_id": null,
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": "no eligible direct diet or compatible inheritance"
+    },
+    {
+      "leaf": "G_POLY_OTHER",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:3dbd0649dc49816f6abe"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "ind. m-2"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "overall historical"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": false,
+      "food_diet_id": "libralato2006:Policheti",
+      "food_inherited": true,
+      "food_inert": true,
+      "food_unavailable_reason": "constant P=1"
+    },
+    {
+      "leaf": "G_POLY_PRED",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:5bd6efcd9b709dea6e91"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "ind. m-2"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "overall historical"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": false,
+      "food_diet_id": null,
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": "no eligible direct diet or compatible inheritance"
+    },
+    {
+      "leaf": "G_POLY_SDEP",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:5aa3415a6b6e50f08e63"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "ind. m-2"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "overall historical"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": false,
+      "food_diet_id": "libralato2006:Policheti",
+      "food_inherited": true,
+      "food_inert": true,
+      "food_unavailable_reason": "constant P=1"
+    },
+    {
+      "leaf": "G_POLY_SSDEP",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [
+        "ref:06ffd63bec3220282545"
+      ],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "ind. m-2"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "overall historical"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": false,
+      "food_diet_id": "libralato2006:Policheti",
+      "food_inherited": true,
+      "food_inert": true,
+      "food_unavailable_reason": "constant P=1"
+    },
+    {
+      "leaf": "G_POLY_SUS",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [],
+      "integration_available": false,
+      "unavailable_reason": "Zero/missing compatible positive native reference; no epsilon or synthetic R baseline authorised",
+      "baseline": null,
+      "basis": {
+        "currency": "relative_change",
+        "units": [
+          "ind. m-2"
+        ],
+        "status": "reference_defined",
+        "proposed_legacy_bases": null,
+        "reference_statistic": "overall historical"
+      },
+      "seasonality": "native reference support",
+      "label": "OBSERVED; cross-sector extrapolation SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-EXP1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": false,
+      "food_diet_id": "libralato2006:Policheti",
+      "food_inherited": true,
+      "food_inert": true,
+      "food_unavailable_reason": "no compatible positive native reference or activation"
+    },
+    {
+      "leaf": "H_ANCH",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": 1,
+      "basis": "dimensionless flat reference index; no absolute magnitude",
+      "seasonality": "flat SYNTHETIC",
+      "label": "SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-REF1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": true,
+      "food_diet_id": "coll2007:European anchovy",
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": null
+    },
+    {
+      "leaf": "H_DEM",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": 1,
+      "basis": "dimensionless flat reference index; no absolute magnitude",
+      "seasonality": "flat SYNTHETIC",
+      "label": "SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-REF1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": true,
+      "food_diet_id": "libralato2006:Demersal fish",
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": null
+    },
+    {
+      "leaf": "H_PRED",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": 1,
+      "basis": "dimensionless flat reference index; no absolute magnitude",
+      "seasonality": "flat SYNTHETIC",
+      "label": "SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-REF1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": true,
+      "direct_scope_reason": null,
+      "food_response_enabled": true,
+      "food_diet_id": "libralato2006:Dicentrarchus labrax",
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": null
+    },
+    {
+      "leaf": "H_SARD",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": 1,
+      "basis": "dimensionless flat reference index; no absolute magnitude",
+      "seasonality": "flat SYNTHETIC",
+      "label": "SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-REF1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": true,
+      "food_diet_id": "borme2022:sardine:C",
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": null
+    },
+    {
+      "leaf": "H_SPEL",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": 1,
+      "basis": "dimensionless flat reference index; no absolute magnitude",
+      "seasonality": "flat SYNTHETIC",
+      "label": "SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-REF1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": true,
+      "food_diet_id": "libralato2006:Atherina+Chromis",
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": null
+    },
+    {
+      "leaf": "H_TURS",
+      "enabled": true,
+      "role": "state",
+      "reference_ids": [],
+      "integration_available": true,
+      "unavailable_reason": null,
+      "baseline": 1,
+      "basis": "dimensionless flat reference index; no absolute magnitude",
+      "seasonality": "flat SYNTHETIC",
+      "label": "SYNTHETIC",
+      "sectors": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ],
+      "assumption_ids": [
+        "A-REF1"
+      ],
+      "reason": "Task 19 activation; native support retained",
+      "hypoxia_excluded": false,
+      "direct_response_enabled": false,
+      "direct_scope_reason": "No direct oxygen response enabled under hypoxia 0.2; G_MYT contact/reference excluded",
+      "food_response_enabled": true,
+      "food_diet_id": "barausse2009:Dolphins",
+      "food_inherited": false,
+      "food_inert": false,
+      "food_unavailable_reason": null
+    }
+  ],
+  "assumptions": {
+    "A-REF1": "Flat positive index reference=1; not density, biomass or carbon",
+    "A-EXP1": "Native C1/Miramare references borrowed as relative baselines across sectors; no local observations invented",
+    "A-NOC2": "C_HDINO active; C_NOCT constraint only"
+  },
+  "inputs": {
+    "data/nodes.json": "b19a30d1149c8b55d4da673c9b48574698b2d8ceb118c749b4dc7fe08d8e5970",
+    "data/network_v2_references.json": "304c0b7e1518fbf9b2a4208992c72d24674072477693de203f938e6aaef260b1",
+    "docs/pending_references.md": "21b6b2e1f735de857d5cfe90bc6bbdea2571a78e8c35062a76c22bbd3afa4f4f"
+  },
+  "food_ledger_sha256": "b34d3185c0bc4f16c651a7cf3cac0ab5326fc645e86536c5e8fc410591d44c89"
+}

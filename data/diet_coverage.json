@@ -1,0 +1,1270 @@
+{
+ "meta": {
+  "version": "draft-0.4",
+  "note": "Coverage of every weight diet_id in edges.json, including separate non-normalised prey_preference records",
+  "residual_definition": "Expected total minus mapped, unmapped, unresolved numeric categories and import; signed, in the native basis. Null for prey preferences."
+ },
+ "diets": {
+  "barausse2009:Anchovies": {
+   "consumer": "H_ANCH",
+   "source": "barausse2009",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "E_MESOZ": 0.99,
+    "D_PHYTO": 0.01
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0,
+    "reason": "Exact closure required for the represented source values."
+   },
+   "mapped_share": 1.0,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "barausse2009:Bivalves": {
+   "consumer": "G_BIV",
+   "source": "barausse2009",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "B_DET": 0.5,
+    "D_PHYTO": 0.22,
+    "E_MESOZ": 0.06,
+    "C_BAC": 0.22
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0,
+    "reason": "Exact closure required for the represented source values."
+   },
+   "mapped_share": 1.0,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "barausse2009:Dolphins": {
+   "consumer": "H_TURS",
+   "source": "barausse2009",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "H_ANCH": 0.465,
+    "H_SARD": 0.313,
+    "H_SPEL": 0.152,
+    "H_DEM": 0.031,
+    "H_PRED": 0.03
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.006,
+    "reason": "Barausse Table 2 column 1: 12 nonzero cells, 0.001 fraction precision."
+   },
+   "mapped_share": 0.991,
+   "unmapped": {
+    "Squids": 0.005,
+    "Benthic cephalopods": 0.003
+   },
+   "residual": 0.001,
+   "import": null,
+   "rounding_note": "Barausse Table 2 column 1: 12 nonzero cells, 0.001 fraction precision.",
+   "gaps": [
+    {
+     "type": "unmapped_category",
+     "category": "Squids",
+     "value": 0.005,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Benthic cephalopods",
+     "value": 0.003,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "source_rounding",
+     "residual": 0.001,
+     "reason": "Barausse Table 2 column 1: 12 nonzero cells, 0.001 fraction precision."
+    }
+   ],
+   "completeness_status": "partial",
+   "warning": "Partial diet: do not renormalise; do not combine with other sources or bases."
+  },
+  "barausse2009:Jellyfish": {
+   "consumer": "F_GEL",
+   "source": "barausse2009",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "E_MESOZ": 0.75,
+    "D_PHYTO": 0.05,
+    "B_DET": 0.15,
+    "F_GEL": 0.05
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0,
+    "reason": "Exact closure required for the represented source values."
+   },
+   "mapped_share": 1.0,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "barausse2009:Other small pelagics": {
+   "consumer": "H_SPEL",
+   "source": "barausse2009",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "E_MESOZ": 0.972
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0005,
+    "reason": "Barausse Table 2 column 10: threshold-category transcription leaves 0.0005; no renormalisation."
+   },
+   "mapped_share": 0.972,
+   "unmapped": {
+    "Polychaetes": 0.01,
+    "Anchovies": 0.007,
+    "Sardines": 0.005,
+    "Crustacea 2": 0.003,
+    "Crustacea 1": 0.001,
+    "Gastropods": 0.001,
+    "other fish groups (each <0.001)": 0.0005
+   },
+   "residual": 0.0005,
+   "import": null,
+   "rounding_note": "Barausse Table 2 column 10: threshold-category transcription leaves 0.0005; no renormalisation.",
+   "gaps": [
+    {
+     "type": "unmapped_category",
+     "category": "Polychaetes",
+     "value": 0.01,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Anchovies",
+     "value": 0.007,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Sardines",
+     "value": 0.005,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Crustacea 2",
+     "value": 0.003,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Crustacea 1",
+     "value": 0.001,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Gastropods",
+     "value": 0.001,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "other fish groups (each <0.001)",
+     "value": 0.0005,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "source_rounding",
+     "residual": 0.0005,
+     "reason": "Barausse Table 2 column 10: threshold-category transcription leaves 0.0005; no renormalisation."
+    }
+   ],
+   "completeness_status": "partial",
+   "warning": "Partial diet: do not renormalise; do not combine with other sources or bases."
+  },
+  "barausse2009:Pelagic bacteria": {
+   "consumer": "C_BAC",
+   "source": "barausse2009",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "B_DET": 0.85,
+    "D_PHYTO": 0.15
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0,
+    "reason": "Exact closure required for the represented source values."
+   },
+   "mapped_share": 1.0,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "barausse2009:Polychaetes": {
+   "consumer": "G_POLY",
+   "source": "barausse2009",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "B_DET": 0.717,
+    "D_PHYTO": 0.12,
+    "C_BAC": 0.1,
+    "G_POLY": 0.04,
+    "D_BENTH": 0.012
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0,
+    "reason": "Exact closure required for the represented source values."
+   },
+   "mapped_share": 0.989,
+   "unmapped": {
+    "Discard": 0.004,
+    "Filter-feeding invertebrates": 0.007
+   },
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [
+    {
+     "type": "unmapped_category",
+     "category": "Discard",
+     "value": 0.004,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Filter-feeding invertebrates",
+     "value": 0.007,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    }
+   ],
+   "completeness_status": "partial",
+   "warning": "Partial diet: do not renormalise; do not combine with other sources or bases."
+  },
+  "barausse2009:Sardines": {
+   "consumer": "H_SARD",
+   "source": "barausse2009",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "E_MESOZ": 0.925,
+    "D_PHYTO": 0.065,
+    "D_BENTH": 0.01
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0,
+    "reason": "Exact closure required for the represented source values."
+   },
+   "mapped_share": 1.0,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "barausse2009:Zooplankton": {
+   "consumer": "E_MESOZ",
+   "source": "barausse2009",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "D_PHYTO": 0.6,
+    "C_BAC": 0.19,
+    "B_DET": 0.19,
+    "E_MESOZ": 0.02
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0,
+    "reason": "Exact closure required for the represented source values."
+   },
+   "mapped_share": 1.0,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "borme2022:sardine:C": {
+   "consumer": "H_SARD",
+   "source": "borme2022",
+   "basis": "prey_carbon_percent",
+   "mapped_resources": {
+    "D_DIAT": {
+     "May": 0.0,
+     "Jun": 0.0,
+     "Jul": 0.0,
+     "Oct": 0.0
+    },
+    "C_MICZ": {
+     "May": 0.0,
+     "Jun": 0.29,
+     "Jul": 0.0,
+     "Oct": 0.0
+    },
+    "E_MOLL": {
+     "May": 0.05,
+     "Jun": 0.23,
+     "Jul": 0.46,
+     "Oct": 0.02
+    },
+    "E_CLAD": {
+     "May": 0.24,
+     "Jun": 0.34,
+     "Jul": 0.65,
+     "Oct": 0.0
+    },
+    "E_COP": {
+     "May": 95.81,
+     "Jun": 4.98,
+     "Jul": 13.19,
+     "Oct": 2.26
+    },
+    "E_DECL": {
+     "May": 0.46,
+     "Jun": 24.03,
+     "Jul": 32.76,
+     "Oct": 0.38
+    },
+    "E_APP": {
+     "May": 0.0,
+     "Jun": 0.02,
+     "Jul": 0.11,
+     "Oct": 0.01
+    },
+    "E_CHAET": {
+     "May": 0.51,
+     "Jun": 6.66,
+     "Jul": 47.33,
+     "Oct": 97.01
+    },
+    "E_ICHT": {
+     "May": 2.75,
+     "Jun": 62.93,
+     "Jul": 2.44,
+     "Oct": 0.33
+    }
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.085,
+    "reason": "Borme Table 4: 17 rows printed to 0.01 percent; half-unit budget per row."
+   },
+   "expected_months": [
+    "May",
+    "Jun",
+    "Jul",
+    "Oct"
+   ],
+   "mapped_share_by_month": {
+    "May": 99.82,
+    "Jun": 99.48,
+    "Jul": 96.94,
+    "Oct": 100.01
+   },
+   "unmapped_by_month": {
+    "Polychaeta larvae": {
+     "May": 0.01,
+     "Jun": 0.06,
+     "Jul": 0.02,
+     "Oct": 0.0
+    },
+    "Cirripedia larvae": {
+     "May": 0.05,
+     "Jun": 0.37,
+     "Jul": 2.44,
+     "Oct": 0.0
+    },
+    "Amphipoda": {
+     "May": 0.0,
+     "Jun": 0.0,
+     "Jul": 0.12,
+     "Oct": 0.0
+    },
+    "Invertebrata eggs": {
+     "May": 0.07,
+     "Jun": 0.03,
+     "Jul": 0.44,
+     "Oct": 0.0
+    }
+   },
+   "unresolved_by_month": {
+    "Dinophyceae": {
+     "values": {
+      "May": 0.04,
+      "Jun": 0.06,
+      "Jul": 0.02,
+      "Oct": 0.0
+     },
+     "reason": "Borme Table 3 includes heterotrophic Protoperidinium; Table 4 Dinophyceae spans producer and heterotrophic compartments. Whole category unresolved; no split derived.",
+     "locator": "Borme Tables 3 and 4"
+    }
+   },
+   "residual": {
+    "May": 0.01,
+    "Jun": -0.0,
+    "Jul": 0.02,
+    "Oct": -0.01
+   },
+   "import": null,
+   "rounding_note": "Borme Table 4: 17 rows printed to 0.01 percent; half-unit budget per row.",
+   "gaps": [
+    {
+     "type": "unresolved_category",
+     "category": "Dinophyceae",
+     "values": {
+      "May": 0.04,
+      "Jun": 0.06,
+      "Jul": 0.02,
+      "Oct": 0.0
+     },
+     "reason": "Borme Table 3 includes heterotrophic Protoperidinium; Table 4 Dinophyceae spans producer and heterotrophic compartments. Whole category unresolved; no split derived."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Polychaeta larvae",
+     "values": {
+      "May": 0.01,
+      "Jun": 0.06,
+      "Jul": 0.02,
+      "Oct": 0.0
+     },
+     "reason": "No represented resource compartment for this Table 4 category."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Cirripedia larvae",
+     "values": {
+      "May": 0.05,
+      "Jun": 0.37,
+      "Jul": 2.44,
+      "Oct": 0.0
+     },
+     "reason": "No represented resource compartment for this Table 4 category."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Amphipoda",
+     "values": {
+      "May": 0.0,
+      "Jun": 0.0,
+      "Jul": 0.12,
+      "Oct": 0.0
+     },
+     "reason": "No represented resource compartment for this Table 4 category."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Invertebrata eggs",
+     "values": {
+      "May": 0.07,
+      "Jun": 0.03,
+      "Jul": 0.44,
+      "Oct": 0.0
+     },
+     "reason": "No represented resource compartment for this Table 4 category."
+    },
+    {
+     "type": "source_rounding",
+     "residual": {
+      "May": 0.01,
+      "Jun": -0.0,
+      "Jul": 0.02,
+      "Oct": -0.01
+     },
+     "reason": "Borme Table 4: 17 rows printed to 0.01 percent; half-unit budget per row."
+    }
+   ],
+   "completeness_status": "partial",
+   "warning": "Partial diet: do not renormalise; do not combine with other sources or bases."
+  },
+  "borme2022:sardine:N": {
+   "consumer": "H_SARD",
+   "source": "borme2022",
+   "basis": "prey_numerical_percent_monthly",
+   "mapped_resources": {
+    "D_DIAT": {
+     "May": 0.22,
+     "Jun": 0.24,
+     "Jul": 1.68,
+     "Oct": 0.29
+    },
+    "C_MICZ": {
+     "May": 0.0,
+     "Jun": 56.36,
+     "Jul": 0.0,
+     "Oct": 1.29
+    },
+    "E_MOLL": {
+     "May": 0.11,
+     "Jun": 0.48,
+     "Jul": 1.81,
+     "Oct": 0.36
+    },
+    "E_CLAD": {
+     "May": 1.25,
+     "Jun": 1.54,
+     "Jul": 4.22,
+     "Oct": 0.07
+    },
+    "E_COP": {
+     "May": 85.03,
+     "Jun": 10.77,
+     "Jul": 48.4,
+     "Oct": 50.24
+    },
+    "E_DECL": {
+     "May": 0.16,
+     "Jun": 5.46,
+     "Jul": 12.25,
+     "Oct": 0.75
+    },
+    "E_APP": {
+     "May": 0.0,
+     "Jun": 0.07,
+     "Jul": 1.22,
+     "Oct": 0.43
+    },
+    "E_CHAET": {
+     "May": 0.03,
+     "Jun": 0.37,
+     "Jul": 4.93,
+     "Oct": 44.13
+    },
+    "E_ICHT": {
+     "May": 0.6,
+     "Jun": 12.19,
+     "Jul": 0.82,
+     "Oct": 0.57
+    }
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.085,
+    "reason": "Borme Table 4: 17 rows printed to 0.01 percent; half-unit budget per row."
+   },
+   "expected_months": [
+    "May",
+    "Jun",
+    "Jul",
+    "Oct"
+   ],
+   "mapped_share_by_month": {
+    "May": 87.4,
+    "Jun": 87.48,
+    "Jul": 75.33,
+    "Oct": 98.13
+   },
+   "unmapped_by_month": {
+    "Polychaeta larvae": {
+     "May": 0.01,
+     "Jun": 0.07,
+     "Jul": 0.05,
+     "Oct": 0.0
+    },
+    "Cirripedia larvae": {
+     "May": 0.27,
+     "Jun": 0.5,
+     "Jul": 8.89,
+     "Oct": 0.0
+    },
+    "Amphipoda": {
+     "May": 0.0,
+     "Jun": 0.0,
+     "Jul": 0.05,
+     "Oct": 0.0
+    },
+    "Invertebrata eggs": {
+     "May": 2.78,
+     "Jun": 0.62,
+     "Jul": 7.62,
+     "Oct": 0.93
+    }
+   },
+   "unresolved_by_month": {
+    "Dinophyceae": {
+     "values": {
+      "May": 9.54,
+      "Jun": 11.32,
+      "Jul": 8.07,
+      "Oct": 0.93
+     },
+     "reason": "Borme Table 3 includes heterotrophic Protoperidinium; Table 4 Dinophyceae spans producer and heterotrophic compartments. Whole category unresolved; no split derived.",
+     "locator": "Borme Tables 3 and 4"
+    }
+   },
+   "residual": {
+    "May": -0.0,
+    "Jun": 0.01,
+    "Jul": -0.01,
+    "Oct": 0.01
+   },
+   "import": null,
+   "rounding_note": "Borme Table 4: 17 rows printed to 0.01 percent; half-unit budget per row.",
+   "gaps": [
+    {
+     "type": "unresolved_category",
+     "category": "Dinophyceae",
+     "values": {
+      "May": 9.54,
+      "Jun": 11.32,
+      "Jul": 8.07,
+      "Oct": 0.93
+     },
+     "reason": "Borme Table 3 includes heterotrophic Protoperidinium; Table 4 Dinophyceae spans producer and heterotrophic compartments. Whole category unresolved; no split derived."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Polychaeta larvae",
+     "values": {
+      "May": 0.01,
+      "Jun": 0.07,
+      "Jul": 0.05,
+      "Oct": 0.0
+     },
+     "reason": "No represented resource compartment for this Table 4 category."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Cirripedia larvae",
+     "values": {
+      "May": 0.27,
+      "Jun": 0.5,
+      "Jul": 8.89,
+      "Oct": 0.0
+     },
+     "reason": "No represented resource compartment for this Table 4 category."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Amphipoda",
+     "values": {
+      "May": 0.0,
+      "Jun": 0.0,
+      "Jul": 0.05,
+      "Oct": 0.0
+     },
+     "reason": "No represented resource compartment for this Table 4 category."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Invertebrata eggs",
+     "values": {
+      "May": 2.78,
+      "Jun": 0.62,
+      "Jul": 7.62,
+      "Oct": 0.93
+     },
+     "reason": "No represented resource compartment for this Table 4 category."
+    },
+    {
+     "type": "source_rounding",
+     "residual": {
+      "May": -0.0,
+      "Jun": 0.01,
+      "Jul": -0.01,
+      "Oct": 0.01
+     },
+     "reason": "Borme Table 4: 17 rows printed to 0.01 percent; half-unit budget per row."
+    }
+   ],
+   "completeness_status": "partial",
+   "warning": "Partial diet: do not renormalise; do not combine with other sources or bases."
+  },
+  "coll2007:Dolphins": {
+   "consumer": "H_TURS",
+   "source": "coll2007",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "H_ANCH": 0.05,
+    "H_SARD": 0.25,
+    "H_SPEL": 0.5,
+    "H_DEM": 0.15,
+    "H_PRED": 0.02
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.035,
+    "reason": "Coll Table 3 column 35: 7 recoverable numeric cells printed to 0.01; grey cells unresolved."
+   },
+   "mapped_share": 0.97,
+   "unmapped": {
+    "14. Benthopelagic cephalopods": 0.04
+   },
+   "residual": -0.01,
+   "import": null,
+   "rounding_note": "Coll Table 3 column 35: 7 recoverable numeric cells printed to 0.01; grey cells unresolved.",
+   "gaps": [
+    {
+     "type": "unmapped_category",
+     "category": "14. Benthopelagic cephalopods",
+     "value": 0.04,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "unresolved_category",
+     "category": "Grey cells (<0.01 each)",
+     "value": null,
+     "reason": "Printed values sum to 1.01 before grey cells (<0.01 each: hakes, anglerfish, demersal sharks, skates, Atlantic bonito)."
+    },
+    {
+     "type": "source_rounding",
+     "residual": -0.01,
+     "reason": "Coll Table 3 column 35: 7 recoverable numeric cells printed to 0.01; grey cells unresolved."
+    }
+   ],
+   "completeness_status": "partial",
+   "warning": "Partial diet: do not renormalise; do not combine with other sources or bases."
+  },
+  "coll2007:European anchovy": {
+   "consumer": "H_ANCH",
+   "source": "coll2007",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "E_MESOZ": 1.0
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0,
+    "reason": "Exact closure required for the represented source values."
+   },
+   "mapped_share": 1.0,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "coll2007:European pilchard": {
+   "consumer": "H_SARD",
+   "source": "coll2007",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "E_MESOZ": 0.92,
+    "D_PHYTO": 0.08
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0,
+    "reason": "Exact closure required for the represented source values."
+   },
+   "mapped_share": 1.0,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "coll2007:Jellyfish": {
+   "consumer": "F_GEL",
+   "source": "coll2007",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "E_MESOZ": 0.75,
+    "D_PHYTO": 0.05,
+    "B_DET": 0.15,
+    "F_GEL": 0.05
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0,
+    "reason": "Exact closure required for the represented source values."
+   },
+   "mapped_share": 1.0,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "coll2007:Micro and mesozooplankton": {
+   "consumer": "E_MESOZ",
+   "source": "coll2007",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "D_PHYTO": 0.65,
+    "B_DET": 0.3,
+    "E_MESOZ": 0.05
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0,
+    "reason": "Exact closure required for the represented source values."
+   },
+   "mapped_share": 1.0,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "libralato2006:Atherina+Chromis": {
+   "consumer": "H_SPEL",
+   "source": "libralato2006",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "E_MESOZ": 0.735,
+    "G_POLY": 0.161,
+    "B_DET": 0.104
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "output_rounding",
+    "absolute_tolerance": 0.0015,
+    "reason": "Consumption-weighted diet sums to 1 before output rounding; each exported resource is rounded to 0.001."
+   },
+   "mapped_share": 1.0,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "libralato2006:Bivalvi": {
+   "consumer": "G_BIV",
+   "source": "libralato2006",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "B_DET": 0.43,
+    "D_PHYTO": 0.37,
+    "E_MESOZ": 0.1,
+    "C_MICZ": 0.1
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0,
+    "reason": "Exact closure required for the represented source values."
+   },
+   "mapped_share": 1.0,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "libralato2006:Decapodi+Anfipodi": {
+   "consumer": "G_CRU",
+   "source": "libralato2006",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "B_DET": 0.417,
+    "D_MACRO": 0.292,
+    "G_POLY": 0.292
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "output_rounding",
+    "absolute_tolerance": 0.0015,
+    "reason": "Consumption-weighted diet sums to 1 before output rounding; each exported resource is rounded to 0.001."
+   },
+   "mapped_share": 1.001,
+   "unmapped": {},
+   "residual": -0.001,
+   "import": null,
+   "rounding_note": "Consumption-weighted diet sums to 1 before output rounding; each exported resource is rounded to 0.001.",
+   "gaps": [
+    {
+     "type": "output_rounding",
+     "residual": -0.001,
+     "reason": "Consumption-weighted diet sums to 1 before output rounding; each exported resource is rounded to 0.001."
+    }
+   ],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "libralato2006:Demersal fish": {
+   "consumer": "H_DEM",
+   "source": "libralato2006",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "D_MACRO": 0.415,
+    "G_POLY": 0.244,
+    "B_DET": 0.22,
+    "G_BIV": 0.098,
+    "H_SPEL": 0.013,
+    "H_DEM": 0.007,
+    "G_ECH": 0.002,
+    "G_CRU": 0.001
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "output_rounding",
+    "absolute_tolerance": 0.004,
+    "reason": "Consumption-weighted diet sums to 1 before output rounding; each exported resource is rounded to 0.001."
+   },
+   "mapped_share": 1.0,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "libralato2006:Dicentrarchus labrax": {
+   "consumer": "H_PRED",
+   "source": "libralato2006",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "H_ANCH": 0.8,
+    "G_CRU": 0.13,
+    "H_SPEL": 0.03,
+    "H_DEM": 0.03,
+    "H_PRED": 0.01
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0,
+    "reason": "Exact closure required for the represented source values."
+   },
+   "mapped_share": 1.0,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "libralato2006:Echinodermi": {
+   "consumer": "G_ECH",
+   "source": "libralato2006",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "B_DET": 1.0
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0,
+    "reason": "Exact closure required for the represented source values."
+   },
+   "mapped_share": 1.0,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "libralato2006:Engraulis encransiculus": {
+   "consumer": "H_ANCH",
+   "source": "libralato2006",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "E_MESOZ": 0.01
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0,
+    "reason": "Exact closure required for the represented source values."
+   },
+   "mapped_share": 0.01,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": 0.99,
+   "rounding_note": null,
+   "gaps": [
+    {
+     "type": "import",
+     "value": 0.99,
+     "reason": "EcoBase #452 input diet_imp: consumption outside the reserve."
+    }
+   ],
+   "completeness_status": "import",
+   "warning": null
+  },
+  "libralato2006:Policheti": {
+   "consumer": "G_POLY",
+   "source": "libralato2006",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "B_DET": 1.0
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0,
+    "reason": "Exact closure required for the represented source values."
+   },
+   "mapped_share": 1.0,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "libralato2006:mesozooplancton": {
+   "consumer": "E_MESOZ",
+   "source": "libralato2006",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "D_PHYTO": 0.95,
+    "C_MICZ": 0.05
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0,
+    "reason": "Exact closure required for the represented source values."
+   },
+   "mapped_share": 1.0,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "libralato2006:microzooplancton": {
+   "consumer": "C_MICZ",
+   "source": "libralato2006",
+   "basis": "ecopath_diet_fraction",
+   "mapped_resources": {
+    "D_PHYTO": 1.0
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.0,
+    "reason": "Exact closure required for the represented source values."
+   },
+   "mapped_share": 1.0,
+   "unmapped": {},
+   "residual": 0.0,
+   "import": null,
+   "rounding_note": null,
+   "gaps": [],
+   "completeness_status": "complete",
+   "warning": null
+  },
+  "mavric2025:Mnemiopsis": {
+   "consumer": "F_MNEM",
+   "source": "mavric2025",
+   "basis": "prey_numerical_percent",
+   "mapped_resources": {
+    "E_COP": 66.69,
+    "E_CLAD": 7.71,
+    "E_MOLL": 5.97,
+    "F_MNEM": 5.44,
+    "D_PHYTO": 3.11,
+    "C_MICZ": 0.87,
+    "E_APP": 0.31,
+    "E_ICHT": 0.22,
+    "E_DECL": 0.09
+   },
+   "record_type": "diet",
+   "rounding_policy": {
+    "type": "source_rounding",
+    "absolute_tolerance": 0.09,
+    "reason": "Mavric Table 3: 18 categories printed to 0.01 percent; half-unit budget per category."
+   },
+   "mapped_share": 90.41,
+   "unmapped": {
+    "Cirripedia": 4.32,
+    "Gastropoda": 2.67,
+    "Echinodermata": 1.24,
+    "Annellida": 0.65,
+    "Hydrozoa": 0.44,
+    "Cumacea": 0.12,
+    "Mysidacea": 0.06,
+    "Amphipoda": 0.03,
+    "Stomatopoda": 0.03
+   },
+   "residual": 0.03,
+   "import": null,
+   "rounding_note": "Mavric Table 3: 18 categories printed to 0.01 percent; half-unit budget per category.",
+   "gaps": [
+    {
+     "type": "unmapped_category",
+     "category": "Cirripedia",
+     "value": 4.32,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Gastropoda",
+     "value": 2.67,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Echinodermata",
+     "value": 1.24,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Annellida",
+     "value": 0.65,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Hydrozoa",
+     "value": 0.44,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Cumacea",
+     "value": 0.12,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Mysidacea",
+     "value": 0.06,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Amphipoda",
+     "value": 0.03,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "unmapped_category",
+     "category": "Stomatopoda",
+     "value": 0.03,
+     "reason": "Source category left unmapped; source groups are not interchangeable with represented taxa."
+    },
+    {
+     "type": "source_rounding",
+     "residual": 0.03,
+     "reason": "Mavric Table 3: 18 categories printed to 0.01 percent; half-unit budget per category."
+    }
+   ],
+   "completeness_status": "partial",
+   "warning": "Partial diet: do not renormalise; do not combine with other sources or bases."
+  },
+  "mussap2016:Z3": {
+   "consumer": "E_CHAET",
+   "source": "mussap2016",
+   "basis": "bfm_prey_preference",
+   "mapped_resources": {
+    "E_CHAET": 1.0,
+    "E_COP": 1.0,
+    "C_MICZ": 1.0
+   },
+   "record_type": "prey_preference",
+   "completeness_status": "complete",
+   "residual": null,
+   "gaps": [],
+   "warning": null,
+   "note": "All positive source coefficients represented; not a normalised diet, no total or residual applies."
+  },
+  "mussap2016:Z4": {
+   "consumer": "E_COP",
+   "source": "mussap2016",
+   "basis": "bfm_prey_preference",
+   "mapped_resources": {
+    "D_DIAT": 1.0,
+    "C_NANO": 0.75,
+    "C_PICO": 0.7,
+    "E_COP": 1.0,
+    "C_MICZ": 1.0
+   },
+   "record_type": "prey_preference",
+   "completeness_status": "complete",
+   "residual": null,
+   "gaps": [],
+   "warning": null,
+   "note": "All positive source coefficients represented; not a normalised diet, no total or residual applies."
+  },
+  "mussap2016:Z5": {
+   "consumer": "C_MICZ",
+   "source": "mussap2016",
+   "basis": "bfm_prey_preference",
+   "mapped_resources": {
+    "D_DIAT": 1.0,
+    "C_NANO": 1.0,
+    "C_PICO": 0.1,
+    "C_MICZ": 1.0,
+    "C_HNF": 1.0,
+    "C_BAC": 0.1
+   },
+   "record_type": "prey_preference",
+   "completeness_status": "complete",
+   "residual": null,
+   "gaps": [],
+   "warning": null,
+   "note": "All positive source coefficients represented; not a normalised diet, no total or residual applies."
+  },
+  "mussap2016:Z6": {
+   "consumer": "C_HNF",
+   "source": "mussap2016",
+   "basis": "bfm_prey_preference",
+   "mapped_resources": {
+    "C_NANO": 0.2,
+    "C_PICO": 1.0,
+    "C_HNF": 0.2,
+    "C_BAC": 1.0
+   },
+   "record_type": "prey_preference",
+   "completeness_status": "complete",
+   "residual": null,
+   "gaps": [],
+   "warning": null,
+   "note": "All positive source coefficients represented; not a normalised diet, no total or residual applies."
+  }
+ }
+}

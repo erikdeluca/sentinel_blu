@@ -1,0 +1,440 @@
+{
+  "version": "hypoxia-draft-0.2",
+  "modules": {
+    "hypoxia": {
+      "enabled": true,
+      "parameters": [
+        {
+          "name": "SOD0",
+          "units": "mmol m-2 d-1",
+          "low": 5,
+          "high": 40,
+          "distribution": "uniform",
+          "assumption_id": "A-SOD0",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "Q10_sod",
+          "units": "1",
+          "low": 2,
+          "high": 3,
+          "distribution": "uniform",
+          "assumption_id": "A-SOD1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "alpha_wc",
+          "units": "1",
+          "low": 0.5,
+          "high": 1.5,
+          "distribution": "uniform",
+          "assumption_id": "A-RWC1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "Q10_wc",
+          "units": "1",
+          "low": 1.5,
+          "high": 3,
+          "distribution": "uniform",
+          "assumption_id": "A-RWC1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "k_min",
+          "units": "h-1",
+          "low": 0.0001,
+          "high": 0.005,
+          "distribution": "loguniform",
+          "assumption_id": "A-VENT1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "k_max",
+          "units": "h-1",
+          "low": 0.01,
+          "high": 0.2,
+          "distribution": "loguniform",
+          "assumption_id": "A-VENT1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "U_half",
+          "units": "m s-1",
+          "low": 2,
+          "high": 8,
+          "distribution": "uniform",
+          "assumption_id": "A-VENT1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "p",
+          "units": "1",
+          "low": 1,
+          "high": 3,
+          "distribution": "uniform",
+          "assumption_id": "A-VENT1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "rho_half",
+          "units": "kg m-3",
+          "low": 0.1,
+          "high": 2,
+          "distribution": "uniform",
+          "assumption_id": "A-VENT1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "q",
+          "units": "1",
+          "low": 1,
+          "high": 3,
+          "distribution": "uniform",
+          "assumption_id": "A-VENT1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "initial_fraction",
+          "units": "1",
+          "low": 0.85,
+          "high": 1,
+          "distribution": "uniform",
+          "assumption_id": "A-O2I1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "M",
+          "units": "1",
+          "low": 1.5,
+          "high": 3,
+          "distribution": "uniform",
+          "assumption_id": "A-OM2",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "tau_OM",
+          "units": "d",
+          "low": 30,
+          "high": 90,
+          "distribution": "uniform",
+          "assumption_id": "A-OM3",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "pulse_coordinate",
+          "units": "1",
+          "low": 0,
+          "high": 1,
+          "distribution": "uniform",
+          "assumption_id": "A-OM4",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "w_h",
+          "units": "mg L-1",
+          "low": 0.1,
+          "high": 0.4,
+          "distribution": "uniform",
+          "assumption_id": "A-HYPW1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "occ_fish",
+          "units": "1",
+          "low": 0.2,
+          "high": 0.8,
+          "distribution": "uniform",
+          "assumption_id": "A-AVOID1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "occ_E",
+          "units": "1",
+          "low": 0.02,
+          "high": 0.3,
+          "distribution": "uniform",
+          "assumption_id": "A-AVOID1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "C_avoid",
+          "units": "mg L-1",
+          "low": 2,
+          "high": 3,
+          "distribution": "uniform",
+          "assumption_id": "A-AVOID1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "w_avoid",
+          "units": "mg L-1",
+          "low": 0.1,
+          "high": 0.5,
+          "distribution": "uniform",
+          "assumption_id": "A-AVOID1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "s_fish",
+          "units": "1",
+          "low": 0,
+          "high": 1,
+          "distribution": "uniform",
+          "assumption_id": "A-FOOD1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "s_benthic",
+          "units": "1",
+          "low": 0,
+          "high": 1,
+          "distribution": "uniform",
+          "assumption_id": "A-FOOD1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "tau_food_fish",
+          "units": "d",
+          "low": 30,
+          "high": 180,
+          "distribution": "uniform",
+          "assumption_id": "A-TAU1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "tau_food_benthic",
+          "units": "d",
+          "low": 14,
+          "high": 60,
+          "distribution": "uniform",
+          "assumption_id": "A-TAU1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "m_POLY",
+          "units": "mg L-1",
+          "low": 0.4,
+          "high": 1.2,
+          "distribution": "uniform",
+          "assumption_id": "A-HYP1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "tau_POLY",
+          "units": "h",
+          "low": 10,
+          "high": 132,
+          "distribution": "loguniform",
+          "assumption_id": "A-HYP1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "m_BCRU",
+          "units": "mg L-1",
+          "low": 0.4,
+          "high": 2.45,
+          "distribution": "uniform",
+          "assumption_id": "A-HYP1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "tau_BCRU",
+          "units": "h",
+          "low": 20,
+          "high": 55.5,
+          "distribution": "loguniform",
+          "assumption_id": "A-HYP1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "m_BIV",
+          "units": "mg L-1",
+          "low": 0.3,
+          "high": 1.42,
+          "distribution": "uniform",
+          "assumption_id": "A-HYP1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "tau_BIV",
+          "units": "h",
+          "low": 14,
+          "high": 413,
+          "distribution": "loguniform",
+          "assumption_id": "A-HYP1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "m_ECH",
+          "units": "mg L-1",
+          "low": 0.15,
+          "high": 1.22,
+          "distribution": "uniform",
+          "assumption_id": "A-HYP1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "tau_ECH",
+          "units": "h",
+          "low": 5,
+          "high": 201,
+          "distribution": "loguniform",
+          "assumption_id": "A-HYP1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "m_MIXED_B",
+          "units": "mg L-1",
+          "low": 0.15,
+          "high": 2.45,
+          "distribution": "uniform",
+          "assumption_id": "A-HYPMIX1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "tau_MIXED_B",
+          "units": "h",
+          "low": 5,
+          "high": 413,
+          "distribution": "loguniform",
+          "assumption_id": "A-HYPMIX1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "m_FISH",
+          "units": "mg L-1",
+          "low": 1.54,
+          "high": 2.51,
+          "distribution": "uniform",
+          "assumption_id": "A-HYPF1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "tau_FISH",
+          "units": "h",
+          "low": 1,
+          "high": 60,
+          "distribution": "loguniform",
+          "assumption_id": "A-HYPF1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "m_PEL_CRU",
+          "units": "mg L-1",
+          "low": 1,
+          "high": 2.45,
+          "distribution": "uniform",
+          "assumption_id": "A-HYPE1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "tau_PEL_CRU",
+          "units": "h",
+          "low": 1,
+          "high": 55,
+          "distribution": "loguniform",
+          "assumption_id": "A-HYPE1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "m_MIXED_E",
+          "units": "mg L-1",
+          "low": 0.3,
+          "high": 2.45,
+          "distribution": "uniform",
+          "assumption_id": "A-HYPMIX2",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "tau_MIXED_E",
+          "units": "h",
+          "low": 1,
+          "high": 413,
+          "distribution": "loguniform",
+          "assumption_id": "A-HYPMIX2",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "s_zoo",
+          "units": "1",
+          "low": 0,
+          "high": 1,
+          "distribution": "uniform",
+          "assumption_id": "A-FOOD1",
+          "label": "SYNTHETIC"
+        },
+        {
+          "name": "tau_food_zoo",
+          "units": "d",
+          "low": 7,
+          "high": 30,
+          "distribution": "uniform",
+          "assumption_id": "A-TAU1",
+          "label": "SYNTHETIC"
+        }
+      ],
+      "assumption_ids": [
+        "A-AVOID1",
+        "A-FOOD1",
+        "A-HYP1",
+        "A-HYPE1",
+        "A-HYPF1",
+        "A-HYPG1",
+        "A-HYPMIX1",
+        "A-HYPMIX2",
+        "A-HYPW1",
+        "A-NUM1",
+        "A-O2I1",
+        "A-OM2",
+        "A-OM3",
+        "A-OM4",
+        "A-REC1",
+        "A-REC2",
+        "A-RWC1",
+        "A-SAT1",
+        "A-SOD0",
+        "A-SOD1",
+        "A-TAU1",
+        "A-TEMP1",
+        "A-UNIT1",
+        "A-VENT1"
+      ]
+    },
+    "heat": {
+      "enabled": false,
+      "parameters": [],
+      "assumption_ids": []
+    },
+    "nutrients": {
+      "enabled": false,
+      "parameters": [],
+      "assumption_ids": []
+    },
+    "events": {
+      "enabled": false,
+      "parameters": [],
+      "assumption_ids": []
+    }
+  },
+  "fixed_parameters": {
+    "T_sod_ref_C": 20,
+    "T_wc_ref_C": 20,
+    "b_m_mg_L_C": 0.07,
+    "b_tau_h_C": 3.95,
+    "tau_floor_h": 1,
+    "tau_ceiling_h": 500,
+    "no_recovery": true,
+    "spinup_days": 730
+  },
+  "disabled": [
+    "OM feedback",
+    "H2S",
+    "stage recruitment",
+    "LYS oxygen effect",
+    "G_MYT hypoxia",
+    "feeding suppression",
+    "emergence"
+  ],
+  "parameter_extension": "task22/appended-independent-lhs-v1; original coordinates frozen"
+}

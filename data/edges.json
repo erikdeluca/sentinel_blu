@@ -1,0 +1,5466 @@
+{
+"meta": {
+"version": "draft-2.0",
+"built": "2026-12-12",
+"status": "DRAFT for scientific review (historical #452 layer audited; mapping restrictions explicit)",
+"direction_conventions": {
+"predation": "resource -> consumer",
+"grazing": "resource -> consumer",
+"filter_feeding": "resource -> consumer",
+"detritivory": "resource -> consumer",
+"cannibalism": "resource -> consumer (self-loop; conspecific feeding supported at species level)",
+"within_group_feeding": "resource -> consumer (self-loop; feeding among member taxa of an aggregated compartment; NOT evidence of cannibalism)",
+"bacterial_uptake": "organic source -> bacteria (uptake of organic matter derived from the source)",
+"resource_dependency": "resource -> dependent organism",
+"organic_matter_production": "producer -> organic pool",
+"decomposition": "organic pool -> decomposer",
+"nutrient_recycling": "recycler / pool -> inorganic nutrient",
+"environmental_stress": "stressor -> affected (sign gives direction of effect)",
+"seasonal_association": "environmental variable -> organism (co-occurrence in time; no causal claim, no sign)",
+"spatial_transport": "upstream sector -> downstream sector",
+"intervention_effect": "module -> target variable"
+},
+"weight_bases": {
+"ecopath_diet_fraction": "Proportion of predator consumption in an Ecopath model (DC; model- and area-specific).",
+"prey_numerical_percent": "Percent of prey items by number in stomach contents.",
+"prey_carbon_percent": "Percent of ingested carbon, per month (not averaged across months).",
+"prey_numerical_percent_monthly": "Percent of prey items by number, per month.",
+"bfm_prey_preference": "Dimensionless BFM prey availability coefficient (0-1); not a diet fraction or a flux."
+},
+"aggregation_rules": {
+"state": "reference-weighted ratios on compatible native bases/support; never sum biological ratios",
+"edges": "retain original evidence resolution; choose compatible diet alternatives without adding overlapping parent and child diets",
+"weights": "original basis and denominator retained; incomplete diets not renormalised"
+},
+"warning": "Weights of different bases are NOT comparable and must not be combined, renormalised or used as fluxes or interaction strengths.",
+"schema_version": "network-v2-schema/0.2",
+"specification": "docs/network_v2_spec.md draft 0.2 (2026-12-13)",
+"currency": "A: r_i=x_i/x_ref,i; dimensionless relative change",
+"offline": true,
+"quantitative_effects_enabled": false,
+"input_schema_versions": {
+"catalogue": "task13-v1",
+"layer3_rules": "0.3",
+"evidence": "draft-0.4"
+},
+"input_hashes": {
+"archive/network-0.4/data/edges.json": "1da762ec55f857304b9aa7c41f325a398ac7c11ed7e92808121608a1aeb0e1f9",
+"archive/network-0.4/data/network_sources.json": "bd2673e7f896ef1a92d8786ab429997dfdd557bee1cb8dc677b2e5046f9c65e9",
+"archive/network-0.4/data/nodes.json": "51524b41ac6b6d7ad27541633e2913573b81cd3a05c0054bdeab3379fc886a03",
+"archive/network-0.4/scripts/build_network.py": "bdf2512bbde243f33763b7cb98c751277572d2e68952cb6ad87b58d41c17e4f0",
+"config/layer3_taxon_rules.json": "af653037feacb396c247e3be92f241e7d03bf36e1c21aa72019105a2672cc0d7",
+"config/network_v2_schema_0.2.json": "0a043b3b3b4f404ed45f3823c2f85555989a70f5de1731323e90ac1197fd9dce",
+"config/spatial_frame.json": "8595494e40b9afa61d5a31d29b6c8332382856cb7b33b9ea76205d65b3bc5263",
+"data/diet_coverage.json": "f073cffe0ac64a3bc1cdac6217a1c424dd4e4e831d161b6401b09fdb31f6f6f9",
+"data/layer3/benthic_traits.json": "4bad8bbb06e15c39fadf15f8aaac599fa494dcc80203f280c8339e5fe7393e6b",
+"data/layer3/c1_seasonal_reference.json": "8497f6812383a814d75b7760b66cb52d9b69acf1c1b0c9d3733558a07275b444",
+"data/layer3/species_catalogue.json": "62b7c5a420597219735f148951585245ea8330466527c06ab797c8ffeb75f061",
+"data/layer3/taxonomy_integrity.json": "9e41ac74a33c396196c5b472958d85ae211f16d0bb18e07366778d9ffdc8c127",
+"data/raw/biology/obis/obis_3c4d7f67_occurrences_mof_2026-12-12.json": "6b96361c7e79a82348d325c1636b5aa0fac117ecf2480ba58b2a70086c6a03e7",
+"data/raw/biology/ogs_ipt/macrozoobenthos-c1-lter.zip": "ac21d92277386a45b5c35b8f985c3249b5d8c5a2a862f12d43a639380c46182c",
+"data/raw/biology/ogs_ipt/making_the_diet_of_mediterranean_fish_easier_to_use_the_maisha_dataset.zip": "8e651a26249e64f840b939d00877e9a7d73f997e2cada248b7a6e47fee9e8b70",
+"data/raw/biology/ogs_ipt/mesozooplankton_lter.zip": "5e5ab66dc7474dabb26b6c88d194a551f362c4fa337d6275fff379f56039cb17",
+"data/raw/biology/ogs_ipt/microzooplancton-1-lter-c1-monti-abb-gruppi-1986-1990.zip": "ec225da13220095507b987ca1ce7465c2096f7709873332d47d129961e513e2e",
+"data/raw/biology/ogs_ipt/microzooplancton-2-lter-c1-monti-abb-gruppi-1998-2010.zip": "cae97c4c88909f848bfe3c99f7c87ebd4b07b70d8c1d3faa84759d8386e208ad",
+"data/raw/biology/ogs_ipt/phytoplankton_north_adriatic_c1-lter_time-series_1986-2005.zip": "6fa2116bad290a0b44586f416eec53aacd715e6f0b748963af5893221089cd78",
+"data/raw/biology/ogs_ipt/phytoplankton_north_adriatic_c1-lter_time-series_2006-2009.zip": "ee442d52e938fbb04ad4057a6c530074ff1761f3f70d3dfbe398786c8954c314",
+"data/raw/biology/ogs_ipt/picoplankton_northadriatic_lter.zip": "dae74270dd86924d54083d5642b126813bb12f6b76914728c161c138333f3b08",
+"data/raw/traits/macrotraits_fuzzy/FuzzyData_Clare2022_tab.csv": "f03dcd43f7dcab4970a5c31dbf9816c859414891c686c0e4ae7e44af5a2102cc",
+"data/raw/traits/tmd_jones2025/Jones_TMD_References.pdf": "9c65f339f706fe4df0a67aa587cb414e1fe72fe7cfecc1fe81ea2ac30dd0775c",
+"data/raw/traits/tmd_jones2025/TMDv1.1_Jones.csv": "b3ebc279f83da5fc47693ee73bf0fdfbdd34d498ff12f36199f67b8ab2184af8",
+"data/raw/traits/worms_attributes_protists_2026-12-12.json": "bf91811a5ed49b0e148a532276b4ae5f34f8fc97569590a91c1369b5ea13ca2a",
+"docs/network_v2_spec.md": "d18db67568a10000fc23d38a6a51da98230633ab28788da59aa53cc9e2ba713a",
+"scripts/build_layer3_references.py": "10105f455d3ddc9f22c8f882cd2cd727b42dd50074a3e7160b19b97e575ca5ba",
+"scripts/build_network.py": "ad2e6d62be4950fcaafce30016748235171f65e9e06a2eb1e1b8a119775480dd"
+},
+"ordering": "canonical keys/IDs; independent of worker scheduling",
+"selection_hash": "eae078bd75e9f9744ec2cb3791d9e4ed450bb92ac53867a3ebb27c9539e739b8",
+"parameter_hash": null,
+"legacy_validator_compatibility": "incompatible full v2 registry/new subtypes; use network-v2-schema/0.2; archived validator checks original v0.4 evidence"
+},
+"edges": [
+{
+"id": "B_PO4__D_DIAT__resource_dependency",
+"source": "B_PO4",
+"target": "D_DIAT",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_structure",
+"locator": "Mussap et al. 2016, Sect. 2.2, Fig. 2 and Appendix A (BFM structure)",
+"mapping": "direct",
+"confidence": "medium"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "B_DIN__D_DIAT__resource_dependency",
+"source": "B_DIN",
+"target": "D_DIAT",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_structure",
+"locator": "Mussap et al. 2016, Sect. 2.2, Fig. 2 and Appendix A (BFM structure)",
+"mapping": "direct",
+"confidence": "medium"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "A_LIGHT__D_DIAT__resource_dependency",
+"source": "A_LIGHT",
+"target": "D_DIAT",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_structure",
+"locator": "Mussap et al. 2016, Sect. 2.2, Fig. 2 and Appendix A (BFM structure)",
+"mapping": "direct",
+"confidence": "medium"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "B_PO4__C_NANO__resource_dependency",
+"source": "B_PO4",
+"target": "C_NANO",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "INFERRED",
+"evidence_subtype": "model_structure",
+"locator": "Mussap et al. 2016, Sect. 2.2, Fig. 2 and Appendix A (BFM structure)",
+"mapping": "group_mapping",
+"confidence": "low"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "B_DIN__C_NANO__resource_dependency",
+"source": "B_DIN",
+"target": "C_NANO",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "INFERRED",
+"evidence_subtype": "model_structure",
+"locator": "Mussap et al. 2016, Sect. 2.2, Fig. 2 and Appendix A (BFM structure)",
+"mapping": "group_mapping",
+"confidence": "low"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "A_LIGHT__C_NANO__resource_dependency",
+"source": "A_LIGHT",
+"target": "C_NANO",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "INFERRED",
+"evidence_subtype": "model_structure",
+"locator": "Mussap et al. 2016, Sect. 2.2, Fig. 2 and Appendix A (BFM structure)",
+"mapping": "group_mapping",
+"confidence": "low"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "B_PO4__C_PICO__resource_dependency",
+"source": "B_PO4",
+"target": "C_PICO",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "INFERRED",
+"evidence_subtype": "model_structure",
+"locator": "Mussap et al. 2016, Sect. 2.2, Fig. 2 and Appendix A (BFM structure)",
+"mapping": "restricted_group_mapping",
+"confidence": "low"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "B_DIN__C_PICO__resource_dependency",
+"source": "B_DIN",
+"target": "C_PICO",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "INFERRED",
+"evidence_subtype": "model_structure",
+"locator": "Mussap et al. 2016, Sect. 2.2, Fig. 2 and Appendix A (BFM structure)",
+"mapping": "restricted_group_mapping",
+"confidence": "low"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "A_LIGHT__C_PICO__resource_dependency",
+"source": "A_LIGHT",
+"target": "C_PICO",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "INFERRED",
+"evidence_subtype": "model_structure",
+"locator": "Mussap et al. 2016, Sect. 2.2, Fig. 2 and Appendix A (BFM structure)",
+"mapping": "restricted_group_mapping",
+"confidence": "low"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "B_PO4__D_DINO__resource_dependency",
+"source": "B_PO4",
+"target": "D_DINO",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "Not represented in the reviewed models; source needed.",
+"needs_source": true
+},
+{
+"id": "B_DIN__D_DINO__resource_dependency",
+"source": "B_DIN",
+"target": "D_DINO",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "Not represented in the reviewed models; source needed.",
+"needs_source": true
+},
+{
+"id": "A_LIGHT__D_DINO__resource_dependency",
+"source": "A_LIGHT",
+"target": "D_DINO",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "Not represented in the reviewed models; source needed.",
+"needs_source": true
+},
+{
+"id": "B_PO4__D_MACRO__resource_dependency",
+"source": "B_PO4",
+"target": "D_MACRO",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "Not represented in the reviewed models; source needed.",
+"needs_source": true
+},
+{
+"id": "B_DIN__D_MACRO__resource_dependency",
+"source": "B_DIN",
+"target": "D_MACRO",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "Not represented in the reviewed models; source needed.",
+"needs_source": true
+},
+{
+"id": "A_LIGHT__D_MACRO__resource_dependency",
+"source": "A_LIGHT",
+"target": "D_MACRO",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "Not represented in the reviewed models; source needed.",
+"needs_source": true
+},
+{
+"id": "B_PO4__D_SEAG__resource_dependency",
+"source": "B_PO4",
+"target": "D_SEAG",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "Not represented in the reviewed models; source needed.",
+"needs_source": true
+},
+{
+"id": "B_DIN__D_SEAG__resource_dependency",
+"source": "B_DIN",
+"target": "D_SEAG",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "Not represented in the reviewed models; source needed.",
+"needs_source": true
+},
+{
+"id": "A_LIGHT__D_SEAG__resource_dependency",
+"source": "A_LIGHT",
+"target": "D_SEAG",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "Not represented in the reviewed models; source needed.",
+"needs_source": true
+},
+{
+"id": "B_SI__D_DIAT__resource_dependency",
+"source": "B_SI",
+"target": "D_DIAT",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_structure",
+"locator": "Mussap et al. 2016, Sect. 2.2, Fig. 2 and Appendix A (BFM structure)",
+"mapping": "direct",
+"confidence": "medium"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": "Silicon is a diatom constituent in BFM."
+},
+{
+"id": "B_PO4__C_BAC__resource_dependency",
+"source": "B_PO4",
+"target": "C_BAC",
+"interaction_type": "resource_dependency",
+"direction": "resource -> dependent organism",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_structure",
+"locator": "Mussap et al. 2016 Sect. 4.2 and Table A.5",
+"mapping": "direct",
+"confidence": "medium"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": "Bacteria compete with phytoplankton for P (Mussap et al. 2016)."
+},
+{
+"id": "A_TURB__A_LIGHT__environmental_stress",
+"source": "A_TURB",
+"target": "A_LIGHT",
+"interaction_type": "environmental_stress",
+"direction": "stressor -> affected (sign gives direction of effect)",
+"sign": "-",
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "Physical relationship; source to be added.",
+"needs_source": true
+},
+{
+"id": "A_STRAT__A_O2__environmental_stress",
+"source": "A_STRAT",
+"target": "A_O2",
+"interaction_type": "environmental_stress",
+"direction": "stressor -> affected (sign gives direction of effect)",
+"sign": "-",
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "Limits bottom reoxygenation; N. Adriatic hypoxia source to be added.",
+"needs_source": true
+},
+{
+"id": "A_TEMP__A_O2__environmental_stress",
+"source": "A_TEMP",
+"target": "A_O2",
+"interaction_type": "environmental_stress",
+"direction": "stressor -> affected (sign gives direction of effect)",
+"sign": "-",
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "O2 solubility decreases with temperature; source to be added.",
+"needs_source": true
+},
+{
+"id": "A_TEMP__F_MNEM__seasonal_association",
+"source": "A_TEMP",
+"target": "F_MNEM",
+"interaction_type": "seasonal_association",
+"direction": "environmental variable -> organism (co-occurrence in time; no causal claim, no sign)",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mavric2025"
+],
+"evidence_category": "LITERATURE",
+"evidence_subtype": "seasonal_occurrence",
+"locator": "Mavric et al. 2025, Introduction and Discussion",
+"mapping": "direct",
+"confidence": "medium"
+}
+],
+"sources": [
+"mavric2025"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"notes": "Occurs mainly Jul-Nov, scarce in colder months; overwintering refugia unmonitored; environmental drivers of its presence 'remain ambiguous' (authors). No causal or signed response is encoded."
+},
+{
+"id": "A_O2__G_MYT__environmental_stress",
+"source": "A_O2",
+"target": "G_MYT",
+"interaction_type": "environmental_stress",
+"direction": "stressor -> affected (sign gives direction of effect)",
+"sign": "low O2 harmful",
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "Hypoxia sensitivity: source to be added.",
+"needs_source": true
+},
+{
+"id": "A_O2__G_BIV__environmental_stress",
+"source": "A_O2",
+"target": "G_BIV",
+"interaction_type": "environmental_stress",
+"direction": "stressor -> affected (sign gives direction of effect)",
+"sign": "low O2 harmful",
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "Hypoxia sensitivity: source to be added.",
+"needs_source": true
+},
+{
+"id": "A_O2__G_ECH__environmental_stress",
+"source": "A_O2",
+"target": "G_ECH",
+"interaction_type": "environmental_stress",
+"direction": "stressor -> affected (sign gives direction of effect)",
+"sign": "low O2 harmful",
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "Hypoxia sensitivity: source to be added.",
+"needs_source": true
+},
+{
+"id": "A_O2__H_DEM__environmental_stress",
+"source": "A_O2",
+"target": "H_DEM",
+"interaction_type": "environmental_stress",
+"direction": "stressor -> affected (sign gives direction of effect)",
+"sign": "low O2 harmful",
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "Hypoxia sensitivity: source to be added.",
+"needs_source": true
+},
+{
+"id": "A_TEMP__G_MYT__environmental_stress",
+"source": "A_TEMP",
+"target": "G_MYT",
+"interaction_type": "environmental_stress",
+"direction": "stressor -> affected (sign gives direction of effect)",
+"sign": "harmful above thermal tolerance",
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "Thermal stress: source to be added.",
+"needs_source": true
+},
+{
+"id": "D_PHYTO__B_DOM__organic_matter_production",
+"source": "D_PHYTO",
+"target": "B_DOM",
+"interaction_type": "organic_matter_production",
+"direction": "producer -> organic pool",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_structure",
+"locator": "Mussap et al. 2016, Sect. 2.2, Fig. 2 and Appendix A (BFM structure)",
+"mapping": "direct",
+"confidence": "medium"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "D_PHYTO__B_DET__organic_matter_production",
+"source": "D_PHYTO",
+"target": "B_DET",
+"interaction_type": "organic_matter_production",
+"direction": "producer -> organic pool",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_structure",
+"locator": "Mussap et al. 2016, Sect. 2.2, Fig. 2 and Appendix A (BFM structure)",
+"mapping": "direct",
+"confidence": "medium"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "E_MESOZ__B_DET__organic_matter_production",
+"source": "E_MESOZ",
+"target": "B_DET",
+"interaction_type": "organic_matter_production",
+"direction": "producer -> organic pool",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_structure",
+"locator": "Mussap et al. 2016, Sect. 2.2, Fig. 2 and Appendix A (BFM structure)",
+"mapping": "direct",
+"confidence": "medium"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": "Faecal pellets and mortality."
+},
+{
+"id": "F_GEL__B_DET__organic_matter_production",
+"source": "F_GEL",
+"target": "B_DET",
+"interaction_type": "organic_matter_production",
+"direction": "producer -> organic pool",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"barausse2009",
+"coll2007"
+],
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_output",
+"locator": "Barausse Table 1 (EE 0.15); Coll Table 2 (EE 0.17, flow to detritus 68.50)",
+"mapping": "direct",
+"confidence": "medium"
+}
+],
+"sources": [
+"barausse2009",
+"coll2007"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste); North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"notes": "Low ecotrophic efficiency of jellyfish groups: most production goes to detritus."
+},
+{
+"id": "D_MACRO__B_DET__organic_matter_production",
+"source": "D_MACRO",
+"target": "B_DET",
+"interaction_type": "organic_matter_production",
+"direction": "producer -> organic pool",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"libralato2006"
+],
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_output",
+"locator": "EcoBase #452 output: macroalghe EE 0.012",
+"mapping": "direct",
+"confidence": "medium"
+}
+],
+"sources": [
+"libralato2006"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"notes": null
+},
+{
+"id": "D_SEAG__B_DET__organic_matter_production",
+"source": "D_SEAG",
+"target": "B_DET",
+"interaction_type": "organic_matter_production",
+"direction": "producer -> organic pool",
+"sign": null,
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": null,
+"needs_source": true
+},
+{
+"id": "D_DIAT__B_MUC__organic_matter_production",
+"source": "D_DIAT",
+"target": "B_MUC",
+"interaction_type": "organic_matter_production",
+"direction": "producer -> organic pool",
+"sign": null,
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "Pending review of PMC2953397.",
+"needs_source": true
+},
+{
+"id": "B_DOM__C_BAC__decomposition",
+"source": "B_DOM",
+"target": "C_BAC",
+"interaction_type": "decomposition",
+"direction": "organic pool -> decomposer",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_structure",
+"locator": "Table A.5 (DOM uptake parameters)",
+"mapping": "direct",
+"confidence": "medium"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "B_DET__C_BAC__decomposition",
+"source": "B_DET",
+"target": "C_BAC",
+"interaction_type": "decomposition",
+"direction": "organic pool -> decomposer",
+"sign": null,
+"weights": [
+{
+"value": 0.85,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Pelagic bacteria",
+"locator": "Barausse Table 2, column 30, row 34 'Detritus'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_structure",
+"locator": "Table A.5 (p_suR6 POM uptake)",
+"mapping": "direct",
+"confidence": "medium"
+}
+],
+"sources": [
+"barausse2009",
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste); Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "D_PHYTO__C_BAC__bacterial_uptake",
+"source": "D_PHYTO",
+"target": "C_BAC",
+"interaction_type": "bacterial_uptake",
+"direction": "organic source -> bacteria (uptake of organic matter derived from the source)",
+"sign": null,
+"weights": [
+{
+"value": 0.15,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Pelagic bacteria",
+"locator": "Barausse Table 2, column 30, row 32 'Phytoplankton'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"notes": "Ecopath 'diet' of bacteria; ecologically uptake of phytoplankton-derived organic matter, not grazing."
+},
+{
+"id": "B_MUC__C_BAC__decomposition",
+"source": "B_MUC",
+"target": "C_BAC",
+"interaction_type": "decomposition",
+"direction": "organic pool -> decomposer",
+"sign": null,
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "Pending review of PMC2953397.",
+"needs_source": true
+},
+{
+"id": "C_BAC__B_PO4__nutrient_recycling",
+"source": "C_BAC",
+"target": "B_PO4",
+"interaction_type": "nutrient_recycling",
+"direction": "recycler / pool -> inorganic nutrient",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_structure",
+"locator": "Mussap et al. 2016, Sect. 2.2, Fig. 2 and Appendix A (BFM structure)",
+"mapping": "direct",
+"confidence": "medium"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "B_DET__B_PO4__nutrient_recycling",
+"source": "B_DET",
+"target": "B_PO4",
+"interaction_type": "nutrient_recycling",
+"direction": "recycler / pool -> inorganic nutrient",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_structure",
+"locator": "Table A.7 (benthic return, 0.005 d-1)",
+"mapping": "direct",
+"confidence": "medium"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "C_BAC__B_DIN__nutrient_recycling",
+"source": "C_BAC",
+"target": "B_DIN",
+"interaction_type": "nutrient_recycling",
+"direction": "recycler / pool -> inorganic nutrient",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_structure",
+"locator": "Mussap et al. 2016, Sect. 2.2, Fig. 2 and Appendix A (BFM structure)",
+"mapping": "direct",
+"confidence": "medium"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "B_DET__B_DIN__nutrient_recycling",
+"source": "B_DET",
+"target": "B_DIN",
+"interaction_type": "nutrient_recycling",
+"direction": "recycler / pool -> inorganic nutrient",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_structure",
+"locator": "Table A.7 (benthic return, 0.005 d-1)",
+"mapping": "direct",
+"confidence": "medium"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "C_BAC__A_O2__environmental_stress",
+"source": "C_BAC",
+"target": "A_O2",
+"interaction_type": "environmental_stress",
+"direction": "stressor -> affected (sign gives direction of effect)",
+"sign": "-",
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"mussap2016"
+],
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_structure",
+"locator": "Mussap et al. 2016, Sect. 2.2, Fig. 2 and Appendix A (BFM structure)",
+"mapping": "direct",
+"confidence": "medium"
+}
+],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": "Bacterial respiration consumes O2."
+},
+{
+"id": "E_CHAET__E_CHAET__within_group_feeding",
+"source": "E_CHAET",
+"target": "E_CHAET",
+"interaction_type": "within_group_feeding",
+"direction": "resource -> consumer (self-loop; feeding among member taxa of an aggregated compartment; NOT evidence of cannibalism)",
+"sign": null,
+"weights": [
+{
+"value": 1.0,
+"basis": "bfm_prey_preference",
+"source": "mussap2016",
+"diet_id": "mussap2016:Z3",
+"locator": "Mussap Table A.6, predator Z3, prey Z3",
+"context": "BFM Z3 <- Z3",
+"applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"evidence_category": "INFERRED",
+"evidence_subtype": "model_parameter",
+"mapping": "restricted_group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": "BFM transfers: P2 to other phytoplankton ≥2 µm changes scope; P3 excludes diatoms/dinoflagellates; Z4 to copepods and Z3 to chaetognaths restrict broad mesozooplankton groups. No quantitative partition inferred."
+},
+{
+"id": "E_COP__E_CHAET__predation",
+"source": "E_COP",
+"target": "E_CHAET",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 1.0,
+"basis": "bfm_prey_preference",
+"source": "mussap2016",
+"diet_id": "mussap2016:Z3",
+"locator": "Mussap Table A.6, predator Z3, prey Z4",
+"context": "BFM Z3 <- Z4",
+"applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"evidence_category": "INFERRED",
+"evidence_subtype": "model_parameter",
+"mapping": "restricted_group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": "BFM transfers: P2 to other phytoplankton ≥2 µm changes scope; P3 excludes diatoms/dinoflagellates; Z4 to copepods and Z3 to chaetognaths restrict broad mesozooplankton groups. No quantitative partition inferred."
+},
+{
+"id": "C_MICZ__E_CHAET__predation",
+"source": "C_MICZ",
+"target": "E_CHAET",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 1.0,
+"basis": "bfm_prey_preference",
+"source": "mussap2016",
+"diet_id": "mussap2016:Z3",
+"locator": "Mussap Table A.6, predator Z3, prey Z5",
+"context": "BFM Z3 <- Z5",
+"applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"evidence_category": "INFERRED",
+"evidence_subtype": "model_parameter",
+"mapping": "restricted_group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": "BFM transfers: P2 to other phytoplankton ≥2 µm changes scope; P3 excludes diatoms/dinoflagellates; Z4 to copepods and Z3 to chaetognaths restrict broad mesozooplankton groups. No quantitative partition inferred."
+},
+{
+"id": "D_DIAT__E_COP__grazing",
+"source": "D_DIAT",
+"target": "E_COP",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 1.0,
+"basis": "bfm_prey_preference",
+"source": "mussap2016",
+"diet_id": "mussap2016:Z4",
+"locator": "Mussap Table A.6, predator Z4, prey P1",
+"context": "BFM Z4 <- P1",
+"applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"evidence_category": "INFERRED",
+"evidence_subtype": "model_parameter",
+"mapping": "restricted_group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": "BFM transfers: P2 to other phytoplankton ≥2 µm changes scope; P3 excludes diatoms/dinoflagellates; Z4 to copepods and Z3 to chaetognaths restrict broad mesozooplankton groups. No quantitative partition inferred."
+},
+{
+"id": "C_NANO__E_COP__grazing",
+"source": "C_NANO",
+"target": "E_COP",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.75,
+"basis": "bfm_prey_preference",
+"source": "mussap2016",
+"diet_id": "mussap2016:Z4",
+"locator": "Mussap Table A.6, predator Z4, prey P2",
+"context": "BFM Z4 <- P2",
+"applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"evidence_category": "INFERRED",
+"evidence_subtype": "model_parameter",
+"mapping": "restricted_group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": "BFM transfers: P2 to other phytoplankton ≥2 µm changes scope; P3 excludes diatoms/dinoflagellates; Z4 to copepods and Z3 to chaetognaths restrict broad mesozooplankton groups. No quantitative partition inferred."
+},
+{
+"id": "C_PICO__E_COP__grazing",
+"source": "C_PICO",
+"target": "E_COP",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.7,
+"basis": "bfm_prey_preference",
+"source": "mussap2016",
+"diet_id": "mussap2016:Z4",
+"locator": "Mussap Table A.6, predator Z4, prey P3",
+"context": "BFM Z4 <- P3",
+"applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"evidence_category": "INFERRED",
+"evidence_subtype": "model_parameter",
+"mapping": "restricted_group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": "BFM transfers: P2 to other phytoplankton ≥2 µm changes scope; P3 excludes diatoms/dinoflagellates; Z4 to copepods and Z3 to chaetognaths restrict broad mesozooplankton groups. No quantitative partition inferred."
+},
+{
+"id": "E_COP__E_COP__within_group_feeding",
+"source": "E_COP",
+"target": "E_COP",
+"interaction_type": "within_group_feeding",
+"direction": "resource -> consumer (self-loop; feeding among member taxa of an aggregated compartment; NOT evidence of cannibalism)",
+"sign": null,
+"weights": [
+{
+"value": 1.0,
+"basis": "bfm_prey_preference",
+"source": "mussap2016",
+"diet_id": "mussap2016:Z4",
+"locator": "Mussap Table A.6, predator Z4, prey Z4",
+"context": "BFM Z4 <- Z4",
+"applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"evidence_category": "INFERRED",
+"evidence_subtype": "model_parameter",
+"mapping": "restricted_group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": "BFM transfers: P2 to other phytoplankton ≥2 µm changes scope; P3 excludes diatoms/dinoflagellates; Z4 to copepods and Z3 to chaetognaths restrict broad mesozooplankton groups. No quantitative partition inferred."
+},
+{
+"id": "C_MICZ__E_COP__predation",
+"source": "C_MICZ",
+"target": "E_COP",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 1.0,
+"basis": "bfm_prey_preference",
+"source": "mussap2016",
+"diet_id": "mussap2016:Z4",
+"locator": "Mussap Table A.6, predator Z4, prey Z5",
+"context": "BFM Z4 <- Z5",
+"applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"evidence_category": "INFERRED",
+"evidence_subtype": "model_parameter",
+"mapping": "restricted_group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": "BFM transfers: P2 to other phytoplankton ≥2 µm changes scope; P3 excludes diatoms/dinoflagellates; Z4 to copepods and Z3 to chaetognaths restrict broad mesozooplankton groups. No quantitative partition inferred."
+},
+{
+"id": "D_DIAT__C_MICZ__grazing",
+"source": "D_DIAT",
+"target": "C_MICZ",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 1.0,
+"basis": "bfm_prey_preference",
+"source": "mussap2016",
+"diet_id": "mussap2016:Z5",
+"locator": "Mussap Table A.6, predator Z5, prey P1",
+"context": "BFM Z5 <- P1",
+"applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "C_NANO__C_MICZ__grazing",
+"source": "C_NANO",
+"target": "C_MICZ",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 1.0,
+"basis": "bfm_prey_preference",
+"source": "mussap2016",
+"diet_id": "mussap2016:Z5",
+"locator": "Mussap Table A.6, predator Z5, prey P2",
+"context": "BFM Z5 <- P2",
+"applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"evidence_category": "INFERRED",
+"evidence_subtype": "model_parameter",
+"mapping": "group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": "BFM transfers: P2 to other phytoplankton ≥2 µm changes scope; P3 excludes diatoms/dinoflagellates; Z4 to copepods and Z3 to chaetognaths restrict broad mesozooplankton groups. No quantitative partition inferred."
+},
+{
+"id": "C_PICO__C_MICZ__grazing",
+"source": "C_PICO",
+"target": "C_MICZ",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.1,
+"basis": "bfm_prey_preference",
+"source": "mussap2016",
+"diet_id": "mussap2016:Z5",
+"locator": "Mussap Table A.6, predator Z5, prey P3",
+"context": "BFM Z5 <- P3",
+"applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"evidence_category": "INFERRED",
+"evidence_subtype": "model_parameter",
+"mapping": "restricted_group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": "BFM transfers: P2 to other phytoplankton ≥2 µm changes scope; P3 excludes diatoms/dinoflagellates; Z4 to copepods and Z3 to chaetognaths restrict broad mesozooplankton groups. No quantitative partition inferred."
+},
+{
+"id": "C_MICZ__C_MICZ__within_group_feeding",
+"source": "C_MICZ",
+"target": "C_MICZ",
+"interaction_type": "within_group_feeding",
+"direction": "resource -> consumer (self-loop; feeding among member taxa of an aggregated compartment; NOT evidence of cannibalism)",
+"sign": null,
+"weights": [
+{
+"value": 1.0,
+"basis": "bfm_prey_preference",
+"source": "mussap2016",
+"diet_id": "mussap2016:Z5",
+"locator": "Mussap Table A.6, predator Z5, prey Z5",
+"context": "BFM Z5 <- Z5",
+"applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "C_HNF__C_MICZ__predation",
+"source": "C_HNF",
+"target": "C_MICZ",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 1.0,
+"basis": "bfm_prey_preference",
+"source": "mussap2016",
+"diet_id": "mussap2016:Z5",
+"locator": "Mussap Table A.6, predator Z5, prey Z6",
+"context": "BFM Z5 <- Z6",
+"applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "C_BAC__C_MICZ__grazing",
+"source": "C_BAC",
+"target": "C_MICZ",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.1,
+"basis": "bfm_prey_preference",
+"source": "mussap2016",
+"diet_id": "mussap2016:Z5",
+"locator": "Mussap Table A.6, predator Z5, prey B1",
+"context": "BFM Z5 <- B1",
+"applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "C_NANO__C_HNF__grazing",
+"source": "C_NANO",
+"target": "C_HNF",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.2,
+"basis": "bfm_prey_preference",
+"source": "mussap2016",
+"diet_id": "mussap2016:Z6",
+"locator": "Mussap Table A.6, predator Z6, prey P2",
+"context": "BFM Z6 <- P2",
+"applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"evidence_category": "INFERRED",
+"evidence_subtype": "model_parameter",
+"mapping": "group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": "BFM transfers: P2 to other phytoplankton ≥2 µm changes scope; P3 excludes diatoms/dinoflagellates; Z4 to copepods and Z3 to chaetognaths restrict broad mesozooplankton groups. No quantitative partition inferred."
+},
+{
+"id": "C_PICO__C_HNF__grazing",
+"source": "C_PICO",
+"target": "C_HNF",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 1.0,
+"basis": "bfm_prey_preference",
+"source": "mussap2016",
+"diet_id": "mussap2016:Z6",
+"locator": "Mussap Table A.6, predator Z6, prey P3",
+"context": "BFM Z6 <- P3",
+"applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"evidence_category": "INFERRED",
+"evidence_subtype": "model_parameter",
+"mapping": "restricted_group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": "BFM transfers: P2 to other phytoplankton ≥2 µm changes scope; P3 excludes diatoms/dinoflagellates; Z4 to copepods and Z3 to chaetognaths restrict broad mesozooplankton groups. No quantitative partition inferred."
+},
+{
+"id": "C_HNF__C_HNF__within_group_feeding",
+"source": "C_HNF",
+"target": "C_HNF",
+"interaction_type": "within_group_feeding",
+"direction": "resource -> consumer (self-loop; feeding among member taxa of an aggregated compartment; NOT evidence of cannibalism)",
+"sign": null,
+"weights": [
+{
+"value": 0.2,
+"basis": "bfm_prey_preference",
+"source": "mussap2016",
+"diet_id": "mussap2016:Z6",
+"locator": "Mussap Table A.6, predator Z6, prey Z6",
+"context": "BFM Z6 <- Z6",
+"applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "C_BAC__C_HNF__grazing",
+"source": "C_BAC",
+"target": "C_HNF",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 1.0,
+"basis": "bfm_prey_preference",
+"source": "mussap2016",
+"diet_id": "mussap2016:Z6",
+"locator": "Mussap Table A.6, predator Z6, prey B1",
+"context": "BFM Z6 <- B1",
+"applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mussap2016"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Central Gulf of Trieste (area MA21, 16 m), climatological 1-D model",
+"notes": null
+},
+{
+"id": "D_PHYTO__E_MESOZ__grazing",
+"source": "D_PHYTO",
+"target": "E_MESOZ",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.95,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:mesozooplancton",
+"locator": "EcoBase #452 input, group mesozooplancton, row 'fitoplancton'",
+"context": null,
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+},
+{
+"value": 0.6,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Zooplankton",
+"locator": "Barausse Table 2, column 29, row 'Phytoplankton'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+},
+{
+"value": 0.65,
+"basis": "ecopath_diet_fraction",
+"source": "coll2007",
+"diet_id": "coll2007:Micro and mesozooplankton",
+"locator": "Coll Table 3, column 2, row '1. Phytoplankton'",
+"context": "Coll group = micro- AND mesozooplankton; detritus 0.30 = microbial food web proxy by default (table footnote)",
+"applicability": "North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"barausse2009",
+"coll2007"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"low"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Northern Adriatic 1990s (domain includes the Gulf of Trieste); North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"notes": null
+},
+{
+"id": "C_MICZ__E_MESOZ__predation",
+"source": "C_MICZ",
+"target": "E_MESOZ",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.05,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:mesozooplancton",
+"locator": "EcoBase #452 input, group mesozooplancton, row 'microzooplancton'",
+"context": null,
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"notes": null
+},
+{
+"id": "C_BAC__E_MESOZ__grazing",
+"source": "C_BAC",
+"target": "E_MESOZ",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.19,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Zooplankton",
+"locator": "Barausse Table 2, column 29, row 'Pelagic bacteria'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"notes": null
+},
+{
+"id": "B_DET__E_MESOZ__detritivory",
+"source": "B_DET",
+"target": "E_MESOZ",
+"interaction_type": "detritivory",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.19,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Zooplankton",
+"locator": "Barausse Table 2, column 29, row 'Detritus'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+},
+{
+"value": 0.3,
+"basis": "ecopath_diet_fraction",
+"source": "coll2007",
+"diet_id": "coll2007:Micro and mesozooplankton",
+"locator": "Coll Table 3, column 2, row '40. Detritus'",
+"context": "Coll group = micro- AND mesozooplankton; detritus 0.30 = microbial food web proxy by default (table footnote)",
+"applicability": "North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009",
+"coll2007"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"low"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste); North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"notes": null
+},
+{
+"id": "E_MESOZ__E_MESOZ__within_group_feeding",
+"source": "E_MESOZ",
+"target": "E_MESOZ",
+"interaction_type": "within_group_feeding",
+"direction": "resource -> consumer (self-loop; feeding among member taxa of an aggregated compartment; NOT evidence of cannibalism)",
+"sign": null,
+"weights": [
+{
+"value": 0.02,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Zooplankton",
+"locator": "Barausse Table 2, column 29, row 'Zooplankton'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+},
+{
+"value": 0.05,
+"basis": "ecopath_diet_fraction",
+"source": "coll2007",
+"diet_id": "coll2007:Micro and mesozooplankton",
+"locator": "Coll Table 3, column 2, row '2. Micro and mesozoopl.'",
+"context": "Coll group = micro- AND mesozooplankton; detritus 0.30 = microbial food web proxy by default (table footnote)",
+"applicability": "North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009",
+"coll2007"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"low"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste); North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"notes": null
+},
+{
+"id": "D_PHYTO__C_MICZ__grazing",
+"source": "D_PHYTO",
+"target": "C_MICZ",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 1.0,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:microzooplancton",
+"locator": "EcoBase #452 input, group microzooplancton, row 'fitoplancton'",
+"context": null,
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"notes": null
+},
+{
+"id": "E_COP__F_MNEM__predation",
+"source": "E_COP",
+"target": "F_MNEM",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 66.69,
+"basis": "prey_numerical_percent",
+"source": "mavric2025",
+"diet_id": "mavric2025:Mnemiopsis",
+"locator": "Mavric Table 3, row 'Copepoda', column 'Overall N%'",
+"context": "2017-2019, n=3215 prey items, 506 specimens",
+"applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mavric2025"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "high",
+"weight_confidence_range": [
+"high",
+"high"
+],
+"geographic_applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"notes": "Includes nauplii and copepodites."
+},
+{
+"id": "E_CLAD__F_MNEM__predation",
+"source": "E_CLAD",
+"target": "F_MNEM",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 7.71,
+"basis": "prey_numerical_percent",
+"source": "mavric2025",
+"diet_id": "mavric2025:Mnemiopsis",
+"locator": "Mavric Table 3, row 'Cladocera', column 'Overall N%'",
+"context": "2017-2019, n=3215 prey items, 506 specimens",
+"applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mavric2025"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "high",
+"weight_confidence_range": [
+"high",
+"high"
+],
+"geographic_applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"notes": "Mainly Penilia avirostris."
+},
+{
+"id": "E_MOLL__F_MNEM__predation",
+"source": "E_MOLL",
+"target": "F_MNEM",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 5.97,
+"basis": "prey_numerical_percent",
+"source": "mavric2025",
+"diet_id": "mavric2025:Mnemiopsis",
+"locator": "Mavric Table 3, row 'Bivalvia', column 'Overall N%'",
+"context": "2017-2019, n=3215 prey items, 506 specimens",
+"applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mavric2025"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "high",
+"weight_confidence_range": [
+"high",
+"high"
+],
+"geographic_applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"notes": "Bivalvia only (incl. mytilid larvae); Gastropoda (2.67, includes benthic gastropods) left unmapped."
+},
+{
+"id": "F_MNEM__F_MNEM__cannibalism",
+"source": "F_MNEM",
+"target": "F_MNEM",
+"interaction_type": "cannibalism",
+"direction": "resource -> consumer (self-loop; conspecific feeding supported at species level)",
+"sign": null,
+"weights": [
+{
+"value": 5.44,
+"basis": "prey_numerical_percent",
+"source": "mavric2025",
+"diet_id": "mavric2025:Mnemiopsis",
+"locator": "Mavric Table 3, row 'Ctenophora', column 'Overall N%'",
+"context": "2017-2019, n=3215 prey items, 506 specimens",
+"applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mavric2025"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "high",
+"weight_confidence_range": [
+"high",
+"high"
+],
+"geographic_applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"notes": "Authors interpret Ctenophora prey as M. leidyi (cannibalism; ~1/3 of diet in July)."
+},
+{
+"id": "D_PHYTO__F_MNEM__grazing",
+"source": "D_PHYTO",
+"target": "F_MNEM",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 3.11,
+"basis": "prey_numerical_percent",
+"source": "mavric2025",
+"diet_id": "mavric2025:Mnemiopsis",
+"locator": "Mavric Table 3, row 'Diatoms and dinoflagellates', column 'Overall N%'",
+"context": "2017-2019, n=3215 prey items, 506 specimens",
+"applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mavric2025"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "high",
+"weight_confidence_range": [
+"high",
+"high"
+],
+"geographic_applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"notes": "Combined category; not split between D_DIAT and D_DINO."
+},
+{
+"id": "C_MICZ__F_MNEM__predation",
+"source": "C_MICZ",
+"target": "F_MNEM",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.87,
+"basis": "prey_numerical_percent",
+"source": "mavric2025",
+"diet_id": "mavric2025:Mnemiopsis",
+"locator": "Mavric Table 3, row 'Tintinnina', column 'Overall N%'",
+"context": "2017-2019, n=3215 prey items, 506 specimens",
+"applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mavric2025"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "high",
+"weight_confidence_range": [
+"high",
+"high"
+],
+"geographic_applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"notes": null
+},
+{
+"id": "E_APP__F_MNEM__predation",
+"source": "E_APP",
+"target": "F_MNEM",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.31,
+"basis": "prey_numerical_percent",
+"source": "mavric2025",
+"diet_id": "mavric2025:Mnemiopsis",
+"locator": "Mavric Table 3, row 'Appendicularia', column 'Overall N%'",
+"context": "2017-2019, n=3215 prey items, 506 specimens",
+"applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mavric2025"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "high",
+"weight_confidence_range": [
+"high",
+"high"
+],
+"geographic_applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"notes": null
+},
+{
+"id": "E_ICHT__F_MNEM__predation",
+"source": "E_ICHT",
+"target": "F_MNEM",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.22,
+"basis": "prey_numerical_percent",
+"source": "mavric2025",
+"diet_id": "mavric2025:Mnemiopsis",
+"locator": "Mavric Table 3, row 'Teleostei', column 'Overall N%'",
+"context": "2017-2019, n=3215 prey items, 506 specimens",
+"applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mavric2025"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "high",
+"weight_confidence_range": [
+"high",
+"high"
+],
+"geographic_applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"notes": "Authors: direct impact on ichthyoplankton negligible."
+},
+{
+"id": "E_DECL__F_MNEM__predation",
+"source": "E_DECL",
+"target": "F_MNEM",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.09,
+"basis": "prey_numerical_percent",
+"source": "mavric2025",
+"diet_id": "mavric2025:Mnemiopsis",
+"locator": "Mavric Table 3, row 'Decapoda', column 'Overall N%'",
+"context": "2017-2019, n=3215 prey items, 506 specimens",
+"applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+}
+],
+"unweighted_support": [],
+"sources": [
+"mavric2025"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "high",
+"weight_confidence_range": [
+"high",
+"high"
+],
+"geographic_applicability": "Gulf of Trieste, Slovenian coast, surface 0-2 m, Jul-Oct 2017-2019",
+"notes": null
+},
+{
+"id": "E_MESOZ__F_GEL__predation",
+"source": "E_MESOZ",
+"target": "F_GEL",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.75,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Jellyfish",
+"locator": "Barausse Table 2, column 28, row 'Zooplankton / Micro and mesozoopl.'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+},
+{
+"value": 0.75,
+"basis": "ecopath_diet_fraction",
+"source": "coll2007",
+"diet_id": "coll2007:Jellyfish",
+"locator": "Coll Table 3, column 4, row 'Zooplankton / Micro and mesozoopl.'",
+"context": "Pelagia noctiluca group (offshore)",
+"applicability": "North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009",
+"coll2007"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"low"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste); North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"notes": null
+},
+{
+"id": "D_PHYTO__F_GEL__grazing",
+"source": "D_PHYTO",
+"target": "F_GEL",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.05,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Jellyfish",
+"locator": "Barausse Table 2, column 28, row 'Phytoplankton'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+},
+{
+"value": 0.05,
+"basis": "ecopath_diet_fraction",
+"source": "coll2007",
+"diet_id": "coll2007:Jellyfish",
+"locator": "Coll Table 3, column 4, row 'Phytoplankton'",
+"context": "Pelagia noctiluca group (offshore)",
+"applicability": "North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009",
+"coll2007"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"low"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste); North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"notes": null
+},
+{
+"id": "B_DET__F_GEL__detritivory",
+"source": "B_DET",
+"target": "F_GEL",
+"interaction_type": "detritivory",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.15,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Jellyfish",
+"locator": "Barausse Table 2, column 28, row 'Detritus'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+},
+{
+"value": 0.15,
+"basis": "ecopath_diet_fraction",
+"source": "coll2007",
+"diet_id": "coll2007:Jellyfish",
+"locator": "Coll Table 3, column 4, row 'Detritus'",
+"context": "Pelagia noctiluca group (offshore)",
+"applicability": "North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009",
+"coll2007"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"low"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste); North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"notes": null
+},
+{
+"id": "F_GEL__F_GEL__within_group_feeding",
+"source": "F_GEL",
+"target": "F_GEL",
+"interaction_type": "within_group_feeding",
+"direction": "resource -> consumer (self-loop; feeding among member taxa of an aggregated compartment; NOT evidence of cannibalism)",
+"sign": null,
+"weights": [
+{
+"value": 0.05,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Jellyfish",
+"locator": "Barausse Table 2, column 28, row 'Jellyfish'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+},
+{
+"value": 0.05,
+"basis": "ecopath_diet_fraction",
+"source": "coll2007",
+"diet_id": "coll2007:Jellyfish",
+"locator": "Coll Table 3, column 4, row 'Jellyfish'",
+"context": "Pelagia noctiluca group (offshore)",
+"applicability": "North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009",
+"coll2007"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"low"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste); North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"notes": null
+},
+{
+"id": "E_COP__F_AUR__predation",
+"source": "E_COP",
+"target": "F_AUR",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "GloBI lists global records of Aurelia aurita eating copepods and Penilia avirostris, but the underlying citations were not retrieved; unverified.",
+"needs_source": true
+},
+{
+"id": "E_CLAD__F_AUR__predation",
+"source": "E_CLAD",
+"target": "F_AUR",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "GloBI lists global records of Aurelia aurita eating copepods and Penilia avirostris, but the underlying citations were not retrieved; unverified.",
+"needs_source": true
+},
+{
+"id": "E_MESOZ__F_RHIZ__predation",
+"source": "E_MESOZ",
+"target": "F_RHIZ",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [],
+"unweighted_support": [],
+"sources": [],
+"status": "hypothetical",
+"evidence_category": "INFERRED",
+"confidence": "hypothetical",
+"weight_confidence_range": null,
+"geographic_applicability": null,
+"notes": "No diet source reviewed; GloBI returned no prey records.",
+"needs_source": true
+},
+{
+"id": "D_DIAT__H_SARD__grazing",
+"source": "D_DIAT",
+"target": "H_SARD",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": {
+"May": 0.0,
+"Jun": 0.0,
+"Jul": 0.0,
+"Oct": 0.0
+},
+"basis": "prey_carbon_percent",
+"source": "borme2022",
+"diet_id": "borme2022:sardine:C",
+"locator": "Borme Table 4, rows 'Bacillariophyceae'",
+"context": "2006",
+"applicability": "Gulf of Trieste, May-Oct 2006",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+},
+{
+"value": {
+"May": 0.22,
+"Jun": 0.24,
+"Jul": 1.68,
+"Oct": 0.29
+},
+"basis": "prey_numerical_percent_monthly",
+"source": "borme2022",
+"diet_id": "borme2022:sardine:N",
+"locator": "Borme Table 4, rows 'Bacillariophyceae'",
+"context": "2006",
+"applicability": "Gulf of Trieste, May-Oct 2006",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+}
+],
+"unweighted_support": [],
+"sources": [
+"borme2022"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "high",
+"weight_confidence_range": [
+"high",
+"high"
+],
+"geographic_applicability": "Gulf of Trieste, May-Oct 2006",
+"notes": null
+},
+{
+"id": "C_MICZ__H_SARD__predation",
+"source": "C_MICZ",
+"target": "H_SARD",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": {
+"May": 0.0,
+"Jun": 0.29,
+"Jul": 0.0,
+"Oct": 0.0
+},
+"basis": "prey_carbon_percent",
+"source": "borme2022",
+"diet_id": "borme2022:sardine:C",
+"locator": "Borme Table 4, rows 'Tintinnina'",
+"context": "2006",
+"applicability": "Gulf of Trieste, May-Oct 2006",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+},
+{
+"value": {
+"May": 0.0,
+"Jun": 56.36,
+"Jul": 0.0,
+"Oct": 1.29
+},
+"basis": "prey_numerical_percent_monthly",
+"source": "borme2022",
+"diet_id": "borme2022:sardine:N",
+"locator": "Borme Table 4, rows 'Tintinnina'",
+"context": "2006",
+"applicability": "Gulf of Trieste, May-Oct 2006",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+}
+],
+"unweighted_support": [],
+"sources": [
+"borme2022"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "high",
+"weight_confidence_range": [
+"high",
+"high"
+],
+"geographic_applicability": "Gulf of Trieste, May-Oct 2006",
+"notes": null
+},
+{
+"id": "E_MOLL__H_SARD__predation",
+"source": "E_MOLL",
+"target": "H_SARD",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": {
+"May": 0.05,
+"Jun": 0.23,
+"Jul": 0.46,
+"Oct": 0.02
+},
+"basis": "prey_carbon_percent",
+"source": "borme2022",
+"diet_id": "borme2022:sardine:C",
+"locator": "Borme Table 4, rows 'Mollusca larvae'",
+"context": "2006",
+"applicability": "Gulf of Trieste, May-Oct 2006",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+},
+{
+"value": {
+"May": 0.11,
+"Jun": 0.48,
+"Jul": 1.81,
+"Oct": 0.36
+},
+"basis": "prey_numerical_percent_monthly",
+"source": "borme2022",
+"diet_id": "borme2022:sardine:N",
+"locator": "Borme Table 4, rows 'Mollusca larvae'",
+"context": "2006",
+"applicability": "Gulf of Trieste, May-Oct 2006",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+}
+],
+"unweighted_support": [],
+"sources": [
+"borme2022"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "high",
+"weight_confidence_range": [
+"high",
+"high"
+],
+"geographic_applicability": "Gulf of Trieste, May-Oct 2006",
+"notes": "'Mollusca larvae' = bivalve veligers + gastropod pediveligers (Borme Table 3)."
+},
+{
+"id": "E_CLAD__H_SARD__predation",
+"source": "E_CLAD",
+"target": "H_SARD",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": {
+"May": 0.24,
+"Jun": 0.34,
+"Jul": 0.65,
+"Oct": 0.0
+},
+"basis": "prey_carbon_percent",
+"source": "borme2022",
+"diet_id": "borme2022:sardine:C",
+"locator": "Borme Table 4, rows 'Branchiopoda'",
+"context": "2006",
+"applicability": "Gulf of Trieste, May-Oct 2006",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+},
+{
+"value": {
+"May": 1.25,
+"Jun": 1.54,
+"Jul": 4.22,
+"Oct": 0.07
+},
+"basis": "prey_numerical_percent_monthly",
+"source": "borme2022",
+"diet_id": "borme2022:sardine:N",
+"locator": "Borme Table 4, rows 'Branchiopoda'",
+"context": "2006",
+"applicability": "Gulf of Trieste, May-Oct 2006",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+}
+],
+"unweighted_support": [],
+"sources": [
+"borme2022"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "high",
+"weight_confidence_range": [
+"high",
+"high"
+],
+"geographic_applicability": "Gulf of Trieste, May-Oct 2006",
+"notes": null
+},
+{
+"id": "E_COP__H_SARD__predation",
+"source": "E_COP",
+"target": "H_SARD",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": {
+"May": 95.81,
+"Jun": 4.98,
+"Jul": 13.19,
+"Oct": 2.26
+},
+"basis": "prey_carbon_percent",
+"source": "borme2022",
+"diet_id": "borme2022:sardine:C",
+"locator": "Borme Table 4, rows 'Calanoida', 'Cyclopoida', 'Ergasilida', 'Harpacticoida'",
+"context": "2006",
+"applicability": "Gulf of Trieste, May-Oct 2006",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "sum_of_categories",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+},
+{
+"value": {
+"May": 85.03,
+"Jun": 10.77,
+"Jul": 48.4,
+"Oct": 50.24
+},
+"basis": "prey_numerical_percent_monthly",
+"source": "borme2022",
+"diet_id": "borme2022:sardine:N",
+"locator": "Borme Table 4, rows 'Calanoida', 'Cyclopoida', 'Ergasilida', 'Harpacticoida'",
+"context": "2006",
+"applicability": "Gulf of Trieste, May-Oct 2006",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "sum_of_categories",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+}
+],
+"unweighted_support": [],
+"sources": [
+"borme2022"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "high",
+"weight_confidence_range": [
+"high",
+"high"
+],
+"geographic_applicability": "Gulf of Trieste, May-Oct 2006",
+"notes": null
+},
+{
+"id": "E_DECL__H_SARD__predation",
+"source": "E_DECL",
+"target": "H_SARD",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": {
+"May": 0.46,
+"Jun": 24.03,
+"Jul": 32.76,
+"Oct": 0.38
+},
+"basis": "prey_carbon_percent",
+"source": "borme2022",
+"diet_id": "borme2022:sardine:C",
+"locator": "Borme Table 4, rows 'Crustacea larvae'",
+"context": "2006",
+"applicability": "Gulf of Trieste, May-Oct 2006",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+},
+{
+"value": {
+"May": 0.16,
+"Jun": 5.46,
+"Jul": 12.25,
+"Oct": 0.75
+},
+"basis": "prey_numerical_percent_monthly",
+"source": "borme2022",
+"diet_id": "borme2022:sardine:N",
+"locator": "Borme Table 4, rows 'Crustacea larvae'",
+"context": "2006",
+"applicability": "Gulf of Trieste, May-Oct 2006",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+}
+],
+"unweighted_support": [],
+"sources": [
+"borme2022"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "high",
+"weight_confidence_range": [
+"high",
+"high"
+],
+"geographic_applicability": "Gulf of Trieste, May-Oct 2006",
+"notes": "'Crustacea larvae' = decapod larvae per Borme Table 3 (plus a trace of stomatopod alima)."
+},
+{
+"id": "E_APP__H_SARD__predation",
+"source": "E_APP",
+"target": "H_SARD",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": {
+"May": 0.0,
+"Jun": 0.02,
+"Jul": 0.11,
+"Oct": 0.01
+},
+"basis": "prey_carbon_percent",
+"source": "borme2022",
+"diet_id": "borme2022:sardine:C",
+"locator": "Borme Table 4, rows 'Appendicularia'",
+"context": "2006",
+"applicability": "Gulf of Trieste, May-Oct 2006",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+},
+{
+"value": {
+"May": 0.0,
+"Jun": 0.07,
+"Jul": 1.22,
+"Oct": 0.43
+},
+"basis": "prey_numerical_percent_monthly",
+"source": "borme2022",
+"diet_id": "borme2022:sardine:N",
+"locator": "Borme Table 4, rows 'Appendicularia'",
+"context": "2006",
+"applicability": "Gulf of Trieste, May-Oct 2006",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+}
+],
+"unweighted_support": [],
+"sources": [
+"borme2022"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "high",
+"weight_confidence_range": [
+"high",
+"high"
+],
+"geographic_applicability": "Gulf of Trieste, May-Oct 2006",
+"notes": null
+},
+{
+"id": "E_CHAET__H_SARD__predation",
+"source": "E_CHAET",
+"target": "H_SARD",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": {
+"May": 0.51,
+"Jun": 6.66,
+"Jul": 47.33,
+"Oct": 97.01
+},
+"basis": "prey_carbon_percent",
+"source": "borme2022",
+"diet_id": "borme2022:sardine:C",
+"locator": "Borme Table 4, rows 'Chaetognatha'",
+"context": "2006",
+"applicability": "Gulf of Trieste, May-Oct 2006",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+},
+{
+"value": {
+"May": 0.03,
+"Jun": 0.37,
+"Jul": 4.93,
+"Oct": 44.13
+},
+"basis": "prey_numerical_percent_monthly",
+"source": "borme2022",
+"diet_id": "borme2022:sardine:N",
+"locator": "Borme Table 4, rows 'Chaetognatha'",
+"context": "2006",
+"applicability": "Gulf of Trieste, May-Oct 2006",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+}
+],
+"unweighted_support": [],
+"sources": [
+"borme2022"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "high",
+"weight_confidence_range": [
+"high",
+"high"
+],
+"geographic_applicability": "Gulf of Trieste, May-Oct 2006",
+"notes": null
+},
+{
+"id": "E_ICHT__H_SARD__predation",
+"source": "E_ICHT",
+"target": "H_SARD",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": {
+"May": 2.75,
+"Jun": 62.93,
+"Jul": 2.44,
+"Oct": 0.33
+},
+"basis": "prey_carbon_percent",
+"source": "borme2022",
+"diet_id": "borme2022:sardine:C",
+"locator": "Borme Table 4, rows 'Teleostea eggs and larvae'",
+"context": "2006",
+"applicability": "Gulf of Trieste, May-Oct 2006",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+},
+{
+"value": {
+"May": 0.6,
+"Jun": 12.19,
+"Jul": 0.82,
+"Oct": 0.57
+},
+"basis": "prey_numerical_percent_monthly",
+"source": "borme2022",
+"diet_id": "borme2022:sardine:N",
+"locator": "Borme Table 4, rows 'Teleostea eggs and larvae'",
+"context": "2006",
+"applicability": "Gulf of Trieste, May-Oct 2006",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "stomach_content_study",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "high"
+}
+],
+"unweighted_support": [],
+"sources": [
+"borme2022"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "high",
+"weight_confidence_range": [
+"high",
+"high"
+],
+"geographic_applicability": "Gulf of Trieste, May-Oct 2006",
+"notes": null
+},
+{
+"id": "E_MESOZ__H_SARD__predation",
+"source": "E_MESOZ",
+"target": "H_SARD",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.925,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Sardines",
+"locator": "Barausse Table 2, column 12, row 'Zooplankton'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+},
+{
+"value": 0.92,
+"basis": "ecopath_diet_fraction",
+"source": "coll2007",
+"diet_id": "coll2007:European pilchard",
+"locator": "Coll Table 3, column 29, row '2. Micro and mesozoopl.'",
+"context": null,
+"applicability": "North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009",
+"coll2007"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"low"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste); North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"notes": null
+},
+{
+"id": "D_PHYTO__H_SARD__grazing",
+"source": "D_PHYTO",
+"target": "H_SARD",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.065,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Sardines",
+"locator": "Barausse Table 2, column 12, row 'Phytoplankton'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+},
+{
+"value": 0.08,
+"basis": "ecopath_diet_fraction",
+"source": "coll2007",
+"diet_id": "coll2007:European pilchard",
+"locator": "Coll Table 3, column 29, row '1. Phytoplankton'",
+"context": null,
+"applicability": "North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009",
+"coll2007"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"low"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste); North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"notes": "Borme et al. 2022: phytoplankton <0.1% of ingested carbon in every month."
+},
+{
+"id": "D_BENTH__H_SARD__grazing",
+"source": "D_BENTH",
+"target": "H_SARD",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.01,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Sardines",
+"locator": "Barausse Table 2, column 12, row 'Macroalgae and phanerogams'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"notes": null
+},
+{
+"id": "E_MESOZ__H_ANCH__predation",
+"source": "E_MESOZ",
+"target": "H_ANCH",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.99,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Anchovies",
+"locator": "Barausse Table 2, column 11, row 'Zooplankton'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+},
+{
+"value": 1.0,
+"basis": "ecopath_diet_fraction",
+"source": "coll2007",
+"diet_id": "coll2007:European anchovy",
+"locator": "Coll Table 3, column 28, row '2. Micro and mesozoopl.'",
+"context": null,
+"applicability": "North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+},
+{
+"value": 0.01,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Engraulis encransiculus",
+"locator": "EcoBase #452 input, group Engraulis encransiculus, row 'mesozooplancton'",
+"context": "Remaining 0.99 = boundary import; prey identity and mechanism unspecified",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009",
+"coll2007",
+"libralato2006"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"low"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste); North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded); Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"notes": null
+},
+{
+"id": "D_PHYTO__H_ANCH__grazing",
+"source": "D_PHYTO",
+"target": "H_ANCH",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.01,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Anchovies",
+"locator": "Barausse Table 2, column 11, row 'Phytoplankton'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"notes": null
+},
+{
+"id": "E_MESOZ__H_SPEL__predation",
+"source": "E_MESOZ",
+"target": "H_SPEL",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.735,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Atherina+Chromis",
+"locator": "EcoBase #452 input, groups Atherina spp., Chromis chromis",
+"context": "Atherina+Chromis",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "derived_aggregation",
+"mapping": "aggregated",
+"derivation": "Libralato et al. 2010 eq. 3: DC_kz = sum_j sum_i DC_ij (Q/B)_j B_j / sum_j (Q/B)_j B_j",
+"derivation_sources": [
+"libralato2010"
+],
+"derivation_locator": "Libralato et al. 2010, eq. 3; inputs: EcoBase #452 group biomass_input, qb_input and diet; output: data/miramare_aggregated_diets_INFERRED.json, H_SPEL",
+"confidence": "medium"
+},
+{
+"value": 0.972,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Other small pelagics",
+"locator": "Barausse Table 2, column 10, row 'Zooplankton'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"libralato2010",
+"barausse2009"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Miramare MPA and North-Central Adriatic; Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"notes": null
+},
+{
+"id": "G_POLY__H_SPEL__predation",
+"source": "G_POLY",
+"target": "H_SPEL",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.161,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Atherina+Chromis",
+"locator": "EcoBase #452 input, groups Atherina spp., Chromis chromis",
+"context": "Atherina+Chromis",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "derived_aggregation",
+"mapping": "aggregated",
+"derivation": "Libralato et al. 2010 eq. 3: DC_kz = sum_j sum_i DC_ij (Q/B)_j B_j / sum_j (Q/B)_j B_j",
+"derivation_sources": [
+"libralato2010"
+],
+"derivation_locator": "Libralato et al. 2010, eq. 3; inputs: EcoBase #452 group biomass_input, qb_input and diet; output: data/miramare_aggregated_diets_INFERRED.json, H_SPEL",
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"libralato2010"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Miramare MPA and North-Central Adriatic",
+"notes": null
+},
+{
+"id": "B_DET__H_SPEL__detritivory",
+"source": "B_DET",
+"target": "H_SPEL",
+"interaction_type": "detritivory",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.104,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Atherina+Chromis",
+"locator": "EcoBase #452 input, groups Atherina spp., Chromis chromis",
+"context": "Atherina+Chromis",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "derived_aggregation",
+"mapping": "aggregated",
+"derivation": "Libralato et al. 2010 eq. 3: DC_kz = sum_j sum_i DC_ij (Q/B)_j B_j / sum_j (Q/B)_j B_j",
+"derivation_sources": [
+"libralato2010"
+],
+"derivation_locator": "Libralato et al. 2010, eq. 3; inputs: EcoBase #452 group biomass_input, qb_input and diet; output: data/miramare_aggregated_diets_INFERRED.json, H_SPEL",
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"libralato2010"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Miramare MPA and North-Central Adriatic",
+"notes": null
+},
+{
+"id": "D_MACRO__H_DEM__grazing",
+"source": "D_MACRO",
+"target": "H_DEM",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.415,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Demersal fish",
+"locator": "EcoBase #452 input, groups Diplodus spp., Mugilidae, Sarpa salpa, Sciaena umbra, Sparus aurata",
+"context": "Demersal fish",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "derived_aggregation",
+"mapping": "aggregated",
+"derivation": "Libralato et al. 2010 eq. 3: DC_kz = sum_j sum_i DC_ij (Q/B)_j B_j / sum_j (Q/B)_j B_j",
+"derivation_sources": [
+"libralato2010"
+],
+"derivation_locator": "Libralato et al. 2010, eq. 3; inputs: EcoBase #452 group biomass_input, qb_input and diet; output: data/miramare_aggregated_diets_INFERRED.json, H_DEM",
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"libralato2010"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Miramare MPA and North-Central Adriatic",
+"notes": null
+},
+{
+"id": "G_POLY__H_DEM__predation",
+"source": "G_POLY",
+"target": "H_DEM",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.244,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Demersal fish",
+"locator": "EcoBase #452 input, groups Diplodus spp., Mugilidae, Sarpa salpa, Sciaena umbra, Sparus aurata",
+"context": "Demersal fish",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "derived_aggregation",
+"mapping": "aggregated",
+"derivation": "Libralato et al. 2010 eq. 3: DC_kz = sum_j sum_i DC_ij (Q/B)_j B_j / sum_j (Q/B)_j B_j",
+"derivation_sources": [
+"libralato2010"
+],
+"derivation_locator": "Libralato et al. 2010, eq. 3; inputs: EcoBase #452 group biomass_input, qb_input and diet; output: data/miramare_aggregated_diets_INFERRED.json, H_DEM",
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"libralato2010"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Miramare MPA and North-Central Adriatic",
+"notes": null
+},
+{
+"id": "B_DET__H_DEM__detritivory",
+"source": "B_DET",
+"target": "H_DEM",
+"interaction_type": "detritivory",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.22,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Demersal fish",
+"locator": "EcoBase #452 input, groups Diplodus spp., Mugilidae, Sarpa salpa, Sciaena umbra, Sparus aurata",
+"context": "Demersal fish",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "derived_aggregation",
+"mapping": "aggregated",
+"derivation": "Libralato et al. 2010 eq. 3: DC_kz = sum_j sum_i DC_ij (Q/B)_j B_j / sum_j (Q/B)_j B_j",
+"derivation_sources": [
+"libralato2010"
+],
+"derivation_locator": "Libralato et al. 2010, eq. 3; inputs: EcoBase #452 group biomass_input, qb_input and diet; output: data/miramare_aggregated_diets_INFERRED.json, H_DEM",
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"libralato2010"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Miramare MPA and North-Central Adriatic",
+"notes": null
+},
+{
+"id": "G_BIV__H_DEM__predation",
+"source": "G_BIV",
+"target": "H_DEM",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.098,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Demersal fish",
+"locator": "EcoBase #452 input, groups Diplodus spp., Mugilidae, Sarpa salpa, Sciaena umbra, Sparus aurata",
+"context": "Demersal fish",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "derived_aggregation",
+"mapping": "restricted_group_mapping",
+"derivation": "Libralato et al. 2010 eq. 3: DC_kz = sum_j sum_i DC_ij (Q/B)_j B_j / sum_j (Q/B)_j B_j",
+"derivation_sources": [
+"libralato2010"
+],
+"derivation_locator": "Libralato et al. 2010, eq. 3; inputs: EcoBase #452 group biomass_input, qb_input and diet; output: data/miramare_aggregated_diets_INFERRED.json, H_DEM",
+"confidence": "low",
+"mapping_note": "Source bivalves transferred to Other bivalves (excludes Mytilus); no quantitative partition supported."
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"libralato2010"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Miramare MPA and North-Central Adriatic",
+"notes": null
+},
+{
+"id": "H_SPEL__H_DEM__predation",
+"source": "H_SPEL",
+"target": "H_DEM",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.013,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Demersal fish",
+"locator": "EcoBase #452 input, groups Diplodus spp., Mugilidae, Sarpa salpa, Sciaena umbra, Sparus aurata",
+"context": "Demersal fish",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "derived_aggregation",
+"mapping": "aggregated",
+"derivation": "Libralato et al. 2010 eq. 3: DC_kz = sum_j sum_i DC_ij (Q/B)_j B_j / sum_j (Q/B)_j B_j",
+"derivation_sources": [
+"libralato2010"
+],
+"derivation_locator": "Libralato et al. 2010, eq. 3; inputs: EcoBase #452 group biomass_input, qb_input and diet; output: data/miramare_aggregated_diets_INFERRED.json, H_DEM",
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"libralato2010"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Miramare MPA and North-Central Adriatic",
+"notes": null
+},
+{
+"id": "H_DEM__H_DEM__within_group_feeding",
+"source": "H_DEM",
+"target": "H_DEM",
+"interaction_type": "within_group_feeding",
+"direction": "resource -> consumer (self-loop; feeding among member taxa of an aggregated compartment; NOT evidence of cannibalism)",
+"sign": null,
+"weights": [
+{
+"value": 0.007,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Demersal fish",
+"locator": "EcoBase #452 input, groups Diplodus spp., Mugilidae, Sarpa salpa, Sciaena umbra, Sparus aurata",
+"context": "Demersal fish",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "derived_aggregation",
+"mapping": "aggregated",
+"derivation": "Libralato et al. 2010 eq. 3: DC_kz = sum_j sum_i DC_ij (Q/B)_j B_j / sum_j (Q/B)_j B_j",
+"derivation_sources": [
+"libralato2010"
+],
+"derivation_locator": "Libralato et al. 2010, eq. 3; inputs: EcoBase #452 group biomass_input, qb_input and diet; output: data/miramare_aggregated_diets_INFERRED.json, H_DEM",
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"libralato2010"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Miramare MPA and North-Central Adriatic",
+"notes": null
+},
+{
+"id": "G_ECH__H_DEM__predation",
+"source": "G_ECH",
+"target": "H_DEM",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.002,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Demersal fish",
+"locator": "EcoBase #452 input, groups Diplodus spp., Mugilidae, Sarpa salpa, Sciaena umbra, Sparus aurata",
+"context": "Demersal fish",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "derived_aggregation",
+"mapping": "aggregated",
+"derivation": "Libralato et al. 2010 eq. 3: DC_kz = sum_j sum_i DC_ij (Q/B)_j B_j / sum_j (Q/B)_j B_j",
+"derivation_sources": [
+"libralato2010"
+],
+"derivation_locator": "Libralato et al. 2010, eq. 3; inputs: EcoBase #452 group biomass_input, qb_input and diet; output: data/miramare_aggregated_diets_INFERRED.json, H_DEM",
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"libralato2010"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Miramare MPA and North-Central Adriatic",
+"notes": null
+},
+{
+"id": "G_CRU__H_DEM__predation",
+"source": "G_CRU",
+"target": "H_DEM",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.001,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Demersal fish",
+"locator": "EcoBase #452 input, groups Diplodus spp., Mugilidae, Sarpa salpa, Sciaena umbra, Sparus aurata",
+"context": "Demersal fish",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "derived_aggregation",
+"mapping": "aggregated",
+"derivation": "Libralato et al. 2010 eq. 3: DC_kz = sum_j sum_i DC_ij (Q/B)_j B_j / sum_j (Q/B)_j B_j",
+"derivation_sources": [
+"libralato2010"
+],
+"derivation_locator": "Libralato et al. 2010, eq. 3; inputs: EcoBase #452 group biomass_input, qb_input and diet; output: data/miramare_aggregated_diets_INFERRED.json, H_DEM",
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"libralato2010"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Miramare MPA and North-Central Adriatic",
+"notes": null
+},
+{
+"id": "B_DET__G_CRU__detritivory",
+"source": "B_DET",
+"target": "G_CRU",
+"interaction_type": "detritivory",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.417,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Decapodi+Anfipodi",
+"locator": "EcoBase #452 input, groups Decapodi, Anfipodi",
+"context": "Decapodi+Anfipodi",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "derived_aggregation",
+"mapping": "aggregated",
+"derivation": "Libralato et al. 2010 eq. 3: DC_kz = sum_j sum_i DC_ij (Q/B)_j B_j / sum_j (Q/B)_j B_j",
+"derivation_sources": [
+"libralato2010"
+],
+"derivation_locator": "Libralato et al. 2010, eq. 3; inputs: EcoBase #452 group biomass_input, qb_input and diet; output: data/miramare_aggregated_diets_INFERRED.json, G_CRU",
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"libralato2010"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Miramare MPA and North-Central Adriatic",
+"notes": null
+},
+{
+"id": "D_MACRO__G_CRU__grazing",
+"source": "D_MACRO",
+"target": "G_CRU",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.292,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Decapodi+Anfipodi",
+"locator": "EcoBase #452 input, groups Decapodi, Anfipodi",
+"context": "Decapodi+Anfipodi",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "derived_aggregation",
+"mapping": "aggregated",
+"derivation": "Libralato et al. 2010 eq. 3: DC_kz = sum_j sum_i DC_ij (Q/B)_j B_j / sum_j (Q/B)_j B_j",
+"derivation_sources": [
+"libralato2010"
+],
+"derivation_locator": "Libralato et al. 2010, eq. 3; inputs: EcoBase #452 group biomass_input, qb_input and diet; output: data/miramare_aggregated_diets_INFERRED.json, G_CRU",
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"libralato2010"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Miramare MPA and North-Central Adriatic",
+"notes": null
+},
+{
+"id": "G_POLY__G_CRU__predation",
+"source": "G_POLY",
+"target": "G_CRU",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.292,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Decapodi+Anfipodi",
+"locator": "EcoBase #452 input, groups Decapodi, Anfipodi",
+"context": "Decapodi+Anfipodi",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "derived_aggregation",
+"mapping": "aggregated",
+"derivation": "Libralato et al. 2010 eq. 3: DC_kz = sum_j sum_i DC_ij (Q/B)_j B_j / sum_j (Q/B)_j B_j",
+"derivation_sources": [
+"libralato2010"
+],
+"derivation_locator": "Libralato et al. 2010, eq. 3; inputs: EcoBase #452 group biomass_input, qb_input and diet; output: data/miramare_aggregated_diets_INFERRED.json, G_CRU",
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"libralato2010"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Miramare MPA and North-Central Adriatic",
+"notes": null
+},
+{
+"id": "H_ANCH__H_PRED__predation",
+"source": "H_ANCH",
+"target": "H_PRED",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.8,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Dicentrarchus labrax",
+"locator": "EcoBase #452 input, group Dicentrarchus labrax, row 'Engraulis encransiculus'",
+"context": "Diet of the representative species D. labrax",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "representative_species",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"notes": null
+},
+{
+"id": "G_CRU__H_PRED__predation",
+"source": "G_CRU",
+"target": "H_PRED",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.13,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Dicentrarchus labrax",
+"locator": "EcoBase #452 input, group Dicentrarchus labrax, row 'Decapodi'",
+"context": "Diet of the representative species D. labrax",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "representative_species",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"notes": null
+},
+{
+"id": "H_SPEL__H_PRED__predation",
+"source": "H_SPEL",
+"target": "H_PRED",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.03,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Dicentrarchus labrax",
+"locator": "EcoBase #452 input, group Dicentrarchus labrax, row 'Atherina spp.'",
+"context": "Diet of the representative species D. labrax",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "representative_species",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"notes": null
+},
+{
+"id": "H_DEM__H_PRED__predation",
+"source": "H_DEM",
+"target": "H_PRED",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.03,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Dicentrarchus labrax",
+"locator": "EcoBase #452 input, group Dicentrarchus labrax, row 'Mugilidae'",
+"context": "Diet of the representative species D. labrax",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "representative_species",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"notes": null
+},
+{
+"id": "H_PRED__H_PRED__within_group_feeding",
+"source": "H_PRED",
+"target": "H_PRED",
+"interaction_type": "within_group_feeding",
+"direction": "resource -> consumer (self-loop; feeding among member taxa of an aggregated compartment; NOT evidence of cannibalism)",
+"sign": null,
+"weights": [
+{
+"value": 0.01,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Dicentrarchus labrax",
+"locator": "EcoBase #452 input, group Dicentrarchus labrax, row 'Dicentrarchus labrax'",
+"context": "Diet of the representative species D. labrax",
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "representative_species",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"notes": "Species-level cannibalism of D. labrax in the Miramare model."
+},
+{
+"id": "H_ANCH__H_TURS__predation",
+"source": "H_ANCH",
+"target": "H_TURS",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.465,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Dolphins",
+"locator": "Barausse Table 2, column 1, rows: Anchovies",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+},
+{
+"value": 0.05,
+"basis": "ecopath_diet_fraction",
+"source": "coll2007",
+"diet_id": "coll2007:Dolphins",
+"locator": "Coll Table 3, column 35, rows: 28. European anchovy",
+"context": null,
+"applicability": "North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009",
+"coll2007"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"low"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste); North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"notes": null
+},
+{
+"id": "H_SARD__H_TURS__predation",
+"source": "H_SARD",
+"target": "H_TURS",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.313,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Dolphins",
+"locator": "Barausse Table 2, column 1, rows: Sardines",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+},
+{
+"value": 0.25,
+"basis": "ecopath_diet_fraction",
+"source": "coll2007",
+"diet_id": "coll2007:Dolphins",
+"locator": "Coll Table 3, column 35, rows: 29. European pilchard",
+"context": null,
+"applicability": "North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009",
+"coll2007"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"low"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste); North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"notes": null
+},
+{
+"id": "H_SPEL__H_TURS__predation",
+"source": "H_SPEL",
+"target": "H_TURS",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.152,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Dolphins",
+"locator": "Barausse Table 2, column 1, rows: Mackerel 0.066 + Horse mackerel 0.064 + Other small pelagics 0.022",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "sum_of_categories",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+},
+{
+"value": 0.5,
+"basis": "ecopath_diet_fraction",
+"source": "coll2007",
+"diet_id": "coll2007:Dolphins",
+"locator": "Coll Table 3, column 35, rows: 31. Horse mackerel 0.25 + 32. Mackerel 0.25",
+"context": null,
+"applicability": "North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "sum_of_categories",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009",
+"coll2007"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"low"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste); North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"notes": null
+},
+{
+"id": "H_DEM__H_TURS__predation",
+"source": "H_DEM",
+"target": "H_TURS",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.031,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Dolphins",
+"locator": "Barausse Table 2, column 1, rows: Zoobenthivorous fish hard 0.020 + soft 0.002 + Nectobenthic zooplanktivorous fish 0.009",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "sum_of_categories",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+},
+{
+"value": 0.15,
+"basis": "ecopath_diet_fraction",
+"source": "coll2007",
+"diet_id": "coll2007:Dolphins",
+"locator": "Coll Table 3, column 35, rows: 25. Demersal fish (1)",
+"context": null,
+"applicability": "North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009",
+"coll2007"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"low"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste); North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"notes": null
+},
+{
+"id": "H_PRED__H_TURS__predation",
+"source": "H_PRED",
+"target": "H_TURS",
+"interaction_type": "predation",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.03,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Dolphins",
+"locator": "Barausse Table 2, column 1, rows: European hake 0.020 + Benthic piscivorous fish 0.010",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "sum_of_categories",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+},
+{
+"value": 0.02,
+"basis": "ecopath_diet_fraction",
+"source": "coll2007",
+"diet_id": "coll2007:Dolphins",
+"locator": "Coll Table 3, column 35, rows: 19. Conger eel",
+"context": null,
+"applicability": "North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009",
+"coll2007"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"low"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste); North-Central Adriatic shelf, mid-late 1990s (mean depth 75 m; coastal strip excluded)",
+"notes": null
+},
+{
+"id": "B_DET__G_BIV__filter_feeding",
+"source": "B_DET",
+"target": "G_BIV",
+"interaction_type": "filter_feeding",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.43,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Bivalvi",
+"locator": "EcoBase #452 input, group Bivalvi, row 'Detrito'",
+"context": null,
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "restricted_group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low",
+"mapping_note": "Source bivalves transferred to Other bivalves (excludes Mytilus); no quantitative partition supported."
+},
+{
+"value": 0.5,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Bivalves",
+"locator": "Barausse Table 2, columns 22-23 (identical non-commercial and commercial bivalve diets), row 'Detritus'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "INFERRED",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "restricted_group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low",
+"mapping_note": "Source bivalves transferred to Other bivalves (excludes Mytilus); no quantitative partition supported."
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"barausse2009"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"notes": null
+},
+{
+"id": "D_PHYTO__G_BIV__filter_feeding",
+"source": "D_PHYTO",
+"target": "G_BIV",
+"interaction_type": "filter_feeding",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.37,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Bivalvi",
+"locator": "EcoBase #452 input, group Bivalvi, row 'fitoplancton'",
+"context": null,
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "restricted_group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low",
+"mapping_note": "Source bivalves transferred to Other bivalves (excludes Mytilus); no quantitative partition supported."
+},
+{
+"value": 0.22,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Bivalves",
+"locator": "Barausse Table 2, columns 22-23 (identical non-commercial and commercial bivalve diets), row 'Phytoplankton'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "INFERRED",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "restricted_group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low",
+"mapping_note": "Source bivalves transferred to Other bivalves (excludes Mytilus); no quantitative partition supported."
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"barausse2009"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"notes": null
+},
+{
+"id": "E_MESOZ__G_BIV__filter_feeding",
+"source": "E_MESOZ",
+"target": "G_BIV",
+"interaction_type": "filter_feeding",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.1,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Bivalvi",
+"locator": "EcoBase #452 input, group Bivalvi, row 'mesozooplancton'",
+"context": null,
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "restricted_group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low",
+"mapping_note": "Source bivalves transferred to Other bivalves (excludes Mytilus); no quantitative partition supported."
+},
+{
+"value": 0.06,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Bivalves",
+"locator": "Barausse Table 2, columns 22-23 (identical non-commercial and commercial bivalve diets), row 'Zooplankton'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "INFERRED",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "restricted_group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low",
+"mapping_note": "Source bivalves transferred to Other bivalves (excludes Mytilus); no quantitative partition supported."
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"barausse2009"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"notes": null
+},
+{
+"id": "C_MICZ__G_BIV__filter_feeding",
+"source": "C_MICZ",
+"target": "G_BIV",
+"interaction_type": "filter_feeding",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.1,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Bivalvi",
+"locator": "EcoBase #452 input, group Bivalvi, row 'microzooplancton'",
+"context": null,
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "INFERRED",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "restricted_group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low",
+"mapping_note": "Source bivalves transferred to Other bivalves (excludes Mytilus); no quantitative partition supported."
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"notes": null
+},
+{
+"id": "C_BAC__G_BIV__filter_feeding",
+"source": "C_BAC",
+"target": "G_BIV",
+"interaction_type": "filter_feeding",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.22,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Bivalves",
+"locator": "Barausse Table 2, columns 22-23 (identical non-commercial and commercial bivalve diets), row 'Pelagic bacteria'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "INFERRED",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "restricted_group_mapping",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "low",
+"mapping_note": "Source bivalves transferred to Other bivalves (excludes Mytilus); no quantitative partition supported."
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"notes": null
+},
+{
+"id": "D_PHYTO__G_MYT__filter_feeding",
+"source": "D_PHYTO",
+"target": "G_MYT",
+"interaction_type": "filter_feeding",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"libralato2006",
+"barausse2009"
+],
+"evidence_category": "INFERRED",
+"evidence_subtype": "analogy",
+"locator": "Bivalve diet columns of both models",
+"mapping": "analogy",
+"confidence": "low"
+}
+],
+"sources": [
+"libralato2006",
+"barausse2009"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"notes": "Inferred by analogy with Ecopath bivalve groups; no Mytilus-specific Gulf diet source."
+},
+{
+"id": "C_MICZ__G_MYT__filter_feeding",
+"source": "C_MICZ",
+"target": "G_MYT",
+"interaction_type": "filter_feeding",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"libralato2006",
+"barausse2009"
+],
+"evidence_category": "INFERRED",
+"evidence_subtype": "analogy",
+"locator": "Bivalve diet columns of both models",
+"mapping": "analogy",
+"confidence": "low"
+}
+],
+"sources": [
+"libralato2006",
+"barausse2009"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"notes": "Inferred by analogy with Ecopath bivalve groups; no Mytilus-specific Gulf diet source."
+},
+{
+"id": "B_DET__G_MYT__filter_feeding",
+"source": "B_DET",
+"target": "G_MYT",
+"interaction_type": "filter_feeding",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [],
+"unweighted_support": [
+{
+"sources": [
+"libralato2006",
+"barausse2009"
+],
+"evidence_category": "INFERRED",
+"evidence_subtype": "analogy",
+"locator": "Bivalve diet columns of both models",
+"mapping": "analogy",
+"confidence": "low"
+}
+],
+"sources": [
+"libralato2006",
+"barausse2009"
+],
+"status": "established",
+"evidence_category": "INFERRED",
+"confidence": "low",
+"weight_confidence_range": [
+"low",
+"low"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"notes": "Inferred by analogy with Ecopath bivalve groups; no Mytilus-specific Gulf diet source."
+},
+{
+"id": "B_DET__G_POLY__detritivory",
+"source": "B_DET",
+"target": "G_POLY",
+"interaction_type": "detritivory",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 1.0,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Policheti",
+"locator": "EcoBase #452 input, group Policheti, row 'Detrito'",
+"context": null,
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+},
+{
+"value": 0.717,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Polychaetes",
+"locator": "Barausse Table 2, column 27, row 'Detritus'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006",
+"barausse2009"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved; Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"notes": null
+},
+{
+"id": "D_PHYTO__G_POLY__filter_feeding",
+"source": "D_PHYTO",
+"target": "G_POLY",
+"interaction_type": "filter_feeding",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.12,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Polychaetes",
+"locator": "Barausse Table 2, column 27, row 'Phytoplankton'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"notes": null
+},
+{
+"id": "C_BAC__G_POLY__detritivory",
+"source": "C_BAC",
+"target": "G_POLY",
+"interaction_type": "detritivory",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.1,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Polychaetes",
+"locator": "Barausse Table 2, column 27, row 'Pelagic bacteria'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"notes": null
+},
+{
+"id": "G_POLY__G_POLY__within_group_feeding",
+"source": "G_POLY",
+"target": "G_POLY",
+"interaction_type": "within_group_feeding",
+"direction": "resource -> consumer (self-loop; feeding among member taxa of an aggregated compartment; NOT evidence of cannibalism)",
+"sign": null,
+"weights": [
+{
+"value": 0.04,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Polychaetes",
+"locator": "Barausse Table 2, column 27, row 'Polychaetes'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"notes": null
+},
+{
+"id": "D_BENTH__G_POLY__grazing",
+"source": "D_BENTH",
+"target": "G_POLY",
+"interaction_type": "grazing",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 0.012,
+"basis": "ecopath_diet_fraction",
+"source": "barausse2009",
+"diet_id": "barausse2009:Polychaetes",
+"locator": "Barausse Table 2, column 27, row 'Macroalgae and phanerogams'",
+"context": null,
+"applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"barausse2009"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Northern Adriatic 1990s (domain includes the Gulf of Trieste)",
+"notes": null
+},
+{
+"id": "B_DET__G_ECH__detritivory",
+"source": "B_DET",
+"target": "G_ECH",
+"interaction_type": "detritivory",
+"direction": "resource -> consumer",
+"sign": null,
+"weights": [
+{
+"value": 1.0,
+"basis": "ecopath_diet_fraction",
+"source": "libralato2006",
+"diet_id": "libralato2006:Echinodermi",
+"locator": "EcoBase #452 input, group Echinodermi, row 'Detrito'",
+"context": null,
+"applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"evidence_category": "LITERATURE",
+"evidence_subtype": "ecosystem_model_parameter",
+"mapping": "direct",
+"derivation": null,
+"derivation_sources": [],
+"derivation_locator": null,
+"confidence": "medium"
+}
+],
+"unweighted_support": [],
+"sources": [
+"libralato2006"
+],
+"status": "established",
+"evidence_category": "LITERATURE",
+"confidence": "medium",
+"weight_confidence_range": [
+"medium",
+"medium"
+],
+"geographic_applicability": "Historical Miramare MPA (<=18 m), 2000-2003; XML area=120, suspected unit issue; effective area unresolved",
+"notes": null
+}
+]
+}

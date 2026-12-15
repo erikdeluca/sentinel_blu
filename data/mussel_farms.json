@@ -1,0 +1,146 @@
+{
+ "meta": {
+  "built": "2026-12-13",
+  "by": "Claude",
+  "purpose": "G_MYT exposure support (A-MYT0, drivers spec §4.3 gate iii)",
+  "sources": "data/raw/biology/mussel_farms/SOURCE_NOTE.txt",
+  "status": "partial: Italian sites are place-name areas without coordinates; digitise Environments 12:152 Fig. 1 or the regional concession register"
+ },
+ "culture_depth": {
+  "headline_depth_m": [
+   3,
+   5
+  ],
+  "label": "LITERATURE (AMP Miramare 2023 booklet p.12, Italian long-lines)",
+  "sock_length_m": null,
+  "sock_note": "socks hang vertically below the headline; length not given in cached sources → SYNTHETIC range in the spec",
+  "slovenia_note": "Slovenian mussels sampled from ropes at about 3 m (2012 veterinary study, search-level, not cached)"
+ },
+ "farm_temperature_context": {
+  "range_C": [
+   3.6,
+   28.6
+  ],
+  "august_mean_C": 23.56,
+  "trend_C_per_yr": 0.06,
+  "period": "2001–2022",
+  "label": "OBSERVED as reported (Environments 12:152 §3)"
+ },
+ "sites": [
+  {
+   "id": "IT_MUGGIA",
+   "country": "IT",
+   "area_ha": 16,
+   "area_source": "Environments 12:152 §2.2",
+   "position": {
+    "type": "named_area",
+    "name": "Bay of Muggia coast",
+    "lat": null,
+    "lon": null,
+    "label": "INFERRED (place name only; no coordinates in sources)"
+   },
+   "sector": "S5",
+   "sector_basis": "INFERRED from place name"
+  },
+  {
+   "id": "IT_GRIGNANO_SISTIANA",
+   "country": "IT",
+   "area_ha": 150,
+   "area_source": "Environments 12:152 §2.2",
+   "position": {
+    "type": "named_area",
+    "name": "Grignano – Santa Croce – Aurisina – Sistiana coastal strip",
+    "lat": null,
+    "lon": null,
+    "label": "INFERRED"
+   },
+   "sector": "S3",
+   "sector_basis": "INFERRED; the southern end near Grignano borders S4 (Miramare box); flag"
+  },
+  {
+   "id": "IT_PANZANO_DUINO",
+   "country": "IT",
+   "area_ha": 37,
+   "area_source": "Environments 12:152 §2.2",
+   "position": {
+    "type": "named_area",
+    "name": "Gulf of Panzano off Duino",
+    "lat": null,
+    "lon": null,
+    "label": "INFERRED"
+   },
+   "sector": "S2",
+   "sector_basis": "INFERRED; lies on the S2/S3 boundary (lon 13.605); flag"
+  },
+  {
+   "id": "SI_DEBELI_RTIC_III",
+   "country": "SI",
+   "area_ha": null,
+   "area_source": "Slovenia total about 46 ha in three harvesting areas (search-level, not cached)",
+   "position": {
+    "type": "register_point",
+    "lat": 45.6028,
+    "lon": 13.7032,
+    "label": "OBSERVED (official register coordinates, converted D48/GK → WGS84, about 100 m)"
+   },
+   "sector": "S5",
+   "sector_basis": "point in config/spatial_frame.json sector by latitude rules; frame border approximation (45.59 N) puts this Slovenian site in S5; country is SI; flag"
+  },
+  {
+   "id": "SI_DEBELI_RTIC_B",
+   "country": "SI",
+   "area_ha": null,
+   "area_source": "Slovenia total about 46 ha in three harvesting areas (search-level, not cached)",
+   "position": {
+    "type": "register_point",
+    "lat": 45.5836,
+    "lon": 13.733,
+    "label": "OBSERVED (official register coordinates, converted D48/GK → WGS84, about 100 m)"
+   },
+   "sector": "S7",
+   "sector_basis": "point in config/spatial_frame.json sector by latitude rules"
+  },
+  {
+   "id": "SI_STRUNJAN",
+   "country": "SI",
+   "area_ha": null,
+   "area_source": "Slovenia total about 46 ha in three harvesting areas (search-level, not cached)",
+   "position": {
+    "type": "register_point",
+    "lat": 45.5384,
+    "lon": 13.6019,
+    "label": "OBSERVED (official register coordinates, converted D48/GK → WGS84, about 100 m)"
+   },
+   "sector": "S7",
+   "sector_basis": "point in config/spatial_frame.json sector by latitude rules"
+  },
+  {
+   "id": "SI_SECOVLJE_VI",
+   "country": "SI",
+   "area_ha": null,
+   "area_source": "Slovenia total about 46 ha in three harvesting areas (search-level, not cached)",
+   "position": {
+    "type": "register_point",
+    "lat": 45.4973,
+    "lon": 13.5782,
+    "label": "OBSERVED (official register coordinates, converted D48/GK → WGS84, about 100 m)"
+   },
+   "sector": "S7",
+   "sector_basis": "point in config/spatial_frame.json sector by latitude rules"
+  },
+  {
+   "id": "SI_PARECAG",
+   "country": "SI",
+   "area_ha": null,
+   "area_source": "Slovenia total about 46 ha in three harvesting areas (search-level, not cached)",
+   "position": {
+    "type": "register_point",
+    "lat": 45.4925,
+    "lon": 13.5878,
+    "label": "OBSERVED (official register coordinates, converted D48/GK → WGS84, about 100 m)"
+   },
+   "sector": "S7",
+   "sector_basis": "point in config/spatial_frame.json sector by latitude rules"
+  }
+ ]
+}

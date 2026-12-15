@@ -1,0 +1,292 @@
+{
+ "config_version": "0.1",
+ "built": "2026-12-12",
+ "domain_water_km2": 582.1,
+ "dtm_cell_size_m": [
+  81,
+  116
+ ],
+ "orphan_cells_reassigned": 77,
+ "raw_rule_conflict_cells": {
+  "S3/S4": 19,
+  "S4/S5": 205
+ },
+ "rule_precedence": "boxes first, then coastal rules in config order, then residual; orphan reassignment last",
+ "geometry_validation": {
+  "S1": {
+   "candidate_raster_mismatches": 0,
+   "simplification_retained": true,
+   "final_raster_mismatches": 0
+  },
+  "S2": {
+   "candidate_raster_mismatches": 0,
+   "simplification_retained": true,
+   "final_raster_mismatches": 0
+  },
+  "S3": {
+   "candidate_raster_mismatches": 0,
+   "simplification_retained": true,
+   "final_raster_mismatches": 0
+  },
+  "S4": {
+   "candidate_raster_mismatches": 0,
+   "simplification_retained": true,
+   "final_raster_mismatches": 0
+  },
+  "S5": {
+   "candidate_raster_mismatches": 0,
+   "simplification_retained": true,
+   "final_raster_mismatches": 0
+  },
+  "S6": {
+   "candidate_raster_mismatches": 0,
+   "simplification_retained": true,
+   "final_raster_mismatches": 0
+  },
+  "S7": {
+   "candidate_raster_mismatches": 0,
+   "simplification_retained": true,
+   "final_raster_mismatches": 0
+  }
+ },
+ "final_vector_symmetric_difference_deg2": 0.0,
+ "final_pairwise_overlap_deg2": 0.0,
+ "depth_layer_rule": {
+  "label": "design choice (scenario assumption A-DL1)",
+  "rule": "For water depth H: surface = 0 to min(5, H/3) m; near_bottom = H − min(3, H/3) to H; intermediate = between them. Non-overlapping and continuous in H.",
+  "surface_max_m": 5.0,
+  "near_bottom_thickness_m": 3.0,
+  "why": "5 m includes the model levels near 1.0 and 3.2 m; the next level near 5.5 m lies outside. The 3 m bottom thickness is a demonstration assumption, not measured hypoxic thickness.",
+  "endpoint_ownership": "surface [0,s), intermediate [s,H-b), near_bottom [H-b,H]; depths positive downward, full precision internally."
+ },
+ "sectors": [
+  {
+   "id": "S1",
+   "name": "Isonzo plume",
+   "rationale": "River freshwater and nutrient input; salinity gradients. Wider band (6 km) because the plume extends offshore.",
+   "area_km2": 106.23,
+   "depth_median_m": 7.4,
+   "depth_p90_m": 14.8,
+   "depth_max_m": 18.9,
+   "n_dtm_cells": 11308,
+   "layers_at_median_depth_m": {
+    "surface": [
+     0.0,
+     2.4833332697550454
+    ],
+    "intermediate": [
+     2.4833332697550454,
+     4.966666539510092
+    ],
+    "near_bottom": [
+     4.966666539510092,
+     7.449999809265137
+    ]
+   },
+   "construction": "rule-based on EMODnet DTM (config/spatial_frame.json); demonstration, not a management unit",
+   "evidence_category": "INFERRED (geometry from OBSERVED bathymetry)",
+   "forcing_status": "supported",
+   "n_wet_model_cells": 12
+  },
+  {
+   "id": "S2",
+   "name": "Panzano–Monfalcone",
+   "rationale": "Industrial port and shipyard coast; enclosed bay.",
+   "area_km2": 17.33,
+   "depth_median_m": 5.7,
+   "depth_p90_m": 11.9,
+   "depth_max_m": 12.6,
+   "n_dtm_cells": 1847,
+   "layers_at_median_depth_m": {
+    "surface": [
+     0.0,
+     1.8833333651224773
+    ],
+    "intermediate": [
+     1.8833333651224773,
+     3.766666730244954
+    ],
+    "near_bottom": [
+     3.766666730244954,
+     5.650000095367432
+    ]
+   },
+   "construction": "rule-based on EMODnet DTM (config/spatial_frame.json); demonstration, not a management unit",
+   "evidence_category": "INFERRED (geometry from OBSERVED bathymetry)",
+   "forcing_status": "poorly_supported_borrow_nearest",
+   "n_wet_model_cells": 3
+  },
+  {
+   "id": "S3",
+   "name": "Duino–Sistiana",
+   "rationale": "Rocky coast; mussel farms.",
+   "area_km2": 27.51,
+   "depth_median_m": 14.2,
+   "depth_p90_m": 16.7,
+   "depth_max_m": 18.3,
+   "n_dtm_cells": 2931,
+   "layers_at_median_depth_m": {
+    "surface": [
+     0.0,
+     4.75
+    ],
+    "intermediate": [
+     4.75,
+     11.25
+    ],
+    "near_bottom": [
+     11.25,
+     14.25
+    ]
+   },
+   "construction": "rule-based on EMODnet DTM (config/spatial_frame.json); demonstration, not a management unit",
+   "evidence_category": "INFERRED (geometry from OBSERVED bathymetry)",
+   "forcing_status": "supported",
+   "n_wet_model_cells": 5
+  },
+  {
+   "id": "S4",
+   "name": "Miramare",
+   "rationale": "Marine protected area (approximate extent drawn as a box around the castle; the legal boundary is not used). Contains the C1-LTER station; EcoBase #452.",
+   "area_km2": 2.11,
+   "depth_median_m": 12.4,
+   "depth_p90_m": 16.2,
+   "depth_max_m": 17.1,
+   "n_dtm_cells": 225,
+   "layers_at_median_depth_m": {
+    "surface": [
+     0.0,
+     4.133333206176758
+    ],
+    "intermediate": [
+     4.133333206176758,
+     9.399999618530273
+    ],
+    "near_bottom": [
+     9.399999618530273,
+     12.399999618530273
+    ]
+   },
+   "construction": "rule-based on EMODnet DTM (config/spatial_frame.json); demonstration, not a management unit",
+   "evidence_category": "INFERRED (geometry from OBSERVED bathymetry)",
+   "forcing_status": "supported",
+   "n_wet_model_cells": 1
+  },
+  {
+   "id": "S5",
+   "name": "Barcola–urban waterfront",
+   "rationale": "Urban, port and Muggia bay coast; up to the approximate Italy–Slovenia border at 45.59 N.",
+   "area_km2": 55.69,
+   "depth_median_m": 18.5,
+   "depth_p90_m": 22.1,
+   "depth_max_m": 23.0,
+   "n_dtm_cells": 5924,
+   "layers_at_median_depth_m": {
+    "surface": [
+     0.0,
+     5.0
+    ],
+    "intermediate": [
+     5.0,
+     15.450000762939453
+    ],
+    "near_bottom": [
+     15.450000762939453,
+     18.450000762939453
+    ]
+   },
+   "construction": "rule-based on EMODnet DTM (config/spatial_frame.json); demonstration, not a management unit",
+   "evidence_category": "INFERRED (geometry from OBSERVED bathymetry)",
+   "forcing_status": "supported",
+   "n_wet_model_cells": 5
+  },
+  {
+   "id": "S6",
+   "name": "Central Gulf",
+   "rationale": "Open water; stratification and near-bottom hypoxia context.",
+   "area_km2": 281.91,
+   "depth_median_m": 22.6,
+   "depth_p90_m": 24.8,
+   "depth_max_m": 27.9,
+   "n_dtm_cells": 29980,
+   "layers_at_median_depth_m": {
+    "surface": [
+     0.0,
+     5.0
+    ],
+    "intermediate": [
+     5.0,
+     19.600000381469727
+    ],
+    "near_bottom": [
+     19.600000381469727,
+     22.600000381469727
+    ]
+   },
+   "construction": "rule-based on EMODnet DTM (config/spatial_frame.json); demonstration, not a management unit",
+   "evidence_category": "INFERRED (geometry from OBSERVED bathymetry)",
+   "forcing_status": "supported",
+   "n_wet_model_cells": 33
+  },
+  {
+   "id": "S7",
+   "name": "Slovenian coast / Piran",
+   "rationale": "Koper–Izola–Piran coast; mussel farming (Strunjan–Piran).",
+   "area_km2": 91.32,
+   "depth_median_m": 17.2,
+   "depth_p90_m": 23.0,
+   "depth_max_m": 26.6,
+   "n_dtm_cells": 9696,
+   "layers_at_median_depth_m": {
+    "surface": [
+     0.0,
+     5.0
+    ],
+    "intermediate": [
+     5.0,
+     14.25
+    ],
+    "near_bottom": [
+     14.25,
+     17.25
+    ]
+   },
+   "construction": "rule-based on EMODnet DTM (config/spatial_frame.json); demonstration, not a management unit",
+   "evidence_category": "INFERRED (geometry from OBSERVED bathymetry)",
+   "forcing_status": "supported",
+   "n_wet_model_cells": 9
+  }
+ ],
+ "reference_points": {
+  "C1-LTER (OGS IPT event coordinates)": {
+   "lon": 13.71,
+   "lat": 45.7008,
+   "sector": "S4",
+   "dtm_depth_m": 10.35
+  },
+  "Foce Isonzo discharge (Protezione Civile FVG, station 589)": {
+   "lon": 13.496333,
+   "lat": 45.761667,
+   "sector": null,
+   "dtm_depth_m": 0.0
+  },
+  "Grado Marea (PC FVG 68)": {
+   "lon": 13.38345,
+   "lat": 45.683121,
+   "sector": null,
+   "dtm_depth_m": 3.22
+  },
+  "Trieste (PC FVG 212)": {
+   "lon": 13.752239,
+   "lat": 45.649981,
+   "sector": "S5",
+   "dtm_depth_m": 0.01
+  },
+  "ISPRA Muggia marea (PC FVG 644)": {
+   "lon": 13.7698,
+   "lat": 45.6045,
+   "sector": null,
+   "dtm_depth_m": -1.71
+  }
+ }
+}

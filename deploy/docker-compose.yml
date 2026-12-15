@@ -1,0 +1,47 @@
+# Sentinel Blu dashboard on the Raspberry Pi, published through the Cloudflare tunnel already running there.
+#
+# The dashboard joins the tunnel's existing Docker network, so cloudflared reaches it by name; no port is opened on the Pi.
+# 1. Find the tunnel's network name:     docker inspect cloudflared --format '{{range $k, $v := .NetworkSettings.Networks}}{{$k}} {{end}}'
+#    (use your cloudflared container's name). If it is not "cloudflared", put TUNNEL_NETWORK=<name> in deploy/.env
+# 2. Build and start, from the project folder:
+#      docker compose -f deploy/docker-compose.yml up -d --build
+# 3. In Cloudflare Zero Trust > Networks > Tunnels > your tunnel > Public hostname, point the hostname to:
+#      http://sentinel-blu:8080
+#
+# The dashboard has no login of its own: protect the hostname with a Cloudflare Access policy if it should not be public.
+name: sentinel-blu
+
+services:
+  sentinel-blu:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: sentinel-blu:latest
+    container_name: sentinel-blu
+    hostname: sentinel-blu
+    restart: unless-stopped
+    environment:
+      DASHBOARD: demo            # "client" for the English v2 client view
+    mem_limit: 1536m             # Pi budget: 2.5 GB RAM + 0.5 GB swap; measured use about 0.5 GiB
+    memswap_limit: 2g
+    networks:
+      - cloudflare_net
+    labels:
+      - "sablier.enable=true"
+      - "sablier.group=sentinel-blu"
+      - "traefik.enable=true"
+      - "traefik.docker.allownonrunning=true"
+      - "traefik.docker.network=cloudflare_net"
+      - "traefik.http.routers.sentinel-blu.rule=Host(`sentinelblu.erikdeluca.it`)"
+      - "traefik.http.routers.sentinel-blu.entrypoints=web"
+      - "traefik.http.routers.sentinel-blu.middlewares=sentinel-blu-sablier"
+      - "traefik.http.services.sentinel-blu.loadbalancer.server.port=8080"
+      - "traefik.http.middlewares.sentinel-blu-sablier.plugin.sablier.group=sentinel-blu"
+      - "traefik.http.middlewares.sentinel-blu-sablier.plugin.sablier.sablierUrl=http://sablier:10000"
+      - "traefik.http.middlewares.sentinel-blu-sablier.plugin.sablier.sessionDuration=2h"
+      - "traefik.http.middlewares.sentinel-blu-sablier.plugin.sablier.dynamic.displayName=Sentinel Blu"
+
+
+networks:
+  cloudflare_net:
+    external: true

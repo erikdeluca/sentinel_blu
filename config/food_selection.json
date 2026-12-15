@@ -1,0 +1,375 @@
+{
+  "version": "task22/1",
+  "ledger": "data/sim/diet_ledger.json",
+  "content_sha256": "b34d3185c0bc4f16c651a7cf3cac0ab5326fc645e86536c5e8fc410591d44c89",
+  "consumers": {
+    "C_BAC": {
+      "selected": "barausse2009:Pelagic bacteria",
+      "enabled": false,
+      "inherited": false,
+      "inert": true,
+      "reason": "constant P=1",
+      "coverage": 0.85
+    },
+    "C_CIL": {
+      "selected": "libralato2006:microzooplancton",
+      "enabled": false,
+      "inherited": true,
+      "inert": true,
+      "reason": "constant P=1",
+      "coverage": 0.0
+    },
+    "C_HDINO": {
+      "selected": "libralato2006:microzooplancton",
+      "enabled": false,
+      "inherited": true,
+      "inert": true,
+      "reason": "constant P=1",
+      "coverage": 0.0
+    },
+    "C_HNF": {
+      "selected": null,
+      "enabled": false,
+      "inherited": false,
+      "inert": false,
+      "reason": "no eligible direct diet or compatible inheritance",
+      "coverage": null
+    },
+    "C_MICZ_OTHER": {
+      "selected": "libralato2006:microzooplancton",
+      "enabled": false,
+      "inherited": true,
+      "inert": true,
+      "reason": "constant P=1",
+      "coverage": 0.0
+    },
+    "C_NANO": {
+      "selected": null,
+      "enabled": false,
+      "inherited": false,
+      "inert": false,
+      "reason": "no eligible direct diet or compatible inheritance",
+      "coverage": null
+    },
+    "C_NOCT": {
+      "selected": null,
+      "enabled": false,
+      "inherited": false,
+      "inert": false,
+      "reason": "no eligible direct diet or compatible inheritance",
+      "coverage": null
+    },
+    "C_PICO": {
+      "selected": null,
+      "enabled": false,
+      "inherited": false,
+      "inert": false,
+      "reason": "no eligible direct diet or compatible inheritance",
+      "coverage": null
+    },
+    "D_DIAT": {
+      "selected": null,
+      "enabled": false,
+      "inherited": false,
+      "inert": false,
+      "reason": "no eligible direct diet or compatible inheritance",
+      "coverage": null
+    },
+    "D_DINO": {
+      "selected": null,
+      "enabled": false,
+      "inherited": false,
+      "inert": false,
+      "reason": "no eligible direct diet or compatible inheritance",
+      "coverage": null
+    },
+    "D_MACRO": {
+      "selected": null,
+      "enabled": false,
+      "inherited": false,
+      "inert": false,
+      "reason": "no eligible direct diet or compatible inheritance",
+      "coverage": null
+    },
+    "D_SEAG": {
+      "selected": null,
+      "enabled": false,
+      "inherited": false,
+      "inert": false,
+      "reason": "no eligible direct diet or compatible inheritance",
+      "coverage": null
+    },
+    "E_APP": {
+      "selected": "barausse2009:Zooplankton",
+      "enabled": true,
+      "inherited": true,
+      "inert": false,
+      "reason": null,
+      "coverage": 0.38
+    },
+    "E_CHAET": {
+      "selected": null,
+      "enabled": false,
+      "inherited": false,
+      "inert": false,
+      "reason": "no eligible direct diet or compatible inheritance",
+      "coverage": null
+    },
+    "E_CLAD": {
+      "selected": "barausse2009:Zooplankton",
+      "enabled": true,
+      "inherited": true,
+      "inert": false,
+      "reason": null,
+      "coverage": 0.38
+    },
+    "E_COP": {
+      "selected": "barausse2009:Zooplankton",
+      "enabled": true,
+      "inherited": true,
+      "inert": false,
+      "reason": null,
+      "coverage": 0.38
+    },
+    "E_DECL": {
+      "selected": "barausse2009:Zooplankton",
+      "enabled": true,
+      "inherited": true,
+      "inert": false,
+      "reason": null,
+      "coverage": 0.38
+    },
+    "E_ICHT": {
+      "selected": null,
+      "enabled": false,
+      "inherited": false,
+      "inert": false,
+      "reason": "no eligible direct diet or compatible inheritance",
+      "coverage": null
+    },
+    "E_MEROB": {
+      "selected": "barausse2009:Zooplankton",
+      "enabled": true,
+      "inherited": true,
+      "inert": false,
+      "reason": null,
+      "coverage": 0.38
+    },
+    "E_MESOZ_OTHER": {
+      "selected": "barausse2009:Zooplankton",
+      "enabled": true,
+      "inherited": true,
+      "inert": false,
+      "reason": null,
+      "coverage": 0.38
+    },
+    "E_MOLL": {
+      "selected": "barausse2009:Zooplankton",
+      "enabled": true,
+      "inherited": true,
+      "inert": false,
+      "reason": null,
+      "coverage": 0.38
+    },
+    "E_THAL": {
+      "selected": "barausse2009:Zooplankton",
+      "enabled": true,
+      "inherited": true,
+      "inert": false,
+      "reason": null,
+      "coverage": 0.38
+    },
+    "F_AUR": {
+      "selected": null,
+      "enabled": false,
+      "inherited": false,
+      "inert": false,
+      "reason": "no eligible direct diet or compatible inheritance",
+      "coverage": null
+    },
+    "F_HYD": {
+      "selected": null,
+      "enabled": false,
+      "inherited": false,
+      "inert": false,
+      "reason": "no eligible direct diet or compatible inheritance",
+      "coverage": null
+    },
+    "F_MNEM": {
+      "selected": null,
+      "enabled": false,
+      "inherited": false,
+      "inert": false,
+      "reason": "no eligible direct diet or compatible inheritance",
+      "coverage": null
+    },
+    "F_RHIZ": {
+      "selected": null,
+      "enabled": false,
+      "inherited": false,
+      "inert": false,
+      "reason": "no eligible direct diet or compatible inheritance",
+      "coverage": null
+    },
+    "G_BIV_OTHER": {
+      "selected": "barausse2009:Bivalves",
+      "enabled": true,
+      "inherited": true,
+      "inert": false,
+      "reason": null,
+      "coverage": 0.78
+    },
+    "G_BIV_SUS": {
+      "selected": "barausse2009:Bivalves",
+      "enabled": true,
+      "inherited": true,
+      "inert": false,
+      "reason": null,
+      "coverage": 0.78
+    },
+    "G_CRU_DEP": {
+      "selected": "libralato2006:Decapodi+Anfipodi",
+      "enabled": false,
+      "inherited": true,
+      "inert": false,
+      "reason": "no compatible positive native reference or activation",
+      "coverage": 0.709
+    },
+    "G_CRU_OTHER": {
+      "selected": "libralato2006:Decapodi+Anfipodi",
+      "enabled": true,
+      "inherited": true,
+      "inert": false,
+      "reason": null,
+      "coverage": 0.709
+    },
+    "G_CRU_PRED": {
+      "selected": "libralato2006:Decapodi+Anfipodi",
+      "enabled": true,
+      "inherited": true,
+      "inert": false,
+      "reason": null,
+      "coverage": 0.709
+    },
+    "G_ECH_OTHER": {
+      "selected": "libralato2006:Echinodermi",
+      "enabled": false,
+      "inherited": true,
+      "inert": true,
+      "reason": "constant P=1",
+      "coverage": 1.0
+    },
+    "G_ECH_SUS": {
+      "selected": "libralato2006:Echinodermi",
+      "enabled": false,
+      "inherited": true,
+      "inert": true,
+      "reason": "constant P=1",
+      "coverage": 1.0
+    },
+    "G_MYT": {
+      "selected": null,
+      "enabled": false,
+      "inherited": false,
+      "inert": false,
+      "reason": "no eligible direct diet or compatible inheritance",
+      "coverage": null
+    },
+    "G_OTHER": {
+      "selected": null,
+      "enabled": false,
+      "inherited": false,
+      "inert": false,
+      "reason": "no eligible direct diet or compatible inheritance",
+      "coverage": null
+    },
+    "G_POLY_OTHER": {
+      "selected": "libralato2006:Policheti",
+      "enabled": false,
+      "inherited": true,
+      "inert": true,
+      "reason": "constant P=1",
+      "coverage": 1.0
+    },
+    "G_POLY_PRED": {
+      "selected": null,
+      "enabled": false,
+      "inherited": false,
+      "inert": false,
+      "reason": "no eligible direct diet or compatible inheritance",
+      "coverage": null
+    },
+    "G_POLY_SDEP": {
+      "selected": "libralato2006:Policheti",
+      "enabled": false,
+      "inherited": true,
+      "inert": true,
+      "reason": "constant P=1",
+      "coverage": 1.0
+    },
+    "G_POLY_SSDEP": {
+      "selected": "libralato2006:Policheti",
+      "enabled": false,
+      "inherited": true,
+      "inert": true,
+      "reason": "constant P=1",
+      "coverage": 1.0
+    },
+    "G_POLY_SUS": {
+      "selected": "libralato2006:Policheti",
+      "enabled": false,
+      "inherited": true,
+      "inert": true,
+      "reason": "no compatible positive native reference or activation",
+      "coverage": 1.0
+    },
+    "H_ANCH": {
+      "selected": "coll2007:European anchovy",
+      "enabled": true,
+      "inherited": false,
+      "inert": false,
+      "reason": null,
+      "coverage": 1.0
+    },
+    "H_DEM": {
+      "selected": "libralato2006:Demersal fish",
+      "enabled": true,
+      "inherited": false,
+      "inert": false,
+      "reason": null,
+      "coverage": 0.5850000000000001
+    },
+    "H_PRED": {
+      "selected": "libralato2006:Dicentrarchus labrax",
+      "enabled": true,
+      "inherited": false,
+      "inert": false,
+      "reason": null,
+      "coverage": 1.0
+    },
+    "H_SARD": {
+      "selected": "borme2022:sardine:C",
+      "enabled": true,
+      "inherited": false,
+      "inert": false,
+      "reason": null,
+      "coverage": 0.9694
+    },
+    "H_SPEL": {
+      "selected": "libralato2006:Atherina+Chromis",
+      "enabled": true,
+      "inherited": false,
+      "inert": false,
+      "reason": null,
+      "coverage": 0.9999999999999999
+    },
+    "H_TURS": {
+      "selected": "barausse2009:Dolphins",
+      "enabled": true,
+      "inherited": false,
+      "inert": false,
+      "reason": null,
+      "coverage": 0.991
+    }
+  }
+}
