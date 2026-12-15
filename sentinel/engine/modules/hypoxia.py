@@ -1,7 +1,7 @@
 """Hypoxia draft 0.2 operators. Oxygen: mL/L, time: h, mass: rounded 1.429 mg/mL."""
 import numpy as np
 from scipy.special import expit
-from .base import Parameter, Contributions
+from .base import Parameter
 
 MOLAR_VOLUME = 0.022414
 MASS_FACTOR = 1.429
@@ -39,13 +39,15 @@ PARAMETERS = tuple(Parameter(*row) for row in [
 
 ZOO_PARAMETERS=(Parameter('s_zoo','1',0,1,'uniform','A-FOOD1'),Parameter('tau_food_zoo','d',7,30,'uniform','A-TAU1'))
 
-def sector_survival(D,leaves,a_sh):
+def sector_survival(D: np.ndarray, leaves: list, a_sh: float) -> np.ndarray:
+    """Apply the shallow-area support to non-oxygen-sensitive leaves (G_/D_ guilds)."""
     out=D.copy()
     for i,leaf in enumerate(leaves):
         if leaf.startswith(('G_','D_')):out[:,i]=a_sh+(1-a_sh)*D[:,i]
     return out
 
-def oxygen_step(O, above, qs, qw, k, dt=1.):
+def oxygen_step(O, above, qs, qw, k, dt: float = 1.) -> tuple[np.ndarray, dict]:
+    """One explicit oxygen step with the exact venting integral and a closed budget ledger."""
     if not np.isfinite(dt) or dt<=0 or dt>1 or any(np.any(~np.isfinite(np.asarray(x))) or np.any(np.asarray(x)<0) for x in (O,above,qs,qw,k)):
         raise ValueError('nonnegative oxygen/budget coefficients and 0<dt<=1 required')
     star = above+(O-above)*np.exp(-k*dt)
@@ -59,7 +61,8 @@ def oxygen_step(O, above, qs, qw, k, dt=1.):
         sod_real=real*sod_share,wc_real=real*(1-sod_share),sod_unmet=unmet*sod_share,
         wc_unmet=unmet*(1-sod_share),residual=next_O-O-vent+real)
 
-def ventilation(Tb,Sb,Ts,Ss,U,p):
+def ventilation(Tb, Sb, Ts, Ss, U, p) -> np.ndarray:
+    """A-VENT1 ventilation rate (1/h) from wind and the density contrast across the interface."""
     if np.any((np.asarray(Tb)<5)|(np.asarray(Tb)>30)|(np.asarray(Ts)<5)|(np.asarray(Ts)>30)) or np.any((np.asarray(Sb)<20)|(np.asarray(Sb)>40)|(np.asarray(Ss)<20)|(np.asarray(Ss)>40)):
         raise ValueError('A-RHO1 applicability bounds exceeded')
     rho = np.maximum(0,.78*(Sb-Ss)-.20*(Tb-Ts))
@@ -68,20 +71,24 @@ def ventilation(Tb,Sb,Ts,Ss,U,p):
     g = xw/(1+xw)/(1+xr)
     return p['k_min']+(p['k_max']-p['k_min'])*g
 
-def demand(Tb,h_eff,p,om=1):
+def demand(Tb, h_eff, p, om: float = 1) -> tuple[np.ndarray, np.ndarray]:
+    """Sediment and water-column oxygen demand (mL/L per hour) at the given bottom temperature."""
     if h_eff<=0:
         raise ValueError('positive effective thickness required')
     T = np.clip(Tb,5,30)
     return (MOLAR_VOLUME/24*p['SOD0']*p['Q10_sod']**((T-20)/10)*om/h_eff,
             MOLAR_VOLUME/24*p['R0']*p['Q10_wc']**((T-20)/10))
 
-def organic_multiplier(case,hour,p):
+def organic_multiplier(case: str, hour, p) -> np.ndarray:
+    """H-OM autumn pulse multiplier on sediment demand; one everywhere else."""
     if case!='H-OM':
         return np.ones_like(p['M'])
     elapsed = hour-p['pulse_hour']
     return np.where(elapsed>=0,1+(p['M']-1)*np.exp(-np.maximum(elapsed,0)/(24*p['tau_OM'])),1.)
 
-def hazard(O,saturation,Tb,leaves,p,temperature_correction=True,a_sh=0.):
+def hazard(O, saturation, Tb, leaves: list, p, temperature_correction: bool = True,
+           a_sh: float = 0.) -> tuple[np.ndarray, np.ndarray]:
+    """Per-leaf hourly hazard rate and avoidance occupancy; both member x leaf arrays."""
     shape = (len(np.atleast_1d(O)),len(leaves))
     h = np.zeros(shape); occ = np.zeros(shape)
     C = O*MASS_FACTOR
@@ -99,11 +106,12 @@ def hazard(O,saturation,Tb,leaves,p,temperature_correction=True,a_sh=0.):
     return h,occ
 
 class Hypoxia:
+    """Declares the hypoxia parameter block and assumptions.
+
+    The hourly oxygen step is not a module contribution: ``simulate_numpy`` owns it through
+    ``hazard``/``demand``/``oxygen_step`` because it carries the dimensional budget ledger.
+    """
     name = 'hypoxia'
     enabled = True
     parameters = PARAMETERS+ZOO_PARAMETERS
     assumption_ids = tuple(sorted({p.assumption_id for p in PARAMETERS}|{'A-NUM1','A-UNIT1','A-REC1','A-REC2','A-SAT1','A-HYPG1','A-TEMP1'}))
-    def contribute(self,state,forcing,parameters,dt_hours):
-        hazards,occupancy = hazard(state['O2_b'],forcing['sat_bottom'],forcing['Tb'],state['leaves'],parameters)
-        qs,qw = demand(forcing['Tb'],forcing['h_eff'],parameters,forcing.get('om',1))
-        return Contributions(hazards=hazards,budget_terms={'qs':qs,'qw':qw,'occupancy':occupancy})

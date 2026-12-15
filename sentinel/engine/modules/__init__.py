@@ -1,9 +1,10 @@
-from .base import Module, Parameter, Contributions, DisabledModule
+"""Module registry and the composition rule for hazards, food terms and budget terms."""
+from .base import Contributions, DisabledModule
 from .hypoxia import Hypoxia
 REGISTRY = {m.name:m for m in (Hypoxia(),DisabledModule('heat'),DisabledModule('nutrients'),DisabledModule('events'))}
 
 
-def contributions(state,forcing,parameters,dt_hours,include_hypoxia=True):
+def contributions(state: dict, forcing: dict, parameters: dict, dt_hours: float, include_hypoxia: bool = True) -> Contributions:
     """Compose registered modules with explicit dimensions and budget ownership.
 
     Hazard arrays are hourly rates. Food arrays are step multipliers. Budget

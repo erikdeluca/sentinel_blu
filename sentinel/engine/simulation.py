@@ -5,11 +5,13 @@ from .core import food_step, evidence_diet_ledger
 from .diet import sector_diets
 from .modules.hypoxia import sector_survival
 
-def day_diets(diets,sector,day):
+def day_diets(diets: dict, sector: str, day: int) -> dict:
+    """Diet shares for the calendar month that contains this simulated day."""
     month=8 if day<31 else 9 if day<61 else 10 if day<92 else 11
     return sector_diets(diets,sector,month)
 
-def diagnostics_append(daily,P,terms):
+def diagnostics_append(daily: dict, P: np.ndarray, terms: dict) -> None:
+    """Append the food-pressure snapshot and its per-link contributions to the daily diagnostics."""
     daily['P_c'].append(P.copy())
     for c,preys in terms.items():
         for prey,values in preys.items():daily.setdefault('food_loss:'+c+':'+prey,[]).append(values.copy())
@@ -18,7 +20,13 @@ def diagnostics_append(daily,P,terms):
 THRESHOLDS = np.array([2.,1.,.5])
 QUANTILES = np.array([.05,.25,.5,.75,.95])
 
-def simulate_numpy(case,sector,forcing,parameters,leaves,dt=1.,temperature_correction=True,ledger=None,device=None,device_control=False):
+def simulate_numpy(case: str, sector: str, forcing, parameters: dict, leaves: list, dt: float = 1.,
+                   temperature_correction: bool = True, ledger: dict | None = None, device=None,
+                   device_control: bool = False) -> dict:
+    """Pure-NumPy reference loop; the only path that supports module contributions or a device.
+
+    Daily synchronous biology, hourly oxygen ledger with the exact exchange integrals.
+    """
     if case not in ('B0','H-obs','H-OM') or dt not in (1.,.5,.25):
         raise ValueError('unknown case or unsupported timestep')
     forcing.validate()
@@ -116,13 +124,15 @@ def simulate_numpy(case,sector,forcing,parameters,leaves,dt=1.,temperature_corre
         B0_diagnostic_pass=bool(np.all(np.median(1-D,axis=0)<.05)) if case=='B0' else None)
 
 def jsonable(value):
+    """Recursively convert NumPy scalars/arrays to plain Python values for strict JSON."""
     if isinstance(value,np.ndarray): return value.tolist()
     if isinstance(value,np.generic): return value.item()
     if isinstance(value,dict): return {k:jsonable(v) for k,v in value.items()}
     if isinstance(value,(list,tuple)):return [jsonable(v) for v in value]
     return value
 
-def summary(result):
+def summary(result: dict) -> dict:
+    """JSON-ready summary of one run: provenance, activation coverage and metric quantiles."""
     from .modules import REGISTRY
     from .core import read
     activation=read('config/activation_manifest.json')['leaves']
@@ -137,14 +147,18 @@ def summary(result):
                       'daily_food_loss':['day','quantile','food_link'], 'food_links':['consumer','prey']},
         'event_metrics':{k:np.quantile(v.astype(float),QUANTILES,axis=0) for k,v in result['metrics'].items()}})
 
-def paired_difference(a,b):
+def paired_difference(a: dict, b: dict) -> dict:
+    """Member-wise metric difference a - b; member IDs and leaf order must agree."""
     if not np.array_equal(a['member_id'],b['member_id']) or a['leaves']!=b['leaves']:
         raise ValueError('paired IDs and leaf order must agree')
     return {k:np.asarray(v,dtype=float)-np.asarray(b['metrics'][k],dtype=float)
             for k,v in a['metrics'].items()}
 
 
-def simulate(case,sector,forcing,parameters,leaves,dt=1.,temperature_correction=True,ledger=None,device=None,device_control=False,retain_hourly=False):
+def simulate(case: str, sector: str, forcing, parameters: dict, leaves: list, dt: float = 1.,
+             temperature_correction: bool = True, ledger: dict | None = None, device=None,
+             device_control: bool = False, retain_hourly: bool = False) -> dict:
+    """Run one (case, sector); the compiled kernel unless a device or a module forces the NumPy loop."""
     from .modules import REGISTRY
     if device or any(m.enabled and m.name!='hypoxia' for m in REGISTRY.values()):
         return simulate_numpy(case,sector,forcing,parameters,leaves,dt,temperature_correction,ledger,device,device_control)

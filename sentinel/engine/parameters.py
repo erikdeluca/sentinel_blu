@@ -7,7 +7,11 @@ from .modules.hypoxia import PARAMETERS, ZOO_PARAMETERS
 ROOT_SEED = 20261213
 NAMESPACE = ('parameter_table', 'runtime_tasks')
 
-def member_table(n=500,root_seed=ROOT_SEED):
+def member_table(n: int = 500, root_seed: int = ROOT_SEED) -> tuple[dict, dict]:
+    """Latin-hypercube member table plus its provenance metadata.
+
+    Seeded only by ``root_seed``, so dispatch order never consumes parameter randomness.
+    """
     if n<1:
         raise ValueError('positive ensemble size required')
     table_seed,runtime_seed = np.random.SeedSequence(root_seed).spawn(len(NAMESPACE))
@@ -33,7 +37,7 @@ def member_table(n=500,root_seed=ROOT_SEED):
                     shared_blocks=True,sector_parameter_correlation=1,conditioning='all valid, weights one')
     return p,metadata
 
-def reduced_table(n=100):
+def reduced_table(n: int = 100) -> tuple[dict, dict]:
     """Deterministic subset of the full 500; slider calls preserve paired IDs."""
     if not 1<=n<=100:
         raise ValueError('what-if n_members must be 1..100')

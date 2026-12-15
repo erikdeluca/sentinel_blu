@@ -10,17 +10,19 @@ from .core import CASES,SECTORS,active_leaves
 from .forcing import SectorForcing,saturation,spatial_preflight
 from .parameters import member_table
 from .simulation import simulate,summary
-from .runner import execute_tasks,run_path,atomic_json,_task,current_input_hashes,RUN_ROOT
+from .runner import execute_tasks,run_path,atomic_json,_task,current_input_hashes
 from . import resources
 
 
-def fixture_forcing(days=122):
+def fixture_forcing(days: int = 122) -> SectorForcing:
+    """Flat 20 C / 35 PSU forcing: timing and memory only, never a scientific input."""
     n=days*24;temp=np.full(n,20.);sal=np.full(n,35.);sat=np.full(n,float(saturation(20,35)))
     f=SectorForcing(temp,sal,temp.copy(),sal.copy(),sat,sat.copy(),np.full(n,3.),3.,30000.,10000.,
                     dict(fixture=True,label='SYNTHETIC BENCHMARK ONLY; NOT GULF FORCING'))
     return f
 
-def benchmark_task(task):
+def benchmark_task(task: tuple) -> dict:
+    """Run one synthetic task and write its outputs; the worker kernel of the synthetic sweep."""
     case,sector,path=task;p,_=member_table(500);f=fixture_forcing()
     if case=='B0':f.spinup=fixture_forcing(365)
     t=time.perf_counter();r=simulate(case,sector,f,p,active_leaves(sector))
@@ -30,7 +32,8 @@ def benchmark_task(task):
     return dict(case=case,sector=sector,wall_seconds=time.perf_counter()-t)
 
 
-def cgroup_values():
+def cgroup_values() -> dict:
+    """Live cgroup v2 memory/CPU file values for this process (None where unavailable)."""
     path=None
     for line in Path('/proc/self/cgroup').read_text().splitlines():
         if line.startswith('0::'):path=Path('/sys/fs/cgroup')/line[3:].lstrip('/')
@@ -42,7 +45,8 @@ def cgroup_values():
     return values
 
 
-def main():
+def main() -> int:
+    """Run the workload sweep inside the configured cgroup scope and record peak memory."""
     parser=argparse.ArgumentParser();parser.add_argument('--workers',type=int,required=True);parser.add_argument('--run-id',required=True)
     parser.add_argument('--real-forcing',action='store_true')
     a=parser.parse_args();path=run_path(a.run_id);path.mkdir(parents=True,exist_ok=True)
@@ -88,33 +92,3 @@ def main():
     atomic_json(path/'benchmark.json',result)
     print(json.dumps({k:v for k,v in result.items() if k not in ('input_hashes','task_timings')}))
     return 0
-
-
-def select_real_resource_gate(run_ids):
-    """Require the complete real sweep for this machine's budget; select the fastest admitted count (ties: fewer workers)."""
-    results=[json.loads((run_path(run_id)/'benchmark.json').read_text()) for run_id in run_ids]
-    budget=resources.budget()
-    if {r['workers'] for r in results}!=set(budget['worker_sweep']):
-        raise ValueError(f"incomplete worker sweep: expected {budget['worker_sweep']} for this machine, got {sorted(r['workers'] for r in results)}")
-    # Benchmarks written before the configurable budget ran under the legacy 5 GiB scope.
-    if any(r.get('budget',resources.LEGACY)['memory_max_bytes']!=budget['memory_max_bytes'] for r in results):
-        raise ValueError('benchmark sweep was run under a different memory cap than the current budget; rebenchmark')
-    hashes=current_input_hashes()
-    if any(r['kind']!='real-forcing full pilot' or r['input_hashes']!=hashes for r in results):
-        raise ValueError('real-forcing benchmark sweep not valid for current inputs')
-    eligible=[r for r in results if r['status']=='passed' and r['task_count']==21 and r['peak_below_80_percent']
-              and int(r['cgroup']['memory.peak'])<budget['admissible_peak_bytes']]
-    if not eligible:raise ValueError('no worker count passes the real resource gate')
-    # User decision 2026-12-13: default to the fastest admitted count. Memory safety is already enforced by the
-    # 80 % admission rule; every admitted count may still be requested explicitly with --workers.
-    chosen=min(eligible,key=lambda r:(r['wall_seconds'],r['workers']))
-    gate=dict(kind='real-forcing full pilot',status='passed',workers_selected=chosen['workers'],
-              eligible_worker_counts=sorted(r['workers'] for r in eligible),
-              rejected_worker_counts=sorted(r['workers'] for r in results if r not in eligible),
-              peak_memory_bytes=int(chosen['cgroup']['memory.peak']),input_hashes=hashes,run_ids=run_ids,
-              memory_max_bytes=budget['memory_max_bytes'],memory_swap_max_bytes=budget['memory_swap_max_bytes'],
-              admissible_peak_bytes=budget['admissible_peak_bytes'],cpu_quota_percent=budget['cpu_quota_percent'],
-              nproc=budget['nproc'],worker_sweep=budget['worker_sweep'])
-    import os
-    atomic_json(Path(os.environ.get('SENTINEL_TASK22_ROOT',str(RUN_ROOT)))/'real_pilot_resource_gate.json',gate)
-    return gate

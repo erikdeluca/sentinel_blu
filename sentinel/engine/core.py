@@ -2,22 +2,30 @@
 from pathlib import Path
 import hashlib
 import json
+from typing import Any
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 SECTORS = tuple(f'S{i}' for i in range(1, 8))
 CASES = ('B0', 'H-obs', 'H-OM')
 
-def read(path):
+def read(path: str) -> Any:
+    """Load one JSON evidence/configuration file relative to the repository root."""
     return json.loads((ROOT / path).read_text())
 
-def sha256(path):
+def sha256(path) -> str:
+    """SHA-256 of a file, read in chunks so large inputs stay cheap."""
     digest=hashlib.sha256()
     with Path(path).open('rb') as stream:
         for chunk in iter(lambda:stream.read(1024*1024),b''):digest.update(chunk)
     return digest.hexdigest()
 
-def activation_manifest():
+def activation_manifest() -> dict:
+    """Rebuild the leaf activation manifest from ``data/nodes.json``.
+
+    Kept as the audited generator of ``config/activation_manifest.json``; runs read the
+    committed file through :func:`active_leaves`, never this function.
+    """
     from .modules.hypoxia import LEAF_BLOCK
     rows = []
     for node in read('data/nodes.json')['nodes']:
@@ -52,22 +60,24 @@ def activation_manifest():
                              'A-NOC2':'C_HDINO active; C_NOCT constraint only'},
                 inputs={p:sha256(ROOT/p) for p in ('data/nodes.json','data/network_v2_references.json','docs/pending_references.md')})
 
-def active_leaves(sector):
+def active_leaves(sector: str) -> list[str]:
+    """Enabled, integrated leaf IDs present in ``sector``, in manifest order."""
     return [r['leaf'] for r in read('config/activation_manifest.json')['leaves']
             if r['enabled'] and r['integration_available'] and sector in r['sectors']]
 
-def select_diets():
-    """Return the immutable evidence selection built by scripts/build_diet_ledger.py."""
+def select_diets() -> dict:
+    """Return the frozen, committed Task 22 diet selection (regenerate with ``diet.build_ledger``)."""
     from .diet import load_ledger
     return load_ledger()
 
 
-def evidence_diet_ledger():
+def evidence_diet_ledger() -> dict:
     """Compatibility name for the frozen Task 22 ledger."""
     return select_diets()
 
 
-def food_indices(D,F,leaves,ledger):
+def food_indices(D: np.ndarray, F: np.ndarray, leaves: list, ledger: dict) -> tuple[np.ndarray, dict]:
+    """Food-pressure index per consumer: shares lost to each present prey, never rescaled."""
     snapshot=D*F;index={name:i for i,name in enumerate(leaves)}
     P=np.ones_like(D);contributions={}
     for consumer,diet in sorted(ledger.items()):
@@ -84,7 +94,9 @@ def food_indices(D,F,leaves,ledger):
     return P,contributions
 
 
-def food_step(D,F,leaves,ledger,parameters,return_diagnostics=False):
+def food_step(D: np.ndarray, F: np.ndarray, leaves: list, ledger: dict, parameters: dict,
+              return_diagnostics: bool = False):
+    """One daily lagged food step; optionally also return the indices and per-link terms."""
     P,terms=food_indices(D,F,leaves,ledger);out=F.copy();index={n:i for i,n in enumerate(leaves)}
     for consumer,diet in sorted(ledger.items()):
         if consumer not in index or not diet['enabled'] or not diet.get('consumer_integrated',True):continue
