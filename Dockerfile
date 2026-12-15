@@ -52,6 +52,7 @@ RUN python app/warmup.py
 
 # UI files last: editing them does not invalidate the warm-up layer.
 COPY --chown=sentinel app/streamlit_app.py app/
+COPY --chown=sentinel app/pages/ app/pages/
 COPY --chown=sentinel app/assets/ app/assets/
 COPY --chown=sentinel .streamlit/ .streamlit/
 
