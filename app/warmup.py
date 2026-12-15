@@ -1,6 +1,6 @@
 """Build-time warm-up: compile the engine (numba cache) and run the app's default cases from the forcing bundle.
 
-Run from the repository root, as the ``sentinel`` user inside the image:  python -m app.warmup
+Run from the repository root, as the ``sentinel`` user inside the image:  python app/warmup.py
 """
 from pathlib import Path
 import os

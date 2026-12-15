@@ -1,0 +1,12 @@
+# Build context filter. The Dockerfile copies an explicit whitelist; this keeps the context sent to the daemon small.
+**/__pycache__
+**/*.pyc
+.git
+.venv
+.pytest_cache
+.ruff_cache
+.posit
+docs
+tests
+pipeline
+data/raw

@@ -1,0 +1,12 @@
+# Generic deployment: docker compose up -d --build   ->   http://localhost:8080
+name: sentinel-blu
+
+services:
+  sentinel-blu:
+    build: .
+    image: sentinel-blu
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    mem_limit: 1536m      # Pi budget: 2.5 GB RAM + 0.5 GB swap
+    memswap_limit: 2g
