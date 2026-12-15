@@ -1,4 +1,4 @@
-"""Smoke test of the current demo app (``dashboard_demo/app.py``) with ``streamlit.testing.v1.AppTest``.
+"""Smoke test of the app (``app/streamlit_app.py``) with ``streamlit.testing.v1.AppTest``.
 
 The app has two entry points (mussel farmer, institutions); each one runs the engine before its first rerun, so the
 timeout is generous. The test only asserts that the pages render and that the simulation buttons produce a result:
@@ -8,7 +8,7 @@ from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
 
-APP = Path(__file__).resolve().parents[1] / 'dashboard_demo' / 'app.py'
+APP = Path(__file__).resolve().parents[1] / 'app' / 'streamlit_app.py'
 TIMEOUT = 300
 
 

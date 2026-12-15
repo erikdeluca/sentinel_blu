@@ -1,17 +1,26 @@
-"""Windowed what-if runs for the dashboard, on the unmodified Sentinel Blu engine.
+"""Windowed what-if runs for the app, on the unmodified Sentinel Blu engine.
 
 `run_members` repeats the loop of sentinel.engine.simulation.simulate (hypoxia-only, compiled kernel) but keeps
-every member's daily D, F, r and bottom O2, so the dashboard can show *paired* member-wise differences.
-`dashboard/check_whatif.py` verifies it reproduces simulate() exactly. Levers change the hourly forcing only inside
-the chosen event window; everything outside the window, the members and the seeds are identical to the baseline.
-All outputs: SYNTHETIC sensitivity under cached MODELLED context (prototype; timestep bias up to ~0.04 mL/L O2).
+every member's daily D, F, r and bottom O2, so the app can show *paired* member-wise differences.
+`tests/test_whatif_parity.py` verifies it reproduces simulate() exactly. Levers change the hourly forcing only
+inside the chosen event window; everything outside the window, the members and the seeds are identical to the
+baseline. All outputs: SYNTHETIC sensitivity under cached MODELLED context (prototype; timestep bias up to
+~0.04 mL/L O2).
 """
 from dataclasses import dataclass, replace
 from functools import lru_cache
 import json
 import os
-import numpy as np
+from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[2]
+# Defaults for a local or container run: the precomputed bundle (no raw data, no remapping), a scratch root for
+# the engine and a writable Numba cache. All of them can be overridden from the environment.
+os.environ.setdefault('SENTINEL_FORCING_BUNDLE', str(ROOT / 'data/sim/dashboard/forcing_bundle.npz'))
+os.environ.setdefault('SENTINEL_TASK22_ROOT', str(Path.home() / 'sentinel_runs'))
+os.environ.setdefault('NUMBA_CACHE_DIR', str(Path.home() / 'sentinel_runs/numba_cache'))
+
+import numpy as np
 from sentinel.engine.accelerated import day_kernel, pack, food_kernel
 from sentinel.engine.core import active_leaves, evidence_diet_ledger
 from sentinel.engine.diet import prepare_food
@@ -20,9 +29,9 @@ from sentinel.engine.modules.hypoxia import sector_survival
 from sentinel.engine.parameters import reduced_table
 
 DAYS = 122
-# Small devices: SENTINEL_FORCING_BUNDLE points to dashboard/export_bundle.py output (no raw data, no remapping);
-# SENTINEL_CACHE_ENTRIES bounds the cached runs (about 12 MB each at 100 members).
-BUNDLE = os.environ.get('SENTINEL_FORCING_BUNDLE')
+# Small devices: SENTINEL_FORCING_BUNDLE points at the pipeline/export_forcing_bundle.py output (no raw data, no
+# remapping); SENTINEL_CACHE_ENTRIES bounds the cached runs (about 12 MB each at 100 members).
+BUNDLE = os.environ['SENTINEL_FORCING_BUNDLE']
 CACHE = int(os.environ.get('SENTINEL_CACHE_ENTRIES', '64'))
 T_MAX = 29.9  # A-RHO1 applicability bound is 30 C
 

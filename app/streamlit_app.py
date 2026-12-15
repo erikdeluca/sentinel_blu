@@ -1,35 +1,29 @@
-"""Sentinel Blu - demo v3 (italiano). Run: scripts/run_demo.sh  (port 8503)
+"""Sentinel Blu - demo v3 (italiano). Run: uv run python -m streamlit run app/streamlit_app.py
 
 Two points of view: mussel farmer (private sensors) and institutions / policy makers (public data, with the trophic
-network from viz/index.html and a simulator for oxygen/climate events and overfishing).
-Engine, network helpers and the what-if wrapper are shared from dashboard/. Mussels use the suspension-feeding
+network from app/assets/food_web.html and a simulator for oxygen/climate events and overfishing).
+Engine, network helpers and the what-if wrapper all live in app/lib. Mussels use the suspension-feeding
 bivalve leaf (G_BIV_SUS) as proxy; projections restart populations from the reference state on the chosen day
 (whatif.projection) while keeping the simulated oxygen history.
 """
 from datetime import date, timedelta
 from pathlib import Path
 import json
-import os
-import sys
 import time
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
-sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / 'dashboard'))
-os.environ.setdefault('SENTINEL_TASK22_ROOT', str(Path.home() / 'sentinel_runs'))
-os.environ.setdefault('NUMBA_CACHE_DIR', str(Path.home() / 'sentinel_runs/numba_cache'))
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+import streamlit as st
+import folium
+from streamlit_folium import st_folium
 
-import numpy as np  # noqa: E402
-import pandas as pd  # noqa: E402
-import plotly.graph_objects as go  # noqa: E402
-from plotly.subplots import make_subplots  # noqa: E402
-import streamlit as st  # noqa: E402
-import folium  # noqa: E402
-from streamlit_folium import st_folium  # noqa: E402
+from app.lib import network as net
+from app.lib import rete
+from app.lib import whatif
 
-import network as net  # noqa: E402
-import rete  # noqa: E402
-import whatif  # noqa: E402
+ROOT = Path(__file__).resolve().parents[1]
 
 st.set_page_config(page_title='Sentinel Blu', layout='wide', initial_sidebar_state='collapsed')
 

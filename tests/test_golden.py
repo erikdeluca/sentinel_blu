@@ -9,8 +9,8 @@ import platform
 import numpy as np
 import pytest
 
-from make_golden import (CASES, GOLDEN, SECTORS, baseline_run, expected_keys, flatten, scenario_runs,
-                         warmup_projections)
+from tests.make_golden import (CASES, GOLDEN, SECTORS, baseline_run, expected_keys, flatten, scenario_runs,
+                               warmup_projections)
 
 EXACT = platform.machine().lower() in ('aarch64', 'arm64')
 RTOL = 1e-12
@@ -24,7 +24,7 @@ def load(name):
 def assert_matches(name, groups):
     golden = load(name)
     for key, got in flatten(groups).items():
-        assert key in golden, f'{name}.npz has no snapshot {key!r}; regenerate with tests/make_golden.py'
+        assert key in golden, f'{name}.npz has no snapshot {key!r}; regenerate with python -m tests.make_golden'
         want = golden[key]
         assert got.shape == want.shape, f'{key}: shape {got.shape} != {want.shape}'
         if want.dtype.kind in 'US':

@@ -1,13 +1,14 @@
-"""Embed viz/index.html (the sourced trophic network) in the Italian demo: Italian names, controls and side panel hidden.
+"""Embed app/assets/food_web.html (the sourced trophic network) in the Italian app: Italian names, controls and side
+panel hidden.
 
 The page is used as is: only its node names, band names, tooltip words and styling are rewritten here at load time,
-so viz/index.html stays the single source of the network.
+so app/assets/food_web.html stays the single source of the network.
 """
 from pathlib import Path
 import json
 import re
 
-SRC = Path(__file__).resolve().parents[1] / 'viz/index.html'
+SRC = Path(__file__).resolve().parents[2] / 'app/assets/food_web.html'
 
 NOMI_RETE = {
     'A_LIGHT': 'Luce', 'A_O2': 'Ossigeno', 'A_SAL': 'Salinità', 'A_STRAT': 'Stratificazione', 'A_TEMP': 'Temperatura',
@@ -29,7 +30,7 @@ NOMI_RETE = {
     'H_ANCH': 'Acciuga', 'H_DEM': 'Pesci di fondo', 'H_PRED': 'Pesci predatori', 'H_SARD': 'Sardina',
     'H_SPEL': 'Altri piccoli pelagici', 'H_TURS': 'Tursiope'}
 
-SCRIPT = [  # (English in viz/index.html, Italian)
+SCRIPT = [  # (English in app/assets/food_web.html, Italian)
     ("['H','Higher consumers'],['G','Benthos'],['F','Gelatinous'],['E','Zooplankton'],['D','Producers'],['C','Microbial'],"
      "['B','Nutrients & organic matter'],['A','Environment']",
      "['H','Pesci e mammiferi'],['G','Fondale'],['F','Meduse'],['E','Zooplancton'],['D','Produttori primari'],['C','Microbi'],"

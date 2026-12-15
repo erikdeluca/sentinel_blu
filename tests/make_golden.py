@@ -2,12 +2,12 @@
 
 Run from the repository root, on the Raspberry Pi (the snapshots are the ARM64 baseline):
 
-    uv run python tests/make_golden.py
+    uv run python -m tests.make_golden
 
 The snapshots freeze, before any refactoring:
   * ``whatif.baseline`` for the 3 cases x 7 sectors;
-  * the two ``whatif.projection`` runs of the build-time warm-up (``deploy/warmup.py``: mussel farm + overfishing);
-  * one ``whatif.scenario`` (the S6 event used by ``dashboard/check_whatif.py``).
+  * the two ``whatif.projection`` runs of the build-time warm-up (``app/warmup.py``: mussel farm + overfishing);
+  * one ``whatif.scenario`` (the S6 event used by ``tests/test_whatif_parity.py``).
 
 Each run is stored as member quantiles per day (see ``fingerprint``). The quantile levels are linear combinations of
 two neighbouring order statistics, so they are computed exactly from the member values: a change in the simulation
@@ -15,16 +15,12 @@ still shows up in the last bits, while the files stay small (~120 kB per run ins
 """
 from pathlib import Path
 import os
-import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 os.environ.setdefault('SENTINEL_FORCING_BUNDLE', str(ROOT / 'data' / 'sim' / 'dashboard' / 'forcing_bundle.npz'))
-for _path in (ROOT, ROOT / 'dashboard'):
-    if str(_path) not in sys.path:
-        sys.path.insert(0, str(_path))
 
 import numpy as np
-import whatif
+from app.lib import whatif
 
 CASES = ('B0', 'H-obs', 'H-OM')
 SECTORS = tuple(f'S{i}' for i in range(1, 8))
@@ -33,10 +29,10 @@ Q = (0.05, 0.25, 0.5, 0.75, 0.95)
 VARS = ('D', 'F', 'r', 'O2_b', 'hours_below', 'leaves')
 GOLDEN = Path(__file__).resolve().parent / 'golden'
 
-# The two projections run by deploy/warmup.py at build time.
+# The two projections run by app/warmup.py at build time.
 FARM = dict(sector='S2', day=104, levers=dict(duration_days=10, wind_factor=.3, d_above_O2=-1.))
 OVERFISH = dict(sector='S6', day=31, harvest=('H_ANCH', 31, 61, .10))
-# The scenario printed by dashboard/check_whatif.py.
+# The scenario fixed by tests/test_whatif_parity.py.
 SCENARIO = dict(case='H-obs', sector='S6', levers=dict(start_day=40, duration_days=7, d_above_O2=-1.5,
                                                       wind_factor=.3, d_temp=1.))
 
