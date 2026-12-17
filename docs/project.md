@@ -1,7 +1,5 @@
 # Sentinel Blu – Scheda di progetto
 
-> Versione Markdown della Scheda di progetto. Il PDF originale non è incluso nel repository. Il progetto si chiama "Sentinel Blu" (il PDF originale riporta "Sentinel Blue").
-
 Il digital twin scientifico dell'ecosistema marino. Prototipo sul Golfo di Trieste. Il cliente è l'ecosistema.
 
 ## 1. Problema
