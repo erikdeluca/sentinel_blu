@@ -17,7 +17,7 @@ uv sync
 uv run python -m streamlit run app/streamlit_app.py
 ```
 
-Open http://localhost:8501 and choose a profile on the login page. There is no password.
+Open http://localhost:8501 and choose a profile on the login page. There is no password. If port 8501 is already in use, Streamlit prints the port it chose instead.
 
 ### B. Docker
 
